@@ -1,0 +1,1 @@
+[Docs](https://slimmer-ai.github.io/mpire/)

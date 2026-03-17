@@ -1,0 +1,18 @@
+[Unit]
+Description=VAllround Telegram Orchestrator
+After=network.target
+
+[Service]
+Type=simple
+User=amigosv11
+WorkingDirectory=/home/amigosv11
+ExecStart=/usr/bin/python3 /home/amigosv11/orchestrator.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+# Загрузка переменных из .env (если используется)
+EnvironmentFile=-/home/amigosv11/.env
+
+[Install]
+WantedBy=multi-user.target

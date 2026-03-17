@@ -1,0 +1,55 @@
+В основе будет лежать связка Gemini 1.5 Pro (Vision) и Neo4j. Gemini будет не просто вытаскивать логику связей, но и отдавать
+  2D-координаты оборудования на чертеже (Bounding Boxes), чтобы мы могли реализовать полноценный VRAG — подсвечивать проблемные узлы прямо
+  на сканах.
+
+  Вот как выглядит наш план по созданию прототипа:
+
+
+   1. Шаг 1: Среда Neo4j. Разворачиваем локальную БД (Neo4j Desktop/Docker) и ставим драйвер neo4j для Python.
+   2. Шаг 2: Multimodal Prompting. Создаем скрипт, который через google-genai SDK отправляет скан чертежа в Gemini и запрашивает строго
+      структурированный JSON (схема Pydantic), где будут KKS, тип оборудования, связи (кабели) и координаты [ymin, xmin, ymax, xmax].
+   3. Шаг 3: Cypher-Инъекции. Пишем скрипт, который парсит этот JSON и через MERGE запросы собирает граф в Neo4j (узлы: Оборудование,
+      Кабель, Этап стройки).
+   4. Шаг 4: Аналитика (Cypher). Пишем запросы, решающие вашу задачу: "Найти всё незакрытое оборудование, от которого зависит сдача этапа X,
+      и показать его координаты".
+
+
+  Если вы согласны с планом, предлагаю начать с Шага 2 — мы можем прямо сейчас написать тестовый скрипт с правильным промптом и схемой
+  Pydantic для извлечения данных из скана чертежа. У вас есть под рукой какой-нибудь тестовый скан электромонтажного чертежа (JPG/PNG/PDF),
+  чтобы мы могли натравить на него Gemini?
+
+-                               -                               -                                                           ? for shortcuts 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ auto-accept edits shift+tab to plan                                                                                       1 GEMINI.md file 
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ >   Type your message or @path/to/file
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ ~\Desktop\VAllround_Labs                                   no sandbox (see /docs)                                   /model Auto (Gemini 3) 
+
+ *  Журнал восстановлен 
+
+PS C:\Users\Владимир\Desktop\VAllround_Labs>
+ *  Журнал восстановлен 
+
+PS C:\Users\Владимир\Desktop\VAllround_Labs>
+ *  Журнал восстановлен 
+
+PS C:\Users\Владимир\Desktop\VAllround_Labs>
+
+
+PS C:\Users\Владимир\Desktop\VAllround_Labs>
+
+PS C:\Users\Владимир\Desktop\VAllround_Labs>
+PS C:\Users\Владимир\Desktop\VAllround_Labs>
+
+
+
+PS C:\Users\Владимир\Desktop\VAllround_Labs>
+
+
+PS C:\Users\Владимир\Desktop\VAllround_Labs>
+
+PS C:\Users\Владимир\Desktop\VAllround_Labs>
+PS C:\Users\Владимир\Desktop\VAllround_Labs>
+PS C:\Users\Владимир\Desktop\VAllround_Labs>
+PS C:\Users\Влад         PS C:\Use                  rs\Влад                                    PS C:\Users\Влад         PS C:\Users\Влад                  PS C:\Use                  rs\Владимир\Desktop\VAllrou                  nd_Labs> PS C:\Users\Владим                  ир\DesktoPS C:\Users\Владим                  PS C:\Users\Владимир\Desktop\VAllrouPS C:\Users\Владимир\Desktop\VAllround_Labs>
