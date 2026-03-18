@@ -339,8 +339,8 @@ def send_tg(text: str):
             json={"chat_id": TG_CHAT_ID, "text": f"🤖 [VAllround v10.2]\n{text}"},
             timeout=5
         )
-    except Exception:
-        pass
+    except requests.exceptions.RequestException as e:
+        log.error(f"Telegram error: {e}")
 
 
 def validate_model_name(client, model_name: str) -> str:
@@ -770,8 +770,8 @@ def inference_worker(
                     if uploaded_file and upload_client:
                         try:
                             upload_client.files.delete(name=uploaded_file.name)
-                        except Exception:
-                            pass
+                        except Exception as e:
+                            log.debug(f"File deletion failed: {e}")
                     continue
 
             # ── Ждём ACTIVE ───────────────────────────────────────────────────
@@ -904,8 +904,8 @@ def inference_worker(
             if uploaded_file and upload_client:
                 try:
                     upload_client.files.delete(name=uploaded_file.name)
-                except Exception:
-                    pass
+                except Exception as e:
+                    log.debug(f"File deletion failed: {e}")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -1111,8 +1111,8 @@ def main():
                 if ex.get("full_text") and len(ex["full_text"]) > 100:
                     skipped += 1
                     continue
-            except Exception:
-                pass
+            except Exception as e:
+                log.warning(f"Failed to load existing result {rj}: {e}")
         filtered_paths.append(fp)
 
     if skipped:
