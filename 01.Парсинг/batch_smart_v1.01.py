@@ -750,6 +750,7 @@ def _extract_response_text(result) -> str:
 # ════════════════════════════════════════════════════════════════════════════
 
 def main():
+    global BATCH_MODEL
     ap = argparse.ArgumentParser(description="Smart Batch Parser")
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--submit",  action="store_true", help="Отправить батч")
@@ -766,7 +767,6 @@ def main():
     ap.add_argument("--csv",       type=str,  default=str(CSV_PATH))
     args = ap.parse_args()
 
-    global BATCH_MODEL
     BATCH_MODEL = args.model
 
     # ── --status ──────────────────────────────────────────────────────────────

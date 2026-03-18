@@ -1,0 +1,26 @@
+{
+  "cluster_name": "VAllround Parsing Cluster",
+  "nodes": [
+    {
+      "id": "julie_1",
+      "status": "active",
+      "specs": "16 cores, SSD",
+      "performance_baseline": "1.4s/file",
+      "batch_config": "cloud/julie_test_batch.json"
+    },
+    {
+      "id": "julie_2",
+      "status": "pending",
+      "specs": "TBD",
+      "performance_baseline": null
+    },
+    {
+      "id": "julie_3",
+      "status": "pending",
+      "specs": "TBD",
+      "performance_baseline": null
+    }
+  ],
+  "total_target_files": 51239,
+  "estimated_cluster_time_hours": null
+}

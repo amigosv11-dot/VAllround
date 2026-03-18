@@ -1,0 +1,7 @@
+2026-03-18 13:02:27,375 [INFO] 🔑 Ключей: 2
+2026-03-18 13:02:27,377 [INFO]    Аккаунт 1 (Ноутбук) (key1_laptop) → тип: text
+2026-03-18 13:02:27,377 [INFO]    Аккаунт 3 (tvinarena23) (key3_tvin) → тип: drawing
+2026-03-18 13:02:27,377 [INFO] 📁 Результаты: C:\Users\Владимир\Desktop\VAllround_Labs\01.Парсинг\results\flash_v1.1
+2026-03-18 13:02:27,377 [INFO] 🔍 Проверка модели 'gemini-1.5-flash-latest' в API...
+2026-03-18 13:02:28,483 [INFO] HTTP Request: GET https://generativelanguage.googleapis.com/v1beta/models "HTTP/1.1 200 OK"
+2026-03-18 13:02:29,383 [INFO] HTTP Request: GET https://generativelanguage.googleapis.com/v1beta/models "HTTP/1.1 200 OK"

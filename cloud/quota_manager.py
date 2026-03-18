@@ -5,8 +5,9 @@ from google.cloud import firestore
 
 # Константы
 PROJECT_ID = "vallround"
-GLOBAL_BUDGET_LIMIT_USD = 5.00  # Жесткий лимит на все аккаунты в сутки
+GLOBAL_BUDGET_LIMIT_USD = 10.00  # Увеличили лимит до $10/день для обмена
 CRITICAL_THRESHOLD = 0.90       # 90% лимита для алертов
+SHARED_KEY_ID = "flash3"        # Ключ Julie (AI Pro) — донор для обмена
 
 # Реальные цены Vertex AI / Gemini API (на 2026)
 # Усредненные цены: Flash $0.15/1M, Pro $2.50/1M
@@ -17,9 +18,16 @@ PRICES = {
 
 # Лимиты по ключам (ИНДИВИДУАЛЬНЫЕ БЮДЖЕТЫ В $)
 LIMITS = {
-    "flash1": {"rpd": 10000, "price_group": "flash", "budget_usd": 3.00}, # Основной Flash
-    "flash2": {"rpd": 10000, "price_group": "flash", "budget_usd": 3.00}, # Резервный Flash
-    "pro1":   {"rpd": 1000,  "price_group": "pro",   "budget_usd": 5.00}  # Мощный Pro (если нужно)
+    "flash1": {"rpd": 10000, "price_group": "flash", "budget_usd": 3.00, "is_free": True},
+    "flash2": {"rpd": 10000, "price_group": "flash", "budget_usd": 3.00, "is_free": True},
+    "flash3": {"rpd": 300,   "price_group": "flash", "budget_usd": 5.00, "is_free": False, "role": "donor"},
+    "flash4": {"rpd": 10000, "price_group": "flash", "budget_usd": 2.00, "is_free": True},
+    "flash5": {"rpd": 10000, "price_group": "flash", "budget_usd": 2.00, "is_free": True},
+    "flash6": {"rpd": 10000, "price_group": "flash", "budget_usd": 2.00, "is_free": True},
+    "flash7": {"rpd": 10000, "price_group": "flash", "budget_usd": 2.00, "is_free": True},
+    "flash8": {"rpd": 10000, "price_group": "flash", "budget_usd": 2.00, "is_free": True},
+    "flash9": {"rpd": 10000, "price_group": "flash", "budget_usd": 2.00, "is_free": True},
+    "pro1":   {"rpd": 1000,  "price_group": "pro",   "budget_usd": 5.00, "is_free": False}
 }
 
 class QuotaManager:
@@ -43,6 +51,7 @@ class QuotaManager:
                 "date": current_date,
                 "total_spent": 0.0,
                 "system_locked": old_locked,
+                "exchange_pool": 0, # Зарезервировано для обмена (в запросах)
                 "usage": {m: {"rpd": 0, "tokens": 0, "spent": 0.0} for m in LIMITS}
             }, merge=True)
 
@@ -58,13 +67,15 @@ class QuotaManager:
                 "remaining_rpd": max(0, LIMITS[m]["rpd"] - u["rpd"]),
                 "used_tokens": u["tokens"],
                 "spent_usd": u.get("spent", 0.0),
-                "budget_usd": LIMITS[m]["budget_usd"]
+                "budget_usd": LIMITS[m]["budget_usd"],
+                "is_free": LIMITS[m].get("is_free", True)
             }
         return {
             "date": data["date"],
             "total_spent_usd": data.get("total_spent", 0.0),
             "budget_limit_usd": GLOBAL_BUDGET_LIMIT_USD,
             "system_locked": data.get("system_locked", False),
+            "exchange_pool": data.get("exchange_pool", 0),
             "models": models_stats
         }
 
@@ -90,7 +101,7 @@ class QuotaManager:
         
         key_usage = data["usage"].get(key_id, {"spent": 0.0, "rpd": 0})
         
-        # 4. Индивидуальный бюджет ключа (САМАЯ ВАЖНАЯ ЗАЩИТА)
+        # 4. Индивидуальный бюджет ключа
         if key_usage.get("spent", 0.0) >= LIMITS[key_id]["budget_usd"]:
             print(f"⚠️ Key {key_id} budget reached: ${key_usage['spent']}")
             return False

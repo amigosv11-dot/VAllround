@@ -150,6 +150,7 @@ KEYBOARD = ReplyKeyboardMarkup(
 # ──────────── Глобальный стейт ────────────
 
 user_thoughts_buffer = []
+agent_name = "Флеш"  # По умолчанию
 LAST_AGENT = "всем"
 
 # ──────────── Проверка доступа ────────────
@@ -163,18 +164,42 @@ async def check_access(update: Update) -> bool:
 # ──────────── Команды ────────────
 
 async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Приветствие и показ кнопок"""
     if not await check_access(update): return
+    
+    keyboard = [
+        ["🚀 Opus Ask", "🧠 Мысли"],
+        ["🏷 Сменить имя", "📊 Квоты"]
+    ]
+    reply_markup = ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+    
     await update.message.reply_text(
-        "🤖 VAllround Orchestrator v3 на связи!\n\n"
-        "Команды:\n"
-        "📊 Квоты — статистика API\n"
-        "мысль/запиши/запомни — в буфер\n"
-        "/ask — отправить буфер в Gemini Pro\n"
-        "opus, задача — маршрутизация в Pub/Sub\n"
-        "/cmd ls -la — выполнить shell\n"
-        "/ping — проверка связи",
-        reply_markup=KEYBOARD
+        f"👋 Привет! Я твой оркестратор **{agent_name}**.\n\n"
+        "Я управляю квотами и помогаю с парсингом чертежей.\n"
+        "Используй кнопки ниже для быстрого доступа.",
+        reply_markup=reply_markup,
+        parse_mode="Markdown"
     )
+
+async def cmd_set_name_choice(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Предлагает выбрать имя"""
+    if not await check_access(update): return
+    
+    keyboard = [["Флеш", "Джемени"]]
+    reply_markup = ReplyKeyboardMarkup(keyboard, resize_keyboard=True, one_time_keyboard=True)
+    
+    await update.message.reply_text(
+        "Как мне себя называть?",
+        reply_markup=reply_markup
+    )
+
+async def get_main_keyboard():
+    """Возвращает основную клавиатуру"""
+    keyboard = [
+        ["🚀 Opus Ask", "🧠 Мысли"],
+        ["🏷 Сменить имя", "📊 Квоты"]
+    ]
+    return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
 
 async def cmd_ping(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not await check_access(update): return
@@ -189,7 +214,7 @@ async def cmd_ping(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"   Important бот: {important_ok}\n"
         f"   Ключ: KEY_3\n"
         f"   VM: {os.uname().nodename if hasattr(os, 'uname') else os.getenv('COMPUTERNAME', '?')}",
-        reply_markup=KEYBOARD
+        reply_markup=await get_main_keyboard()
     )
 
 async def cmd_quotas(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -229,24 +254,17 @@ async def cmd_status(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"💻 GCP: {PROJECT_ID}\n"
         f"📝 Буфер мыслей: {buf_size} записей ({buf_chars} символов)\n"
         f"💬 Последний агент: {LAST_AGENT}\n"
-        f"🔑 Активный ключ: KEY_3",
-        reply_markup=KEYBOARD
+        f"🔑 Активный квота: Opus Pro",
+        reply_markup=await get_main_keyboard()
     )
 
 async def cmd_ask(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Отправляет накопленный буфер мыслей в Gemini Pro"""
+    """Отправляет накопленный буфер мыслей в Gemini Pro (через Opus Quota)"""
     if not await check_access(update): return
     global user_thoughts_buffer
 
     if not user_thoughts_buffer:
         await update.message.reply_text("📭 Буфер мыслей пуст. Начните с 'мысль ...' или 'запиши ...'")
-        return
-
-    # Используем 3-й ключ по умолчанию
-    api_key = os.getenv("GEMINI_API_KEY_3")
-
-    if not api_key:
-        await update.message.reply_text("❌ GEMINI_API_KEY_3 не найден")
         return
 
     # Формируем промпт
@@ -260,39 +278,33 @@ async def cmd_ask(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         full_prompt += "\n\nПроанализируй все мысли выше и выдай структурный ответ."
 
-    await update.message.reply_text("🤔 Думаю... (ключ: KEY_3)")
+    await update.message.reply_text("🤔 Opus (Pro) принимает мысли... (выделенная квота)")
 
+    # Вызываем через унифицированный метод (Flash несёт квоту для Pro)
     try:
-        from google import genai
-        client = genai.Client(api_key=api_key)
-
-        loop = asyncio.get_running_loop()
-        response = await loop.run_in_executor(
-            None,
-            lambda: client.models.generate_content(model='gemini-2.5-pro', contents=full_prompt)
+        answer = await get_gemini_response(
+            prompt=full_prompt, 
+            model_name="gemini-1.5-pro", 
+            use_opus_quota=True
         )
-        answer = response.text
-
-        # Токены
-        used_tokens = 0
-        if response.usage_metadata:
-            used_tokens = getattr(response.usage_metadata, 'total_token_count', 0)
 
         # Отправка (разбивка по 4000 символов)
-        for i in range(0, len(answer), 4000):
-            await update.message.reply_text(answer[i:i+4000])
+        if isinstance(answer, str):
+            for i in range(0, len(answer), 4000):
+                await update.message.reply_text(answer[i:i+4000])
+        else:
+            await update.message.reply_text(f"⚠️ Получен неожиданный тип ответа: {type(answer)}")
 
         user_thoughts_buffer.clear()
-        await update.message.reply_text(f"🧹 Буфер очищен. Токенов: {used_tokens}")
-
+        await update.message.reply_text("🧹 Буфер очищен.")
     except Exception as e:
-        await update.message.reply_text(f"❌ Ошибка Gemini: {e}")
+        await update.message.reply_text(f"❌ Ошибка при обработке: {e}")
 
 async def cmd_clear_buffer(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not await check_access(update): return
     global user_thoughts_buffer
     user_thoughts_buffer.clear()
-    await update.message.reply_text("🧹 Буфер мыслей очищен.", reply_markup=KEYBOARD)
+    await update.message.reply_text("🧹 Буфер мыслей очищен.", reply_markup=await get_main_keyboard())
 
 async def cmd_exec(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Выполнение shell-команд на ВМ"""
@@ -348,8 +360,73 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if text == "🔴 Стоп":
         return await update.message.reply_text("⚠ Остановка кластера — закройте процессы на ПК", reply_markup=KEYBOARD)
 
+    # 2. Обработка кнопок
+    if text == "🚀 Opus Ask":
+        await cmd_ask(update, context)
+        return
+    if text == "🧠 Мысли":
+        await update.message.reply_text(f"📝 В буфере {len(user_thoughts_buffer)} мыслей. Отправь 'мысль ...' чтобы добавить.")
+        return
+    if text == "🏷 Сменить имя":
+        await cmd_set_name_choice(update, context)
+        return
+    if text == "Флеш":
+        global agent_name
+        agent_name = "Флеш"
+        await update.message.reply_text(f"✅ Принято! Теперь я — {agent_name}.", reply_markup=await get_main_keyboard())
+        return
+    if text == "Джемени":
+        agent_name = "Джемени"
+        await update.message.reply_text(f"✅ Принято! Теперь я — {agent_name}.", reply_markup=await get_main_keyboard())
+        return
+    if text == "📊 Статус":
+        await cmd_status(update, context)
+        return
+
     # 3. Любой другой текст → ответ через Gemini Flash (KEY_3)
     await answer_flash(update, text)
+
+async def get_gemini_response(prompt, history=None, model_name="gemini-1.5-flash", use_opus_quota=False):
+    """
+    Получает ответ от Gemini, выбирая квоту.
+    """
+    # Выбор ключа: Opus квота (Account 3 / tvinarena123) или обычная
+    if use_opus_quota or "pro" in model_name:
+        api_key = os.getenv("GEMINI_API_KEY_3") or os.getenv("MCP_TOKEN")
+        target_model = model_name if "pro" in model_name else "gemini-1.5-pro"
+        source_label = "Opus Pro Pool (AI Pro)"
+    else:
+        api_key = os.getenv("GEMINI_API_KEY") 
+        target_model = model_name
+        source_label = "Standard Pool"
+
+    if not api_key:
+        # Пытаемся взять любой доступный
+        api_key = os.getenv("GEMINI_API_KEY_3")
+        source_label = "Fallback to Key 3"
+
+    try:
+        from google import genai
+        client = genai.Client(api_key=api_key)
+        
+        loop = asyncio.get_running_loop()
+        # В v3.x используется genai.Client, вызов отличается от GenerativeModel
+        response = await loop.run_in_executor(
+            None,
+            lambda: client.models.generate_content(model=target_model, contents=prompt)
+        )
+        
+        # Списываем в QuotaManager
+        qm = get_qm()
+        if qm and response.usage_metadata:
+            tokens = getattr(response.usage_metadata, 'total_token_count', 0)
+            key_id = "flash3" if (use_opus_quota or "pro" in model_name) else "flash1"
+            qm.consume(key_id, tokens=tokens)
+        
+        return response.text
+    except Exception as e:
+        logger.error(f"Gemini error ({source_label}): {e}")
+        return f"❌ Ошибка Gemini ({source_label}): {str(e)}"
 
 async def answer_flash(update: Update, question: str):
     # Используем 3-й ключ по умолчанию
@@ -490,6 +567,7 @@ def main():
     app.add_handler(CommandHandler("status", cmd_status))
     app.add_handler(CommandHandler("ask", cmd_ask))
     app.add_handler(CommandHandler("clear_buffer", cmd_clear_buffer))
+    app.add_handler(CommandHandler("name", cmd_set_name_choice))
     app.add_handler(CommandHandler("cmd", cmd_exec))
 
     # Текстовые сообщения (кнопки, мысли, маршрутизация)
