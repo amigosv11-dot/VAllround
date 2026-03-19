@@ -920,7 +920,7 @@ def monitor_thread(
     counter: SessionCounter,
     shutdown_event: threading.Event
 ):
-    """SQLite + Telegram. Буфер 20 записей. TG каждые 100 файлов или 5 минут."""
+    """SQLite + Telegram. Буфер 100 записей. TG каждые 100 файлов или 5 минут."""
     conn   = sqlite3.connect(str(DB_PATH))
     cursor = conn.cursor()
     cursor.execute("PRAGMA journal_mode=WAL;")
@@ -973,7 +973,7 @@ def monitor_thread(
                 if status == "ERROR":
                     errors += 1
 
-                if batch >= 20 or (time.time() - last_commit) > 30:
+                if batch >= 100 or (time.time() - last_commit) > 30:
                     conn.commit()
                     batch = 0
                     last_commit = time.time()
