@@ -1,0 +1,1495 @@
+https://www.youtube.com/watch?v=8xPlXL0j6Tk
+
+Поиск по видео
+0:03
+All right. So here we go. We are good to start with today's session. Uh like I
+0:11
+said we are going to build symbol transit a fictitious uh bus company. Uh a multi- aent a multi- aent system for
+0:18
+the company using lang chain 4j and mcp toolbox java sdk. Of course we are going
+0:23
+to use gemini as our vert.xi. Gemini through vert.xi X AI um as our preferred uh agent large large language model and
+0:31
+we're going to use cloud run as our serverless uh runtime. Um so what are we building? We are building a
+0:37
+conversational experience for customers to to uh check availability of buses or
+0:43
+transportation and book right not just not just discuss not just talk also make
+0:48
+autonomous decisions also make actionable decisions sorry to go ahead and book it also uh do policy related
+0:56
+questions and basic conversation about everything that we have in the information about the the symbol transit
+1:02
+data source itself. All right. So this is what we are building. Like I already said, we'll
+1:07
+dive into the architectural part a little bit later because setting up the database will take 15 minutes. Uh we I
+1:14
+mean you don't have to sit through each step for those 15 minutes. We can just trigger that on and then we can discuss
+1:21
+uh or deep dive into each and every component of the technical architecture today in today's um project. Yeah. So
+1:27
+let's get started. Um so I would request you all to go to step two of the code lab which is before you begin. Oh, one
+1:33
+more thing in the overview. We are going to use Aloyd DB database uh for our as our data source. Of
+1:39
+course, it's not going to be like um tens of thousands of records or anything. We are going to have some hundreds of records. Um I think if u I'm
+1:47
+right and um these records are going to serve as the uh lookup or the actual
+1:54
+availability of buses, the timings and the schedules of the buses and the routes that are available. That's it. Um
+1:59
+and we're going to update some policy information. So that's about it. This is what we're going to store and then
+2:04
+transactionally when you're booking something, it'll get auto inserted or get inserted depending on what you
+2:10
+choose to do in the application. So that's exactly what we're going to store in a database. Uh why alloy DB? We have
+2:15
+discussed this extensively in our previous sessions. However, Alloy DB is a 100% posgress compatible um fully
+2:23
+managed database which is um basically Postgress on steroids which is 4x faster
+2:28
+in terms of transactional um in in terms of transactions as compared to your
+2:34
+self-managed Postgress and it's 100x faster for analytical queries um in comparison with your um self-managed
+2:41
+postgris. Postgress as we know is very intelligent data one of the most intelligent databases out there right
+2:46
+even open source but imagine that on um a super high performant and heavily AI
+2:53
+infused uh grid that's what DB is for us and that's the reason this is our primary choice of database for this
+3:00
+particular session as well uh so let's move on to before you begin step we
+3:05
+already completed points one two which is setting up the pro project and setting up billing account all All
+3:11
+right. Now we are going to point three which is activate cloud shell. So go to your Google cloud console where you just
+3:18
+created the project and created the billing account. Now in the search bar
+3:24
+uh next to the search bar you see Google cloud assist icon and right next to it you see an activate cloud shell button.
+3:30
+Go ahead and click that. When you activate cloud shell, it is
+3:36
+assigning a cloud shell machine which contains cloud shell editor and terminal. Editor so you can write on
+3:43
+store code and terminal so you can interact with Google cloud services. It'll ask you to authorize. It's
+3:48
+important. Go ahead and authorize. Make sure you choose the same personal Gmail account while you're authorizing that
+3:54
+you activated your credits with. Now when you see this particular cloud shell
+4:01
+terminal, it should be prompting with your project ID showing clearly. If it
+4:07
+is not showing your project ID, you're in trouble. It'll give you issues later on. So go ahead and run the commands
+4:13
+that you see in the code lab which is um g-cloud config set project and then set
+4:20
+your project ID. So copy that line G-Cloud config set project and project
+4:26
+ID. You should know that. So how would you know it? Like I said before, there is a project picker dropdown. Click
+4:31
+that. On the right hand side, you get the ID. It might seem similar in my
+4:36
+case. The name and ID, but it's not always the same. If you notice other ones, some uh ID and name are highly
+4:42
+different in certain cases or in most cases. So make sure you copy the ID and save it somewhere handy because we'll
+4:50
+use it in multiple places. So, copy the ID, come back to the terminal and either copy the command or type the command
+4:57
+G-Cloud config set project and paste your project ID
+5:06
+or type your project ID if you know what it is and hit enter.
+5:19
+All right. So, you should now be able to see your project ID displayed in the
+5:24
+prompt of your terminal.
+5:29
+If you're having issues authenticating other things, then use the command g-cloud space
+5:35
+login. It'll ask you to authenticate. Go ahead and do it. I'm not going to do it because I'm already authenticated.
+5:41
+All right. Now going back to the code lab there is a step number seven. Point
+5:47
+number seven in second step before you begin same page go to point 7 enable the
+5:53
+required APIs. Follow the link and enable the APIs. The link word is hyperl
+5:59
+right click and copy link address. Copy the whole hyperl text and come back to
+6:05
+your cloud cons uh cloud sh don't come to your cloud shell terminal. You need to open a new tab uh or open uh right
+6:13
+click the Google cloud logo and open it in a new tab and paste it
+6:20
+in the browser and make sure you are in the right Gmail account so that you're not confusing
+6:26
+with some other email id right and hit enter now it will load it'll ask
+6:34
+you to select a project or confirm project go ahead and confirm say Next. That is your confirmation. So in my
+6:39
+case, it is showing my right project ID, correct project ID. So I'll say next. And now it is list listing the all the
+6:46
+APIs that I want to enable for today's project which is alloy DB, compute, cloud resource manager, service
+6:52
+networking, cloud run admin, cloud build, cloud functions, vertx AI. Go ahead and say enable.
+6:59
+Once you click enable button, it's going to take you back to I mean it won't take you anywhere. Just stay here. it'll just
+7:06
+say um it'll make the button disabled which is proof that your APIs are now
+7:11
+enabled.
+7:33
+It's taking a moment here. So I'm going to wait until that's happening.
+7:40
+I did nothing different from what is mentioned in the code lab. So I'll just go over step number two before you begin
+7:48
+step in the code lab. And point number seven, right click the link word which is hyperl and copy the link address and
+7:55
+open in a new tab and click next and uh click the enable button in the next
+8:00
+page. It'll take a couple of minutes to enable all the APIs.
+8:09
+All right, now it's done. You should see two blue tick marks like you see in my screen and your enable button should be
+8:16
+disabled. Now the APIs that are required for this project are all enabled. So I'm going to
+8:22
+go back to the code lab and confirm that I've completed all the steps in this particular all the points in this
+8:28
+particular step. Moving on to step three, database setup. Now uh just a quick thing what are these APIs and why
+8:34
+are we enabling them? These are the APIs that or services Google cloud services that we are going to use in this lab
+8:40
+either directly or indirectly. You might not notice why we're using certain things like you know you're I already
+8:45
+said we using alloy DB database so the first one will make sense you already know we using Vert.x AI because we
+8:51
+already mentioned that we're using Gemini for the LLM for the agent. So you know that would make sense. Why are we using cloud bill cloud run service
+8:58
+networking? because service networking, cloud resource compute are all required for a loyb and cloud run is required for
+9:03
+our serverless runtime use case right so all of these things are required this is our way of telling Google cloud that for
+9:10
+this project you're going to use these API so you have enabled them perfect show of thumbs how many of you completed
+9:16
+this step
+9:24
+thank you for confirming moving on to the code lab. We'll go to database setup. This is the part which
+9:32
+is going to take 15 minutes. Uh after you trigger the setup, right? So let's
+9:38
+do that first and then take any discussion about the architecture and what we're going to build after this
+9:44
+after triggering the step. So what we're going to do here is there
+9:49
+is a one click and run. We're going to set up a Lloyd DB and for setting up you know you have to set up cluster you have to set up instance you have to make all
+9:55
+the networking requirements that are required for your instance ready in order to make it a private network right
+10:01
+you can just uh make it public as well but we need to learn how to do it um in
+10:06
+the how to do it the right way so you can take it to your projects or your business wherever you're applying it. However, it's being simplified for your
+10:15
+um for our needs so that the time itself or the time to learn how to do it is not much and you can just trigger everything
+10:21
+in the background in one click. So that's the goal, right? So you can either click this blue button for it to
+10:28
+open in the right account or if you feel that you have multiple Gmail accounts or multiple user accounts, email accounts
+10:35
+uh and it get it might get confused. So if you don't want to click the button, you can also copy the git clone command
+10:41
+directly without clicking the button. Most of you uh can directly click the
+10:46
+button. In my case, I don't want to do it because I have a Chromebook and I have multiple accounts signed in. So I don't want it to choose the wrong
+10:52
+account. So I'm going to copy the git clone. If you're clicking the button, all you have to do is just click the
+10:59
+button and uh wait there for my instructions. It will ask you to trust the repo. Click check the but check box
+11:06
+and say confirm and then it will take you to this page that you're seeing in my screen right now. Uh it'll ask you to
+11:12
+authorize authorize and then it will just bring you to the cloud shell terminal with um a command loaded and
+11:20
+then it'll have a help tutorial on the right hand side open as well as you can see in my screen right I don't have
+11:26
+enough space in my desk so it's erroring out but don't worry about it. Uh this is what will happen when you
+11:32
+click not not the error part but this is what will happen in the sense it'll open a terminal and on the right hand side
+11:38
+it'll open a class um tutorial which will give you a run command but don't worry about it just open it and wait for
+11:44
+my instructions. All right. Now, for folks who don't want to click the button and want to do git clone, just copy the
+11:50
+git clone command first and come back to the tab where you have the terminal open and making sure you're in the root
+11:56
+directory of your of your Google cloud project in the terminal. Paste this get
+12:02
+clone command and hit enter. So, what we're doing is basically we are cloning the repository
+12:09
+uh ECODB setup. So, the project gets created in your root folder now that
+12:14
+you're inside that. Sorry, you have cloned it. We need to get into the root of the project, the ECLOB setup project.
+12:21
+So, copy the CD command from the code lab. Come back to the terminal, paste it
+12:27
+and hit enter. Now, you are inside the root folder of the project easy alloy DB
+12:34
+setup. Now, this is the project that is going to help you to help you set up alloyb easily. The cluster instance and
+12:41
+the network configuration part. We'll discuss what it is exactly doing right
+12:46
+after we trigger the setup. All right. So now that the get clone step is done and navigation to the folder is done.
+12:52
+This is exactly where the folks who clicked the blue button are as well. So
+12:58
+you can close the tutorial on the right hand side if you're seeing that in the terminal. Folks who clicked the blue button and folks who get cloned, you're
+13:04
+already here. So please stay here. Now both of us, everyone in the call, what you need to do next is run this command.
+13:11
+sh space run.sh because we have a run.sh file in the folder ELOB setup which will
+13:19
+in turn trigger a um a bunch of commands that will start our application for us.
+13:26
+So type shun.sh or you can copy this command from the code lab as well. It's
+13:31
+there in step three in the codelab and point number two copy that and hit
+13:37
+enter. Paste it here and hit enter. And as you can see, it is setting up the application and it'll open it up in your
+13:44
+local as you see right here. So your application is now running on
+13:51
+local host. Right click or just click on it. It'll open it in a new tab.
+13:57
+As you can see in my screen, you should be able to see this alloy uh quick setup
+14:03
+easy alloy setup u web interface showing up and running in your local machine.
+14:10
+local cloud shell machine you should see two tabs billing setup and alloy DB setup and remember I told
+14:17
+you if you have multiple billing accounts or you're not sure if whether the right trial billing account is in
+14:23
+fact linked to your project or the project that you want to work on right so if you don't know that this is the
+14:29
+step where we fix it so how will we fix this everyone can do this there's no issue because even if it's the first
+14:35
+time you're using a standard pro a first project in Google cloud and a first billing account, no harm. You can still
+14:40
+do this step because it's only going to relink your active trial billing account to the project that you want to use in
+14:46
+this session. So remember the project ID that you saved. Paste it somewhere. Go
+14:51
+back and get your project ID. Paste it in the um cloud project Google
+15:01
+cloud project uh text box without any space or anything. the exact
+15:06
+project ID name and leave the billing account name empty. Don't type anything
+15:12
+in there. We are only dealing with active trial billing account. So you can leave it empty. It will automatically
+15:17
+find an active trial billing account. If you have other billing accounts, it will not touch them. It'll only look for
+15:24
+Google Cloud Platform trial billing account. So don't worry about uh linking a wrong account or anything.
+15:30
+All right. Now click the link to active billing account button. It will automatically link one of your
+15:36
+active trial billing accounts to the new Google Cloud project that you want to use. And that's it. You should see the
+15:43
+message that says successfully linked project so and so to your billing account so and so.
+15:50
+You're done. Move you're done with billing account linking. move to the second step which is the main uh theme
+15:55
+of today's uh not today but the this part of the application that we are implementing which is setting up the
+16:01
+database and databases cluster and instance and network configuration. So navigate to your second tab which is
+16:07
+alloyb setup and make sure your cloud project ID is already showing if it's
+16:14
+not showing copy paste the value. I already told you where you can find it. You can find it in the Google clouds
+16:20
+landing page right here by clicking the project picker and choosing your project
+16:26
+ID. Now leave the region as it is US Central 1. Leave the cluster name and instance
+16:33
+name as they are unless you already have these created in your uh current
+16:39
+project. If you have the same names for an existing LB cluster then change it.
+16:44
+If it is not if it's brand new project or if you don't have an alloyb cluster from the past then use the same name.
+16:53
+Alloy DB password type whatever you want that you can remember but I recommend for the sake of today's session type it
+17:01
+all small so that we can all collectively remember. Then click start
+17:06
+deployment. Once you click the button, it'll start loading your logs transparently, showing you the steps
+17:12
+that it takes to execute uh in order to set up your cluster, your instance, your
+17:19
+network configuration and everything permissions. It validates everything. I have put in some uh sleep commands in
+17:25
+between just so it like 5 seconds or 10 seconds just so it can confidently
+17:32
+complete the previous step before moving on to the next. Just in case while it's in transition, we don't want to overlap
+17:37
+steps. That's why. So yeah, you can check the logs for what it's doing. However, I also have it in the source
+17:44
+code in the GitHub repo which I will show right now.
+18:18
+All right, show of thumbs. How many of you were able to successfully click the start deployment step?
+18:27
+Okay, if you happen to encounter an issue or not able to get to that step, please follow the code lab. It's very uh
+18:34
+self-explanatory and we have created we have done exactly what is there in the code lab. Nothing new. password you can
+18:40
+keep whatever you want it for a for the sake of the session type it type it as
+18:45
+all small I don't know where you're clicking start
+18:51
+suchin you just have to click the local URL link the uh 127.0.0.1 0.1.
+19:06
+All right, I want to walk you through what the code is do doing behind the scenes. The the run sh when you did
+19:12
+that, it will behind the scenes call uh the alloyb script which is actually what
+19:18
+we are running. It basically takes your inputs for project ID, region, password, cluster ID and instance ID and with the
+19:25
+default names that we have uh created for VPC name, subnet name and PSA range,
+19:31
+it will start create it will start first validating whether your environment is authenticated. Then it'll move on to
+19:37
+make sure your project is set and then it'll move on to verify if uh if you're not authenticated it'll run
+19:44
+the O login step for you or it'll ask you to run the O login. If you see this error, then you have to run the G-Cloud
+19:51
+O login in your terminal and authentic verify the authentication and then you
+19:56
+have to proceed with running the application again. In that case, you probably want to change the cluster name
+20:04
+if you're rerunning the application in case it accidentally got it wouldn't have created anyway. So, you can rerun
+20:09
+the process again and just go with the flow again if you encountered this error. In my case, I didn't encounter that error. So, it is actually running
+20:16
+the next steps. the below the following steps which we'll see what it's doing right now. So it's going to enable APIs
+20:23
+and then after enabling APIs it goes into sleep for 10 10 uh seconds and then
+20:29
+it goes to network setup. Um this is where it's creating VPC and then it is
+20:34
+creating um subnet and then it is creating the private service access
+20:42
+um and then it's ensuring and then it's checking if the range exists uh and the peering is established. Um if not it
+20:48
+does those things uh and then it sleeps for 10 seconds and it moves on to creating a cluster again. After that it
+20:56
+moves on to create instance and then finally it says deployment complete check console
+21:03
+and in my case it's actually creating an instance right now. The console is a
+21:08
+summary tab. If you go to summary or the console here we can check whichever to confirm but you have to go to summary
+21:14
+tab which it will by default take you. It will give you the uh credentials of
+21:21
+your instance which is the cluster instance um host that is this IP address
+21:26
+and the port of your database that you need to copy and paste somewhere because we will need that for our application
+21:33
+today. All right. So this is where we are and
+21:38
+it'll take a few more minutes for this instance creation to complete because this is the step that takes Oh
+21:45
+wait I got resource exhausted
+21:56
+but I think that's okay. There is a way for it to selfheal. So I'm hoping that it is already done. Let's see what
+22:02
+happens.
+22:18
+Okay. In my case, there is a resource the quota uh is actually reached
+22:26
+for running the APIs and that's probably why I'm getting this. Um I can run it in another account that's not a problem.
+22:35
+Let me see what is the building value I have.
+22:56
+Yeah, I do have $5, so that's not an issue.
+23:06
+Okay. So, probably it is the load that we have at this point and that's okay. That's not an issue. Uh because it's a
+23:11
+trial billing account, we will uh there's a chance that some of you encountered this issue. Um usually when
+23:17
+you do it at your own pace and you restart this and you try this again, it'll work. You should be able to get
+23:23
+going with this. However, I want to ask if anyone was able to successfully get their instance created or in case it's
+23:29
+still uh in progress for some of you. Can you please confirm how many of you
+23:34
+were successfully able to get the cluster and instance created created for
+23:40
+you? Great. Some of you in progress for the next few minutes. Uh it'll be done.
+23:45
+However, don't worry for those folks who were not able to uh deploy the cluster and instance. That's okay. It's because
+23:51
+we are using a trial billing account one and we're all checking trying it at the same time
+23:57
+um in the same uh region. So that's another reason why this is probably having uh sorry this is probably
+24:03
+happening. Um don't worry about this. There is a deployed link which I'll be sharing with the folks. So we we'll all
+24:10
+be able to use that. So even if it is not created or it's erroring out that's okay. Uh just hold on.
+24:29
+But ideally, if I run it from a different account uh without a trial building account or even if it's a one
+24:35
+that's less taxed at this moment, you will be able to see um
+24:42
+it's set up really quickly. I'll show that.
+24:52
+Right. So, I'll show how to do that right now.
+25:18
+Okay, so I'm just repeating the steps in another environment so I can show you what the result looks like. It's pretty straightforward. You'll be able to get
+25:24
+going with the cluster instance. A lot of folks did it even yesterday and they were able to get it. Um, so it's
+25:30
+something very specific to the trial credits that we using today.
+25:40
+All right. So, it'll be running in the background. Don't worry about it. Let's move on to the next step in the code lab. Don't worry for folks who
+25:46
+encountered the issue that um I showed in my uh tab right now. Don't worry
+25:51
+about this. Uh it clearly shows resource exhausted. So, it's because of the number of um limits of APIs that we can
+26:00
+all request at the same time or I've been trying to use in this for this email account at this time. Um, so
+26:07
+that's why you're seeing this. Moving on to the codelab. Let's assume that the cluster and instance has been created
+26:12
+for us, right? I'll show you that in a bit. Anyway, we are running another instance in the background. Um, so I'll
+26:18
+show that once it's complete. Even otherwise, I have this cluster and instance ready uh for a session today in
+26:23
+case uh an incident like this happens because I know this with trial willing account anything can happen. So
+26:32
+let's move on to that part. So I have the cluster and instance already created right here. So I'm navigating into the
+26:38
+instance currently. We have the way you have set
+26:44
+up for folks who have set up the cluster and instance right now through the process that we just discussed. Um you
+26:49
+you will notice that it is set up for private network. It's not public. So I
+26:54
+I'm going to show you right now how to make a private network public. Uh which you probably already know. But where to find it in alloyb console is what we're
+27:01
+going to see right now. So if you scroll down right here in your cluster page, you'll see the instance uh instance name
+27:08
+and you'll see the connectivity link which shows view connectivity configuration. So click that. You should be able to see
+27:16
+a public connectivity disabled in your case. So if it is disabled, change that.
+27:22
+Edit it here and change the in check the box for enable public IP. It'll ask you
+27:27
+to confirm. Confirm that and add in your authorized external network as 0.0.0.0/z
+27:34
+that will expose your database to be public. This is only advisable advised for development environments or not even
+27:41
+you don't even have to do this for today's session but in case you want to try it out from your local machine you
+27:47
+would want to include the public IP there and that's the only reason otherwise it's not recommended to use it
+27:52
+for your actual production grade applications. Right? So there we go. We have our cluster and instance ready and
+27:58
+I'm navigating to alloyb studio from here. But before we go there um see as
+28:03
+you can see right here this is still going on. Uh my instance setup is still going on. Once it completes I'll show
+28:10
+you what your uh output looks like so that you will know when you do it at your own time later. If you want to use
+28:16
+alloy DB you can use this utility and you see what you can get it. All right what you can get when you use this
+28:21
+utility to set set up uh cluster and instance. Now, um, for folks, yeah, the public
+28:28
+part I'll repeat in a bit, but for folks who already, uh, triggered the process and it was still going on without
+28:35
+issues, have you been able to successfully complete it, can you please confirm?
+28:41
+Okay, if you Yeah, that's great. Yeah. So, if you had COD issues, you'll probably get
+28:48
+that successfully complete. All right. Feel free to use your own database uh and your own instance throughout the
+28:54
+rest of the session. For folks who are using who encountered errors, you can use the API link that I will give you at
+29:00
+that point. Don't worry if it says completed with warning. See what is the warning. If it if you're able to see the
+29:06
+summary tab with the IP with password uh sorry not password port and with the
+29:12
+cluster ID and um instance ID, then you're good. That's not an issue.
+29:19
+Yeah. If it errors out like you saw in my case, it won't even be able to create. See, if instance is created
+29:25
+successfully, then you're good. For folks who could not create the instance because resource has been exhausted,
+29:31
+only we need to use the existing API um link which I'll give you later when we
+29:38
+get to that part of the application. All right. So, right now we are all set.
+29:46
+No, you don't need to use a new project for every session. You can use an existing project. I just repeat the
+29:51
+create project sessions because we have a lot of new folks sometimes. So they need to know how to create a new
+29:56
+project. Uh you yeah you don't need to set up
+30:03
+public IP if you don't want to. We will not need that. If you want to set up public IP yeah if you got cluster and
+30:10
+instance ID in the summary along with port and host then you're good. All
+30:16
+right. So now um someone asked for repeating the public IP step I'll just quickly
+30:22
+tell you because we are not going to enable that right now but if you need you can do it um list the clusters go to
+30:29
+the alloy DB page how to go go to alloy DB in Google cloud console in the search bar type alloyb you will see the top
+30:36
+result as alloyb for posgress SQL click that and once you click that you will be in the alloyb's
+30:43
+um console landing console and then scroll down you will see all the available clusters
+30:48
+In my case, the instance installation is still going on and I'm going to use an
+30:53
+existing instance to showcase this point which I'm making. So click the instance. You should see two check marks, one for
+31:00
+cluster, one for instance. Click the instance and scroll down or just see
+31:06
+where you can edit the instance. Scroll down. You can see instance right there. Uh within edit the three vertical uh
+31:14
+dots. Click that and choose edit. And once you click edit, you should be able to see, scroll down, you should be able
+31:21
+to see a check box against enable public IP. The sections name is public IP
+31:26
+connectivity. Check that and add 0.0.0.0/ as your network. That will expose your
+31:34
+instance to be public. All right. So now that that's done come
+31:39
+out and from your instance go to the left hand side which is the navigation
+31:45
+menu under primary cluster you will see alloyb studio below overview click the
+31:50
+alloyb studio menu item it will take you to the alloyb studio uh log to your
+31:56
+database uh popup so click that database dropdown choose the default dropdown
+32:02
+which is posgress click the user dropdown choose posgress click the password text box and enter the password
+32:10
+and click authenticate. the password you know we set it up if you changed it type whatever you have if you didn't change
+32:16
+it it's alloy db all small all right so I'm here in my in your case
+32:23
+you will not see any table you'll not see anything in the schema you'll just see a blank uh empty placeholder for
+32:29
+tables and on the right hand side you'll see a query editor titled untitled query so click that this
+32:37
+is only for folks who have successfully created cluster and instance for folks who have errors, please don't do these
+32:43
+steps. You cannot because your instance is not created. You can just watch me doing this and then you can get the
+32:49
+deployed endpoint from me for MCP toolbox and then we can pick it up from there. For now, you can just watch.
+32:55
+All right. So now that we are done with this, let's go to the code lab. Go to
+33:01
+step four, schema provisioning of the code lab. Step four of the code lab, which is schema provisioning. Scroll
+33:08
+down. we have to enable extensions because we'll be using Google's ML
+33:13
+integration that is Vert.x AI from within the scope of the database itself and then we'll be using PG vector for
+33:19
+doing vector searches. So copy both the extension commands I'm sorry statements and paste it in the editor and run
+33:29
+again. This part is only for folks who successfully deployed the cluster and instance. If you had kota issues running
+33:36
+that or creating that, don't worry. You don't have to do this step. You can just watch me doing it and then you can get
+33:42
+the deployed URL from me. All right. So statement executed successfully. Now to
+33:48
+grant permission, grant execute, we'll have to do this step. Copy this grant execute command and come back to the
+33:54
+editor. Paste it. We are doing this to grant the execute embeddings
+34:00
+uh permission to the user named posgress. So run this. Why we need to do this? Because we need to allow the user
+34:07
+to run embeddings function because embedding function is a function that converts data into any from any format
+34:14
+to embeddings format which is a uh representation of data in the form of
+34:20
+vectors which is array of floats. All right. So this step is complete
+34:25
+also. So I'm going back to the code lab. We are in step four. We completed granting permission. The next one is
+34:32
+granting Vert.x AI user role. But before we before I go into that step, show of
+34:37
+thumbs. How many of you?
+34:43
+Great. Thank you. Passo DB also.
+34:59
+So the public host and IP that you got is not public. If you if you deployed the cluster and instance successfully
+35:05
+and you got the summary tab values, those are private network credentials.
+35:10
+Your IP and port are private. Just keep it there. we'll get uh you
+35:17
+have to follow the steps that we're doing right now to create the table. In your case, you probably
+35:23
+you you all can just watch these steps because I'm going to give you the data endpoint anyway. So just watch this. Um
+35:29
+the data endpoint is useful for us to use that in the application. So wait until we get to the data endpoint part.
+35:35
+I'm just going to follow the steps in the code lab so you can understand what I'm doing uh up until the point where we
+35:41
+deploy toolbox. Don't worry if all of us like even the folks who got it successfully deployed you can just
+35:46
+listen because I'm going to give you the endpoint for the data uh orchestration layer anyway so you all can use it right
+35:54
+so I'm going to grant Vertx AI user role to Alloy DB service account why am I doing this because we want alloy DB data
+36:03
+to be able to talk to Vertx AI and run LLMs right we want to talk to all the
+36:10
+models in Vertx AI so I'm going to copy this command. This is a cloud shell command. So, I'm going to go to the
+36:16
+console. Um, I'm going to open the editor.
+36:23
+It's already running the application still. Okay, before I go to that step, remember I told you I'll show what once
+36:28
+the cluster and instance uh is created for the Alloy DB configuration, it will
+36:34
+take us to the summary tab and this is what it'll look like. So, it's successfully completed for me. Now
+36:40
+finally the cluster is so and so instance is so and so region project you
+36:45
+will get your VPC and subnet and if you reveal the private IP it'll show you the IP address port and the the details as
+36:51
+well. So you will need this in order to connect your application to this data
+36:57
+source through orchestration or without orchestration. You need this anyway. So whatever you see right here these are
+37:03
+private network configuration details. We need to paste it somewhere so we can use it in the application. In my case, I
+37:09
+already have this um set up in a cluster and instance. So, I'm not copying it
+37:16
+right this second because I'm going to go through the other instance that I already started this in. All right. So,
+37:21
+this is what it looks like. I just wanted to show to you if it did not give you those quota errors. This is what you
+37:27
+would have seen. You can later try it out at your own time. Yeah. So, now I'll close this tab because we are done with
+37:32
+setting up the Alloy DB part. Now, what I said, remember what I said? We are in
+37:38
+step um grant vertx AAI user role role to alloyb
+37:44
+service account of the codelab. So I'm copying this cloud shell command. I'll paste it here. Oops. Yeah. So what this
+37:51
+basically does is it gets your project project ID and it creates the service account of alloy DB and it grants it
+37:58
+Vert.x AI user role. It is telling alloy DB user now you can talk to Vert.x AI.
+38:03
+That's basically what that command does. Next is to create a table.
+38:09
+All right. Um so creating table creating uh so what are the tables we have? We
+38:15
+have transit policies. This is to store uh policies of uh the buses or the
+38:20
+basically the the whole business that we have which is the symbol transit right
+38:26
+so whatever we have as policies that is being stored here. Uh it is already converted into structured data. It was
+38:32
+unstructured once but I converted into structured data and it's stored here. And then we have intercity bus
+38:37
+schedules. This will have the trip details. This is the actual lookup like
+38:42
+the source data as to how many cities are served, what are the cities uh from and to and what is the duration, what is
+38:49
+it start time, what is the reaching time, all those things are here. And the booking table is a transactional action
+38:55
+data. This only gets data if you make any action. So I already have these tables created. So I'm going to run this
+39:01
+and show you what the data is looking like. Let's do that. You don't have to do these steps because I'm going to give
+39:07
+you the data in point. Just watch this so you can see what data you're dealing with. So here I have
+39:13
+three records for policies. I have pet policy, I have luggage policy and refund policy. As you note here, it already has
+39:21
+the values. And where are these values coming from? It's coming in from the same step in the data uh so in the code
+39:27
+lab under data ingestion. As you can see right here, transit policies. I'm converting the policy text into
+39:33
+embedding by running the embedding method on the model text embedding O
+39:39
+using the model text embering O5 from Vert.x AI on the text
+39:45
+that is the policy text. All right. So I have three policies for pets, luggage, and refund. The next thing I'm inserting
+39:52
+records in the bus schedules table. So let's go and see what it looks like.
+39:59
+So the bus schedule has the trip ID or uh origin city, destination city, departure, arrival, everything. Uh seats
+40:06
+available, ticket price and so on. That's it. And then we have the table
+40:11
+for bookings. It doesn't have any data in the beginning because you're just deploying it, right? Afterwards, it'll
+40:17
+have data once you start testing your app. That's it. So our data ingested. Now we are all set to understand what
+40:24
+tools we are going to use for this agent and what is toolbox
+40:30
+right so we already have the database set up right now you also have it I'm
+40:36
+going to give you the data endp point we have three tables we have all the data that we need in these tables now
+40:43
+our agentic application which the user will interact with needs to talk to this
+40:49
+data source so in In order for your data source to be edible for your agent or a
+40:55
+multi- aent system, you need to make sure it is exposed in the form of
+41:01
+understandable context, right? That's what we call tools. Tools are uh
+41:06
+contextual uh or sometimes runnable, sometimes services. They kind you can assume the
+41:13
+assume tools to be kind of microservices or even smaller than that in some cases
+41:18
+which are capable of performing a specific or intending to do a certain activity. Right? In our case, let's say
+41:24
+booking a trip can be an activity that can be a tool. Finding a bus schedule with a two and fro uh or start uh origin
+41:32
+location and destination location could be a tool. So any target action based
+41:37
+contextual uh service is what we call as tool. Anything that can be um
+41:44
+categorized into a bunch of statements or when I say statements these are not
+41:49
+um prompt statements these are executable statements like programmable statements right so that's what we call
+41:54
+as tool tool is anything that your application can do either independently or in collaboration or in integration
+42:00
+with other components. So your agent needs to talk to your data source through these tools. So how are we going
+42:06
+to use tools not directly right because traditionally we have used our database
+42:12
+directly linked to our application which has caused a lot of issues sometimes because your agentic application needs
+42:17
+to be changed every single time there is a change in your tool or in your database. uh and not just that security
+42:24
+becomes an agent's problem instead of rather just being a data problem or data sourc's concern. It becomes a concern.
+42:31
+So every single concern trickles down into all components of your application which is what we don't want. What we
+42:38
+rather would like is to separate concerns, separation of concerns. We have database to do its own thing. We
+42:45
+have application agent to do its own thing and then we have an orchestration framework to conduct your agent. And
+42:51
+then the main part which is the orchestration layer that we are going to use here is the MCP which is model
+42:56
+context protocol toolbox for databases. You would have heard of MCP. So what if
+43:01
+you have not MCP is uh basically a protocol that tells you
+43:07
+how to connect your tools to your agents. But MCP toolbox for databases is
+43:13
+a similar protocol but it is focused mainly on databases. not just for orchestration, not just for connection
+43:19
+or integration, but also for security, observability, setting up, monitoring and a lot more capabilities, right? So,
+43:27
+recently we launched MCP toolbox for databases, Java SDK. We also have Python SDK. We also have uh JavaScript,
+43:34
+TypeScript and all that, Go and all that. But recently um earlier uh sorry late February we launched the Java SDK
+43:41
+for MCP toolbox for databases and that is what we're going to use today to make our data sources that is tools talk to
+43:49
+our agent. So what does this mean? Does does this mean your tools can only live
+43:54
+in aoid DB or only in the databases that Google cloud supports? No. You can have
+43:59
+data or tools written on multiple databases even databases that are
+44:04
+provided by other cloud platforms or even independent databases or data services or you can write your own
+44:12
+endpoints for that matter your own HTTP services. You can bring uh many number of data sources and have them anchored
+44:19
+in one MCP protocol server MCP toolbox server for databases. So that's exactly
+44:24
+the power of MCB to Toolbox for databases so that you're not just vendor locked in but also uh not just not
+44:31
+vendor locked in but also able to handle multiple tools across platforms not just
+44:37
+across agents and handle them all as part of your multi- aent system. So we're going to use that today in the uh
+44:43
+application. So how are we going to use it? So this is also a step that you don't have to do. you can just watch me
+44:50
+do it and I'll explain what it does because the endpoint that I'm going to give you for the data is of the MCP
+44:57
+toolbox. So directly you can use that in the agentic application that you will build. You will be building starting
+45:03
+step uh six the next step. This step you don't have to do because I'll give you the end point. All right. So I'm going
+45:10
+to set up the MCP toolbox server for three tools or maybe four four tools.
+45:16
+The first tool is finding bus schedules. Next one is finding like querying specific schedules with uh origin and
+45:23
+destination locations and then booking tickets is another tool and searching
+45:29
+policies for the trip that is another tool. So four tools. So what is a tool
+45:35
+in this case? MCP toolbox allows you to write just an just a YAML file or even generate a YAML file visually and then
+45:43
+uh write queries. So you might be thinking oh in that case I do I have to write queries for every single scenario
+45:50
+that the user may encounter or the user may ask not necessarily there's a concept called NL to SQL in alloy DB and
+45:56
+in MCP toolbox which allow you to have open-ended query uh open-ended um
+46:02
+interaction between your agents and tools but we're not covering that today. So we'll just go with what we have which is this EML file. So I'll show you how
+46:10
+I'm going to set this up. Right. So I'm going to create this MCP toolbox directory just to make sure um
+46:20
+I have a brand new folder for this project just for the MCP part right so
+46:25
+I'll make directory symbol bus toolbox it is created and then I navigate into
+46:30
+that directory
+46:37
+cool now I'm inside the directory what I'm going to do is I'm taking one of the most recent versions of toolbox. And
+46:44
+this is actually downloading the binary and storing it in this folder that we just created.
+46:51
+So, hit enter. There we go. Um, there's not enough space. So, it says it
+46:57
+cannot uh do it. But maybe I already have this. Let me
+47:02
+just quickly see.
+47:16
+Do we have it? Do I have it?
+47:22
+Okay, maybe I'll try here.
+47:43
+I'm just trying to show you what it looks like the YAML file. All right.
+47:56
+Okay, there we go. Um, so
+48:22
+So the toolbox is actually downloaded, right? The one that we installed right now, that's already done. I'm going to
+48:28
+show you where this uh where is my
+48:38
+tools? Okay. So this is the tools.l which I showed you there. So this is what we have right now. We have to
+48:44
+define the source how it's connected. All right. And then we authenticate it with a deployed version of your uh MCP
+48:52
+endpoint which is what it already does. Meanwhile, I'll open this workstation.
+48:58
+So since I don't have enough space here.
+49:21
+Just bear with me for a minute. Yeah.
+49:28
+All right. So, here we go. This is the toolbox that we saw. we have to authenticate it based
+49:34
+on the deployed toolbox endpoint. So how will we deploy that endpoint? I'll come
+49:39
+to that in a little bit. But just know that we have u the tools.yamel and then
+49:44
+we have a deployed endpoint for the first time you're running this tools.l you will not have a deployed endpoint.
+49:49
+You'll have to come back and edit this toolbox tools.yamel YAML to to paste the same deployed uh endpoint of your
+49:56
+application here and then go to tools and these are the tools we already looked at in the code lab and we've
+50:01
+already covered it so we don't have to revisit that right now. Now I'll show you how to um
+50:08
+how to install this toolbox and get the tools.yamel to run in your local.
+50:17
+Basically it's a very simple step. We created the folder and then we download the binary for toolbox and then directly
+50:24
+create a new file called tools.yamel just like what I showed you right now and then go down to the codelab. You can
+50:30
+see you can either run this command to open it locally or directly you can test it uh by deploying it to cloud run. The
+50:37
+reason we are deploying it to cloud run is because you want the MCP orchestration layer to be accessible by
+50:44
+all of your applications not just or anywhere that your agentic application. So we want to deploy it as in cloud run
+50:51
+rather than having this toolbox server running locally because your application should be able to access this and the
+50:56
+whole point of having it in as an individual or independent service is so that it's accessible for your agentic
+51:02
+applications. All right. So I'll have to wait for this
+51:08
+workstation to launch because I need to run these commands for you. All right. So let's say we have our tools.yamel
+51:15
+created. We have toolbox binary downloaded. Now we are just able to run this command. Uh we have already enabled
+51:22
+services. So just this one command right here which is g-cloud run deploy. Uh
+51:27
+this is the name of our um endpoint for toolbox toolbox symbol transit. And then
+51:33
+uh we provide with all the parameters that we need to for this one. And we we
+51:38
+have a we have our tools.yamel stored as a secret. The reason we are doing this is your um toolbox deployment requires
+51:47
+your tools.yamel to be accessible and for it to be accessible for this particular command we store it in a
+51:53
+secret. And then we make it allow unauthenticated because we want our toolbox endpoint to be accessible by all
+51:59
+our applications. If you for your production application you want to use service account you can do that as well
+52:04
+but for the demo purposes since we are if you're using public network use the first command if you're using a private
+52:09
+network use the second command and you will be able to deploy our alloy db data
+52:14
+source as tools that we declared in the tools.yamel and use cloudr run deployment to get our data running on
+52:22
+cloudr run. So let's assume we have completed this step uh just because I know that we will have uh coder issues
+52:30
+in uh installing the all at once. So that's why I have the service prepared
+52:35
+for you. So I'm going to give the endpoint that was supposed to be the result this particular step. All right.
+52:40
+So I'm going to share that right now with you all.
+52:47
+It's there in the chat right now.
+52:53
+So I've pinned that.
+52:59
+So um this is the endpoint for toolbox server which we are going to be using throughout our application in the next 5
+53:05
+to 10 minutes that we'll complete uh cloning our app and changing um the data endpoint. All right. So why do we need
+53:12
+this endpoint? Because some of us were not able to set up the database because of the quota issue. Right. Um yes to
+53:21
+answer the question getting client ID in the tools.yaml let me get to that point really quickly.
+53:28
+So the question that's asked in the chat is very valid. We don't have it to begin with initially when you're deploying the
+53:35
+tools.yamel to cloud run for the first time. What if you know for sure this is the
+53:40
+name that you want to give in the cloud cloud run deployment and if you know your um project number which you will
+53:46
+know you can you can declare that this is how your cloud run URL will look like. So you will know you can frame
+53:54
+this while this is not at all available to begin with you can frame this you can form the string and you can include it
+54:00
+in client ID but if you don't have it that's okay you can remove this oervices
+54:05
+in the first run deploy this in cloud run and take that endpoint and come back to o services and put this back that's
+54:11
+all and then redeploy it so let me show that really quickly I'm not going to deploy it right now but I just want to
+54:18
+show to you what uh how our endpoint is placed And this is exactly what your
+54:23
+endpoint will look like. The only things that will be will be different is your project number and whatever name you
+54:29
+provide for the toolbox endpoint. So I hope the takeaway from the steps that we discussed so far is so far we have just
+54:35
+set up a Lloyd DB database. We have insert created the table created the data and then we went into MCP toolbox
+54:43
+which is the orchestration layer between the tools and our agentic system. So this toolbox will have nothing but one
+54:50
+file which is tools.yamel. yl which hosts our tools the four tools that we
+54:55
+need for this project. Uh and these four tools are available as part of this tools.l which I already showed right
+55:02
+here. Right. Let me open my active project so I can actually show you what the act uh
+55:08
+the final tools. animal looks like.
+55:24
+There we go. So, this is the tools.l for the deployed uh link that I've shared
+55:30
+with you. Is this the one that I shared with you here? Either that or this. Either one will work.
+55:38
+All right. uh one is with a so
+55:45
+let's go with the second one so go with the second link that I've shared with you right so why are we looking at this
+55:50
+why is this important because this is the tools throughout when you're deploying this into cloud run for the
+55:56
+first time you will not have this client ID that's okay you can just leave this part out and deploy it and then come
+56:02
+back include the deployed endpoint here and then
+56:07
+um and then test your uh like replace this client ID with your deployed endpoint. That's pretty much it. So why
+56:13
+did I share this endpoint with you? Because I asked you not to do the data part, not to do the MCP part so that you
+56:20
+can listen in because all the deployment and everything will take a few minutes, right? We cannot accommodate all the
+56:25
+steps for everyone answering questions why what is the issue? We can't address that. So I made available uh ready uh
+56:32
+ready to go uh MCP endpoint. So MCP toolbox endpoint so we can all get
+56:37
+straight to the application development part. That's it. So now let's head to the next step. I hope you all understood
+56:43
+the the point like what is MCP toolbox and why you're using this. Um show of thumbs
+56:50
+uh for like people who understood can you please confirm that this was
+56:56
+what is MCP toolbox? Why we need to do this where it is placed in your agentic system and all that. All right. Yes, the
+57:05
+dot / toolbox in your local may not uh work for everyone. The reason is your
+57:10
+alloy DB is private, right? So your public network unless you enable public network, it won't work locally. Directly
+57:17
+deploy it in cloud run uh K if that helps you. Yeah,
+57:24
+perfect. Now let's move on to the code lab and go to the next step which is agent application. So this is the part you all want to start getting hands- on
+57:30
+again. So far we have set up the data. We have set up toolbox. Toolbox just imagine this as a center as an
+57:37
+orchestration layer between your tools and your agent. That's it. Now we have
+57:42
+to set up our application for the agent which is also straightforward. This is a clone command. So copy this get clone
+57:48
+command. Come back to your cloudshell terminal.
+57:59
+Yeah. Come back to the cloud shell terminal. Make sure you're in your root
+58:04
+directory by uh typing cd. Come back to your root directory.
+58:13
+All right. So, I'm here right now uh in my root directory. Go ahead and play paste the git clone command that you
+58:19
+copied from the codelab. There we go. It's not showing my project
+58:24
+ID, so I'm going to adjust that a bit. Um, checkcloud config set project.
+58:42
+If this happened to you, you also need to set your project. Okay, perfect. So now I'm going to paste the git clone
+58:47
+command which is copied from the codelab. get clone
+58:53
+and the f and the repository that it's showing and hit enter
+58:58
+in my case it already exists so I'm not going to create it again so please go ahead and go ahead and run the g clone
+59:04
+command in your terminal all right now go back to the codelab and go to the
+59:11
+next step which is change directory which is basically going inside the repo and going into the subfolder and going
+59:17
+into the project folder symbol transit so copy that from the code lab you have to follow these steps starting
+59:25
+step six of the code lab which is get clone and then the second step which is cd navigating into the symbol transit
+59:32
+folder. So paste that and navigate into the folder and as you can see
+59:53
+What happened? One second.
+1:00:16
+Okay. So, I have a different folder. Don't worry about it. Just follow what is there in the codelab. We have already
+1:00:21
+cloned the project into m uh just get by using the get clone command. Let me
+1:00:28
+clone it again because it's taking me to a different place. But it's it's because I already have this project that's why. Don't worry about it. Just follow this
+1:00:34
+command. Copy this git clone command. I'm just repeating the step because uh I have an issue that's why. But I'm going
+1:00:40
+to run it right now again.
+1:00:48
+Why is it so slow? Yeah, here we go.
+1:01:10
+All right. So, I've cloned by using the first step. Now I'm going to copy the second change directory part.
+1:01:19
+All right. So cd you can copy directly from the code lab. I'm not copying it because I changed the name of my landing
+1:01:25
+folder. Don't worry about that. You just copy what's there in the code
+1:01:31
+lab for CD. Yeah.
+1:01:37
+All right. And hit enter. Now I'm inside the working directory which is symbol
+1:01:42
+transit. So this is the project that we want to be working on right now. Now that you're in there, it should create a
+1:01:49
+project in your editor. Now toggle between editor and terminal by clicking the open editor button in your terminal.
+1:01:55
+You should be seeing that. In my case, I'm not seeing because I'm using a workstation. Don't worry about it. You should be able to see this open editor
+1:02:01
+button or the pen icon right here. So, open that editor and you should be able
+1:02:06
+to see what I'm seeing right here.
+1:02:14
+This project structure, you should see symbol transit. You should be able to see u the source directory, the main
+1:02:21
+symbol, the Java cloud code symbol directories, and then you should be able to see the resources folder and so on
+1:02:27
+and so forth. Yeah. So, you should be able to see all of those things. And once you see that come back here
+1:02:35
+we'll do a quick code walk through to see what is there in the code and then we'll jump into the next step which is
+1:02:41
+running the application. We'll first deploy it on cloud run directly and then we'll run uh we'll test it out. The
+1:02:47
+reason is if we start testing it locally again once again we might run into issues. So we'll do a direct cloud run
+1:02:52
+deployment uh while we change all the necessary variables instead of running it locally. But let's look at the code
+1:02:58
+first. So the only thing that we're going to walk through in the code is a simple transit controller of Java which
+1:03:04
+is inside the source directory under web. So what we're doing here is basically we have uh like I said we have
+1:03:12
+environment variables for project region model name which is uh in this case we
+1:03:17
+going to use Gemini 2.5 flash. You will see that in the variables that we are passing to cloud run. And then we have a
+1:03:22
+prompt instruction for system instructions that will tell what this uh main agent is supposed to do. This the
+1:03:28
+transit agent is supposed to do. And then we have a toolbox bridge which actually connects all the tools that you
+1:03:34
+have defined in your tools.yamel to your agent. So that's what you see defined in these uh in this particular server in
+1:03:41
+this particular class the four tools that we have defined in our tools. You you don't have to red define everything
+1:03:47
+here. It is just a reference to what you have used in the tools.yamel YML and then comes the part where the main part
+1:03:53
+where you initiate um the whole thing by passing in the uh credentials using
+1:03:58
+Google's application default credentials and then you pass um you define the methods for find all schedules what it
+1:04:05
+needs to do uh with the response right basically when this tool is called what happens with the response so those
+1:04:12
+definitions are defined in these methods um so that's pretty much it the only other part which you need to replace is
+1:04:20
+um the endpoint which is defined in this variable called
+1:04:27
+I'll tell you what the variable name is MCP toolbox URL. So we have to define it
+1:04:35
+but don't worry we'll define it all together in the cloud run deployment step. All right so this is basically
+1:04:40
+what the code does. It basically has a um root agent and a couple of sub aents.
+1:04:46
+uh all of these are designed in a way that they can talk to the tools the four tools that we have defined in
+1:04:51
+tools.yamel uh and defines whatever it needs to do each of the tool needs to do with a response and finally um we are
+1:04:59
+using the toolbox as an orchestration layer to pass the endpoint directly as a
+1:05:04
+data source instead of if you see nowhere in the code we have a Lloyd DB connection or anything. So if you change
+1:05:10
+anything for example if the price of the bus changes or any logic changes in your database you just need to tweak your
+1:05:16
+toolbox layer you need not touch your agentic layer at all. All right now
+1:05:22
+going further let's do the cloud run deployment go to step 10 in the code lab we have already discussed the toolbox
+1:05:28
+significance early on so we are going directly to step 10. All right so go to the part where you
+1:05:35
+have cloned your application. Show of thumbs, how many of you were able to successfully clone your application?
+1:05:42
+It's just clone your applications, right? There should not be an issue with cloning your application in your local.
+1:05:49
+That's it. Yeah, it should be straightforward. You clone the application and you navigate inside using the cd command. That's it. Now,
+1:05:56
+making sure you're inside the root directory. All you have to do is go to the code lab, go to step 10,
+1:06:05
+copy the G-Cloud run deploy command from there.
+1:06:10
+Copy it or wait for me to paste this in the chat. Paste this somewhere because
+1:06:15
+we need to modify a few things. What do we need to modify? If you are able to see my screen right now, I'm modifying
+1:06:21
+it right in front of you so that we can all do it together. Um, you'll see the toolbox endpoint that I shared with you
+1:06:29
+all in the chat. So, we're going to go back to that. Copy that endpoint.
+1:06:40
+Come back and replace the MCP toolbox URL with that value end to end. Right?
+1:06:48
+And then project ID placeholder including the angle brackets. You need to change that to hold your project ID.
+1:06:58
+Next region, leave it as it is. Gemini model name, leave it as it is. That's it. No, nothing else needs to change.
+1:07:04
+The only change in your case is replace your project ID and the uh endpoint
+1:07:11
+which I shared in the chat. If you don't know what it is, I'll share it again for your for folks who probably accidentally
+1:07:16
+missed that out. Okay. Thanks Mahes for that.
+1:07:32
+Yes, you can see agent visualizer but this is not a low code agent. This is actually a coddriven agent. You can you
+1:07:38
+have visual representation for MCP. Uh but we let's deploy this and explore how to do that later. Yeah, let's we are
+1:07:44
+doing it the code way. There is no what we did yesterday was simple like fully
+1:07:51
+uh what do you call that um it's an out of the box solution with um drag and
+1:07:58
+drop style agents it's not really uh coddriven or some customiz it is customizable to a certain extent but not
+1:08:04
+programmable but what we're doing today is an open source framework we're using lang chain for J if you look at the code
+1:08:09
+in the controller you will see where you've used lang chain for J how you've used the uh services to interact with
+1:08:16
+MCP toolbox and all that right so that's exactly how we are doing it program programmatic way but there is a there is
+1:08:22
+a way to visualize toolbox server we are not going to do that right now I'll show that after deployment now that we have
+1:08:29
+changed the um uh environment variables paste it here in your cloud shell
+1:08:34
+terminal and hit enter sorry I didn't copy it
+1:08:42
+let me copy it and paste
+1:08:48
+You also go ahead and do this and hit enter.
+1:08:57
+It'll ask you for region of deployment. Say US Central 1, which is 35, number
+1:09:03
+35. It'll take a couple of minutes here or
+1:09:08
+maybe if it's fast it probably will get done in 1 minute or so but let's give it
+1:09:15
+some time. Um so once this is done what you'll see is the application deployed
+1:09:23
+and running in the name symbol transit. I think I already have it running.
+1:09:30
+I can open it but let's still wait.
+1:09:37
+In the meantime, I can show you also how to visualize it.
+1:09:45
+Yeah, uploading sources right now.
+1:09:55
+Yeah, I can paste the command here. It's just that you still need to change your project ID. You can't uh you need access
+1:10:01
+to the project ID. There's a placeholder.
+1:10:11
+Yeah. So, this is the command you use. But remember to change the project ID there.
+1:10:19
+Yes, you will get a recording of this. So, it's doing the build process. So,
+1:10:26
+let it run. In the meantime, if you can see my screen, this is what your deployed
+1:10:32
+application will look like. You can directly interact with it. Uh just say,
+1:10:37
+"Hi, I can you tell me all the routes.
+1:10:50
+There we go. So it is able to interact with your database through MCP toolbox and is able to provide all the unique
+1:10:57
+roots that are currently available. But do you think we stored it in uniquely? No. This is all through your agent. Your
+1:11:05
+agent is intelligently able to understand the data. If you look at the tools query, you will see the fine bus
+1:11:12
+schedules. We are just getting all the trips, departure time and everything and we just leaving it there. It's the
+1:11:17
+intelligence of your agent and the connectivity that you have with MCP toolbox that is that is allowing it to
+1:11:23
+fetch the unique um cities that are available and the unique routes that are
+1:11:28
+available and list it to you. All right. So this is why we call it action agent. This is why we call it actionable. Now I
+1:11:35
+can say show me routes between Boston and New York.
+1:11:44
+All right. So mine is in the last stage of deployment which is creating revision. Anyway, that will go on for a
+1:11:49
+bit. Meanwhile, let's um just interact with the agent. How many of you got your uh deployment complete already?
+1:11:59
+Okay. In progress. Show of thumbs.
+1:12:05
+in progress deployments.
+1:12:15
+See when I'm copy pasting here, it's possible that there are some you
+1:12:22
+need to replace the that's why I said copy the cloud run deployment from the code lab and make change for your
+1:12:28
+variables accordingly. Looks like you're trying to copy from chat and obviously it'll have some
+1:12:40
+No problem. Take your time. You will have time. This is an L300 level uh lab. It's not supposed to be done in one and
+1:12:46
+a half hours. We um wanted to do this because it's more about the architecture
+1:12:52
+when you're building your own applications with it. Um and you have to take it back and try it out at your own time. That's why it was simplified to
+1:12:59
+give you the endpoints and you just have to clone the application and deploy it in cloud run. That's all uh during the
+1:13:05
+session.
+1:13:10
+Yeah. Yeah. All all the links will be shared. All right. So anyway, while we were speaking here, my application got
+1:13:17
+deployed successfully. So I can open that now and test the same application
+1:13:24
+or we can continue the discussion that we were already having with the previous agent that I had already deployed. If you
+1:13:31
+Yeah, it's the same thing, I guess. Same. I use the same name. So, the same app showed up. Anyway, so if you can see
+1:13:37
+the routes between Boston and New York, it was able to fetch literally everything everything that's there. So,
+1:13:42
+now I'm going to say book trip ID or
+1:13:48
+book trip for a B. So, if it is asking me to provide a trip
+1:13:55
+ID along with the name. So it's saying I can help you book a ticket but give me your trip ID. So I'll just paste it
+1:14:01
+because it is actually giving me the trip ID. So I copied it and I'll paste it. And now it should be able to provision
+1:14:08
+the ticket for this. There we go. It successfully booked a ticket and the booking ID is confirmed. And if you
+1:14:13
+notice this particular booking ID previously had seven available tickets.
+1:14:19
+Now I can ask a question. How many tickets are left with this trip ID?
+1:14:30
+So and so. Now there is no specific query defined for this question
+1:14:36
+in the tools. Right? See, but the agent was able to
+1:14:42
+successfully derive that for us. This is the intelligence of the natural language querying to the question user questions
+1:14:49
+to conversion of queries. Number one, even though we haven't used ML to SQL here, uh since we have exposed all the
+1:14:55
+data through our first tool, if you see the tools throughout here, uh I told you we have explicitly mentioned here is all
+1:15:02
+the available bus schedules. Here is all the bookings data. The agent itself is
+1:15:07
+intelligent enough to understand the data that you have. Since I have loaded all the data to begin with, it
+1:15:13
+automatically booked your ticket and tells you that it looks like you have
+1:15:18
+six tickets available for this trip remaining, trip ID remaining. So
+1:15:24
+that's or five tickets left for this particular one. So that's exactly what uh how intelligent your agent gets based
+1:15:30
+on the tools that you're defining, right? Um so you can go ahead and ask questions about policies. Um tell me if
+1:15:37
+I can bring my one-year-old Golden retriever puppy.
+1:15:46
+So based on the available information on policies, it is doing a vector search here because that's exactly what we have
+1:15:51
+defined in our tools. So it is saying large dogs are not permitted but you can bring small pets under so and so uh
+1:15:58
+theme. So that's pretty much it. This is the uh session for today. Uh for result submission, you just need to take a
+1:16:04
+screenshot of this agent conversation. That's it. And then paste it in the URL.
+1:16:09
+However, I know that this is a complicated lab. It was not meant to be Lund. It was not meant to be completed
+1:16:15
+in 10 15 minutes. You were supposed to go through this journey of setting up setting up MCP doing it end to end.
+1:16:22
+However, because of the time constraint and also because of the resource constraint in terms of the trial billing
+1:16:29
+account and the resource exhaustion, I was already prepared to give you the endpoints. Um, so you don't have to
+1:16:35
+build the database at your end. you can just directly use the endpoint for MCP. What I want you to take away from the
+1:16:41
+session is that understanding of toolbox. What is toolbox? Why do you need it? So I hope that part is clear
+1:16:47
+for you all. If it's not clear, go to step number eight in the code lab. It explicitly talks about what MCP is. I
+1:16:54
+explained that to you. It's like a USBC, a universal USBC for your AI applications. It basically converts or
+1:17:01
+um allows your tools to talk to your agents. What is MCP toolbox for databases? This is an open-source
+1:17:08
+service from Google that connects your database tools to your agents but not
+1:17:13
+just restricted to a particular platform or provider but across platforms across databases and across uh enterprises or
+1:17:21
+any particular provider that you have and what we are using the Java SDK for MCP toolbox.
+1:17:28
+So we are able to consume tools we are able to ensure type safety. There are so many things we've done in this
+1:17:33
+application which you probably did not um experience in this session but if you go through the code you'll understand
+1:17:39
+why we have done what and the only thing we have done in the pom.xml is include this dependency if you compare it with
+1:17:46
+python is the requirements.txt uh in Python that's the pom.xml for Maven applications in Java and here we
+1:17:52
+have included the MCP toolbox dependency 0.2.0 zero version and this is why we are able to use MCP toolbox and we have
+1:18:00
+used lang chain forj library for the agent framework itself. Ideally you would have used ADK in yesterday's
+1:18:05
+session you use the visual builder framework but in today's session we used lang chain forj because we didn't want
+1:18:11
+to just tightly couple all your frameworks within one provider. So we just brought in lang chain for j which
+1:18:18
+is um lang chain is quite popular. So lang chain forj is popular equivalent it's equivalent to it to its python
+1:18:24
+variant lang chain forj for java. Now for someone who asked how can I access this visually there is a way when you
+1:18:32
+deploy your toolbox if you go to step number five in the code lab scroll up top u there is a command that says dot /
+1:18:39
+toolbox spacey ui running this command
+1:18:44
+will open up your tools in a interactive user interface that will allow you to
+1:18:50
+test your tools directly in the web UI. So that's why this tool is useful. But
+1:18:55
+for this to be tested, you need to make sure your database is locally accessible. In which case, you have to
+1:19:01
+make it public or you have to allow list your IP address for your local machine. Um in the place where I showed you where
+1:19:08
+you can enable public IP or when where you can enable uh whitelisting a partic or allow listing a particular IP
+1:19:14
+address. That's pretty much it. So for result submission, go to step eight or sorry, step 11, the demo part. If you
+1:19:21
+demoed it, if you completed the application cloning and cloud run deployment, the last screenshot is what
+1:19:26
+you will be able to test by yourself uh as I showed here. And this is the screenshot that you need to submit for
+1:19:33
+today's result, today's lab. I know it's a difficult one, but I hope it was useful for you in understanding the
+1:19:38
+concepts and architecturally. Um yes you will get a recording by
+1:19:44
+morning because since it's a lengthy one and a half a hour session with so many folks joining in processing time will uh
+1:19:50
+take a few hours which will be past midnight so you'll be getting it first time first thing in the morning
+1:19:58
+okay with live session too but just note that the top uh submissions will be the ones that are completing along with us
+1:20:05
+and they'll probably submit it but it doesn't matter you will still be a lab champion and will be recognized with the
+1:20:11
+Top 25 will be the folks who submit the results as part of the session. Show of thumbs, how many of you were able to
+1:20:16
+successfully deploy it in cloud run and get the result for the agent. Yeah,
+1:20:21
+you got the agents. Cool. Um again in tomorrow's session um we have A2A
+1:20:29
+framework but that's bas that's a Python application. Um I don't think we have MCP toolbox in that. we will just be
+1:20:35
+building a visual uh Gemini visual uh model driven agent. So that's also
+1:20:42
+pretty intriguing. Um I'll make sure that for the next session onwards like not for tomorrow is possible to complete
+1:20:49
+in an hour uh pretty much straightforward but the session afterwards I'll make sure that we get to the end point straight away and uh all
+1:20:56
+of the remaining sessions the next three sessions are in Python and so uh a good
+1:21:01
+news is that we have one more project that is created by another developer advocate in Google and that is scheduled
+1:21:07
+for Monday. I know that this was not this was not a planned uh session to
+1:21:12
+begin with. Uh however, you feel free to attend on Monday uh in addition to all
+1:21:18
+the five five sessions that you complete this week. Yeah. Um again, we have only
+1:21:23
+three lab submissions this season. You don't have to submit sessions or uh lab
+1:21:29
+results for all the se all the sessions this season. However, if you submit, it's great. Um your score will go up.
+1:21:34
+Yeah.
+1:24:42
+Yeah, so sorry folks, I dropped out uh because of battery. Um but what I was
+1:24:48
+going to say is you will get the details and everything related to the recording sess the sessions recording and other
+1:24:54
+things in your email. Yes, the session's done. Um you will get
+1:25:01
+all the necessary details. I my my laptop died and I had to to kind of change the room and connect
+1:25:08
+it into power. So that's why I dropped out abruptly.
+1:25:26
+I'm looking at the questions. How to submit screenshot? You would have received it in email. Uh Sharon, if
+1:25:32
+you're still there, if your agent is not responding,
+1:25:39
+what could be the reason?
+1:25:46
+I have to see your logs. If the agent is not responding, first thing is maybe you haven't the allow unauthenticated is
+1:25:52
+probably not working. Um but I we need to look at your logs for more things.
+1:26:00
+Yeah, Sharon, you will have it. You would have registered. If you registered, you would have received an email. Um, how I don't know when you
+1:26:06
+registered if it's last minute, you'll get it along with the along with the session recording. I'll send the details about uh where to submit. But if you if
+1:26:14
+you all you need your user credentials. So, if you don't have an email, you probably don't have your credentials
+1:26:19
+also, which you'll receive an email tomorrow.
+1:26:26
+For this session, you could use the toolbox endpoint that I gave. I will also send that in email when I'm sending
+1:26:31
+the recording. But in real world, you will use your toolbox uh your own
+1:26:37
+toolbox tested in local but deployed in the server. Uh Jesse, for your uh question about
+1:26:44
+projects in alloyb resource killing, you can just delete the cluster and instance automatically. You don't have to kill
+1:26:50
+your project. Just go to alloyb, click the three dots in cluster and you can delete it. The instructions are there in
+1:26:56
+the code lab for that. Yes, we're done. Thank you everyone. So,
+1:27:03
+hope to see you in tomorrow's session. We'll make sure that we cover the details that we intend whether it's uh
+1:27:09
+architecturally or um the hands-on part both will complete in time. All right.
+1:27:14
+So, let's meet again tomorrow. Talk soon. Thanks everyone. Bye.

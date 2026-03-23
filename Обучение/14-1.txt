@@ -1,0 +1,1210 @@
+https://www.youtube.com/watch?v=QKXemLGubvM
+
+
+Поиск по видео
+0:02
+All right, you can start again. Okay, thank you very much. So now we can
+0:08
+start the code lab. Uh so uh I have already pasted the link for
+0:13
+the code lab in the in the chat. Uh okay, I'll just do it one more time. So
+0:22
+okay, let me do this one more time. Okay.
+0:29
+And I'll paste the link to this document one more time as well just so that you know you can you can access this.
+0:39
+Okay. Uh so today we are going to uh first of
+0:48
+all learn a little bit about uh agents and uh we are going to build a very simple agent using uh no code low code
+0:56
+tool uh and then we are going to deploy that uh that codelab in Google cloud. So
+1:03
+we are going to use some uh geminis and we're also going to use the Google cloud
+1:09
+uh to deploy. So that's where we are going to use the credits that we just used. So without those credits, you will
+1:16
+not be able to access those APIs or you'll also not be able to uh deploy to
+1:21
+the cloud run to you know to the deployment uh uh environment. So that's
+1:27
+why uh activating the cord lab is so important. Okay. So now please please
+1:34
+open this cord lab in one of your browsers tab. So once you open you
+1:39
+should see something like this.
+1:45
+So before I start the core lab I would like to give a few pointers before I I
+1:53
+start right the first quite important point is that there is actually a bug in
+1:59
+the visual builder right now. Right? So that means we won't be able to build uh
+2:04
+an agent immediately. So what we are going to do first is we are going to create a a fake agent called agent zero
+2:13
+in the beginning. I'll explain again later right just to give you a heads up right and um then we'll just ignore that
+2:20
+and after that we are going to start building agent one uh so this is going to be our agent okay and the second
+2:27
+pointer is that today we are going to use uh this environment called uh cloudshell editor right so you can
+2:33
+access the cloud shell editor using this link uh in the google cloud and we are also going to use the
+2:40
+terminal right uh inside the the cloud shell editor. Cloud shell edit editor is little bit like VS code. It has a
+2:47
+built-in terminal as well. So we are going to use that built-in terminal. Right? So inside the terminal, what you
+2:53
+need to do is you need to actually set your project ID. If you do not set your project ID, uh it will not work, right?
+3:01
+So sometimes you might need to refresh your browser or you might go away from the browser, you close a tab, something
+3:06
+like that, right? So if you do that you'll have to again reset the project
+3:12
+ID right. So uh we're going to do initially but if you by accident like
+3:17
+you know if you refresh or you have to refresh then please follow the steps here. So first of all you get your the
+3:23
+get your uh your project ID from the list and then set your project ID and then also uh activate your Python
+3:30
+environment. Uh and if you get some kind of authentication error, this means uh that
+3:37
+the authentication credentials they have expired and you need to refresh your
+3:43
+authentication tokens, right? So the easiest way to do actually is to just refresh the browser. So if you refresh
+3:50
+the browser, you have to make sure that you follow the step two one more time. That that means you know you have to set
+3:55
+your project ID and activate uh your Python environment, right? So just make
+4:02
+sure you follow this uh just in case you run into some problems. Okay. U so here
+4:10
+first of all what I would like to do is I would like to ask if uh if there if there is anyone who is who has already
+4:16
+built agents before using ADK. Please like give me a thumbs up if you have already done that.
+4:23
+Awesome. Uh so today what we're going to do is right in this core lab we are going to
+4:29
+build a very simple single agent using and the agent is going to use a Google search as tool right uh okay I'll just
+4:37
+like you know put this document one more time here right okay
+4:43
+yeah and we are going to deploy that agent in
+4:50
+cloud run okay so let's go to the core lab and start here.
+4:57
+So the objective of this lab is the first is we are going to learn the
+5:03
+basics of ADK agent development kit. Uh so ADK is a uh a tool using which you
+5:13
+can build AI agents very easily. So the ADK is actually an open-source tool and
+5:20
+this was developed by Google and it is being developed very actively right now. So you are going to see lots and lots of
+5:27
+new versions. Uh and uh this is actually quite easy to build agent on and you
+5:34
+know by default it can you can use geminy with ADK. So it's very kind of like you know well integrated with
+5:40
+Google cloud you can build agents very easily and deploy the agents in uh Google cloud.
+5:46
+And the second part is the the visual builder which we'll talk about this a little bit more later. uh and we'll also
+5:54
+learn how to deploy these agents in Cloud Run. Okay, now we are done with step one. Uh
+6:03
+we're going to move to step two now, which is project setup.
+6:08
+Okay, so give me a thumbs up, you know, if you are already in step two right now.
+6:15
+Okay, great. Looks like you know a lot of us are already on step two now. So we'll do this step by step. Okay. Uh so
+6:23
+first um it says that you know you can get cloud credits here but we have already
+6:29
+done this so we don't need to do this. But in in the later in the future you know you want to come back to this uh
+6:35
+code lab again and you want to do this code lab one more time right and you have already run out of credits you can
+6:41
+use this at that point. Today you don't need to do this. So
+6:48
+uh the first thing that we do is that we need to navigate to the cloud shell
+6:53
+editor right. So there is this link. So you can uh either just click it or you can just right click and copy the the
+7:02
+link here. And I'm going to just paste it here.
+7:18
+So one more time. Okay, let let me go back one more time. So you have this
+7:24
+link, click this link to navigate directly to cloud shell editor, right?
+7:32
+Uh so what you do is you uh right click this get the link or you
+7:40
+can simply click it if you want. Right. Right. I I just I right click this link and I copied the URL. Right. So and I
+7:50
+pasted the URL in a new tab. Okay. And now let's do
+7:58
+authorize. Let's authorize this.
+8:10
+Okay.
+8:15
+So, give me a thumbs up if you have managed to get into the cloud shell editor.
+8:22
+Oh, great, great, great. Awesome. Awesome. Okay.
+8:28
+So here let's do one thing right. Let's do this open folder right on the left
+8:34
+hand side if you click this if you if it's not already there right you do this uh explorer right explorer
+8:45
+open folder and you can simply click okay. So this
+8:50
+is your home folder. So it should be selected by default. Now you can click okay.
+9:08
+I think one emoji is is fine, right? We don't need so many.
+9:13
+Uh okay. So once you have already selected the
+9:19
+folder, you should be able to see something like this. Right now we're going to open a terminal. Uh okay, we
+9:26
+going to go here. Right. So here uh in the next step is
+9:32
+open the terminal if it's not already open by clicking terminal new terminal from the menu. Right. So we are here now
+9:39
+in this step. So we go uh terminal new terminal.
+9:52
+So once you do that you should be able to see this terminal right I mean if you have already used uh the VS code then I
+10:00
+think you know it is very intuitive it's uh very uh similar to that that experience so so
+10:07
+this even says here right it says that you have to use this GCloud config set project ID to set your project ID right
+10:15
+so we're going to follow this step so all the steps are here right here in the
+10:20
+uh cord lab right so the first command that we are going to learn uh run is this the first of all I would like to
+10:28
+ask if you have managed to open a terminal here can you give me a thumbs up if you have managed to open the
+10:33
+terminal okay I'll wait for just like you know
+10:40
+maybe a minute right so first of all right just follow the steps here right
+10:46
+uh go to cloud shell editor right from here and if you have not already logged
+10:53
+in you should log in after that. Uh once you do that
+10:58
+uh then you can simply click terminal and new terminal. This this is how you
+11:03
+can access to the terminal, right?
+11:11
+And uh so the folder is the default folder, right? So just you whatever the
+11:17
+folder comes on the first click, right? Just okay is fine.
+11:23
+So you don't need to, you know, select anything else. Just select the first uh
+11:28
+thing that comes up. Okay.
+11:34
+So I hope everybody is here now.
+11:41
+Okay. So now we are going to set the project. Okay. In this terminal we're going to set our project. To do that uh
+11:49
+let's follow this step. Right. So first of all let's do this. Let's make sure we are logged in. So uh we click this
+11:54
+command gcloud of list
+12:03
+and we're going to paste it here in the terminal. Right? We paste it here.
+12:09
+Okay. So if you see something like this, right? If you see your account there, this means you are logged in. It's all
+12:16
+good. If you're logged in, we are good. Uh the next step is
+12:28
+so G cloud config list project. Uh let's do this.
+12:38
+Okay. So we all get
+12:46
+okay. So, so actually what we're going to do is we are going to do this in reverse
+12:52
+order. Uh, so first what we do is we are going to get the list of project, right? So we execute the last step G-Cloud
+13:00
+project list, right? This will give you the ID of your project. Okay? Because if you don't do this, you don't have the ID
+13:06
+of the project. So let's copy this. Uh,
+13:13
+right. I'll just move the slide over here. Now here you should be able to get your project ID right. Uh so the project
+13:21
+ID is exactly what it says here. It is the the name you see right next to the
+13:27
+project ID is your project ID right. So what I did here was right uh I executed
+13:35
+this command right GCloud projects list right I executed this this command then
+13:41
+I'll copy this uh I came back here and I put it here so
+13:50
+I got the list of my projects right so this is my project
+13:56
+this is my project so I'm going to use this so this uh the project ID is quite
+14:01
+important. So I would say like you know just note it down somewhere so that you can uh refer it back again later on if
+14:07
+you need it. Just like you know copy this and put it inside like a some sort of scratch pad or something.
+14:14
+Uh so next what we're going to do is we are going to
+14:20
+uh set the project uh set project.
+14:28
+So don't copy all the way right because here this is your project ID right so
+14:33
+you don't need to copy this part gcloud config set project and we are going to copy the project ID in the cloud shell
+14:40
+so I do this and so we copy this project ID
+14:50
+okay here and we paste it here so this should be your command so it
+14:57
+should more like uh let me make it slightly bigger. Okay, for so everyone can see this.
+15:03
+Okay, so what you do is you do this. Okay, G-Cloud config set project I
+15:09
+project and this should be your project ID and the project ID is right here. So
+15:15
+this is my project ID. If you have multiple projects, make sure you select the correct one, right? Uh the project
+15:21
+ID is here. So uh just a just a tip here.
+15:27
+You also want to show how to get the project ID from console because some of them may not know what is the ID that
+15:33
+they want to use here. Oh okay. Okay. Okay. From the cloud console, right?
+15:39
+Yeah. From the left side uh project picker dropdown. Okay. Okay. So uh like Abby mentioned,
+15:46
+I'll show you how to get this project ID uh from the cloud console as well.
+15:52
+So first of all go to uh consolecloud.google google uh.com right
+15:58
+uh and here you should already have your project selected
+16:04
+you click this and you should be able to see your ID
+16:09
+project ID and this is your project ID okay you can copy this
+16:16
+uh okay one more time right so go to the Google cloud uh top page by going to
+16:22
+console.cloudgle.com cloud.google.com and here
+16:28
+you select this your project right next to the Google cloud logo
+16:34
+uh and here you should be able to see your project ID so it's the same thing right you can do this from the command
+16:41
+line from the terminal or you can also do this uh from uh the GUI as well so
+16:46
+you can do whichever you want to do it's up to you the two ways to do
+16:54
+So in this case, you know, we just executed a command to do it, but you can also do that from your uh from the
+17:00
+browser as well. Okay. So, so did everybody manage to get
+17:08
+the project ID? Give me a thumbs up if you already got your project ID.
+17:21
+Okay, I think there are enough thumbs ups. Okay. So uh
+17:27
+so what you do is right so you do you copy this command from here again right
+17:34
+the gcloud config set project and then you end with your project ID.
+17:42
+Okay. So I did this the same thing here
+17:48
+G-Cloud config set project and my project ID. Okay. So I'll enter.
+17:59
+So when I do this right, you might have noticed a little change here.
+18:04
+So in the end you will see your project ID in your console, right? Like this. If
+18:09
+you can see your project ID in your terminal like this, that means your project ID has been selected.
+18:17
+Means it is is correctly set.
+18:23
+Okay, if you're getting any errors here, that
+18:29
+means you know you did not uh get the project ID correctly. So, make sure you know you get the pro the the correct
+18:34
+project project ID and also use the correct command as well. Okay. Uh okay, let me make it slightly smaller
+18:42
+now. Okay.
+18:48
+Okay. Give me a thumbs up if you are done with step two here. The project setup is done.
+18:54
+It's done. Awesome.
+19:00
+Okay, I'll just wait for like, you know, maybe like a minute here just to give people a chance to catch up, right?
+19:08
+Uh so just follow these steps, right?
+19:16
+uh G-Cloud config uh project set project and your project ID right so you can get
+19:22
+project ID either from the G-Cloud projects list or you can also get it
+19:29
+from the browser as well like like mentioned before right you can get your project ID from here as well go to the
+19:36
+uh browser uh Google cloud and uh then you can see your project right here and
+19:44
+then And this is going to be your project ID. Okay.
+19:55
+Okay.
+20:05
+So now I think we can move to next step. Uh in next step we are going to enable
+20:12
+some APIs. So here right uh we are going to enable
+20:18
+two APIs right so the one is AI platform.
+20:24
+So when you use Google cloud right u so each of the Google cloud services they come with their own APIs and you have to
+20:31
+actually enable those APIs before you can actually use them right so what we're going to do here is we are going
+20:37
+to enable two APIs one is the AI platform which means this is uh this is
+20:42
+the the vertex AI what we call vertex AI vertex AI is a
+20:48
+uh the AI services which includes things like uh Germany APIs Right. It also has
+20:55
+uh the other the traditional ML uh APIs and also it also has the machine
+21:02
+learning uh infrastructure as well inside this particular uh API right so today what
+21:10
+we're going to do is we are going to use the the geiny API part right so the the geiny API part is also contained inside
+21:17
+the AI platform so we are going to use this and the second one that we are going to use is the cloud resource
+21:23
+manager. So what this does is it allows uh the
+21:29
+uh you to manage some of the resources of the Google cloud. Right? So these two
+21:34
+APIs we are going to enable. Uh let's do this one by one. Right? The first let me
+21:40
+enable uh AI platform Google APIs.com. I'll copy this.
+21:47
+I'll copy this and I'll paste this here.
+21:53
+Okay.
+22:06
+So, um, give me a thumbs up if you manage to do this.
+22:13
+Great. Awesome. Uh, now let's do the second one.
+22:19
+So second one is gcloud services enable cloud resource manager googleis.com
+22:25
+right okay let's do this as well
+22:39
+so we need to enable these two APIs
+22:58
+Give me a thumbs up if you've done both of these APIs.
+23:03
+Great.
+23:10
+So uh this is very important step right. So I think I will just stop for like a
+23:15
+minute here. So just to go back and let's see where we are right now. Okay.
+23:22
+So we are in step three right now. So first of all we did a project setup
+23:27
+right in the project setup what we did was we uh we opened the terminal uh we
+23:33
+open the the cloud shell editor and then we set the right project in the terminal
+23:38
+and then in this step what we did was we uh we opened up we enabled some of the
+23:46
+services that we're going to use right uh and we will be able to do our uh
+23:52
+hands-on with these services on. So I'm going to move to step four now.
+23:58
+Uh give me a thumbs up if you have done up to step three. Finished up to step three.
+24:14
+Okay, I think we have the critical mass here.
+24:28
+Now we are going to move to step four. We have actually already done this right
+24:33
+in the in the previous step what we did was we already uh applied the credit to the project
+24:41
+right. Uh but just to be sure if you haven't done it right if you were not
+24:46
+able to do this correctly uh then we can try do doing this as well
+24:52
+right just copy this copy this
+24:58
+and uh then we're going to run this so I'm going to run this slightly different
+25:04
+environment Okay.
+25:54
+Okay. So, I opened a new
+26:01
+uh terminal. So, you know what I'm going to have to do is I'm going to like I mentioned before, right? So whenever you
+26:07
+start a new terminal, you have to follow with this these steps. So I'm going to do the steps one more time.
+26:17
+Project list
+26:46
+So you guys don't need to do this. I think I've already done as I just had I did a reset that's why I have to do
+26:52
+this. Okay. So what I wanted to do was I wanted to run this
+26:59
+uh Python command, right? So copy this
+27:05
+and run it. So what will this do is it will try to
+27:12
+find like a billing account and it will uh automatically link it to your project. Right? So if you do this then
+27:19
+you know uh even if you maybe like you know did not do it successfully last time uh in through the steps this will
+27:27
+do it for you automatically. So uh you'll be set for next steps. Okay.
+27:35
+So even if you get like you know if you get some error saying that hey you have you do not have a billing account or something then that means you know you
+27:41
+will need to uh again redeem your credits right. So, you have to click on the credit link and then
+27:47
+redeem your credits. If the if it says uh no billing account found, right? If it says successfully linked, that means
+27:54
+you're good.
+28:10
+Okay.
+28:19
+Now we can move to the next step. So I'm going to talk a little bit about
+28:25
+the the ADK itself here. Right. Uh
+28:32
+so ADK ADK the Asian development kit is a a framework using which you can create
+28:40
+agents very easily. So you can create single agents, you can create multi- aents, right? So you can create all
+28:47
+kinds of agents. So first of all, what I would like to do is I would like to just like you quickly talk through what an
+28:54
+agent means, right? Uh so let me just like show you one diagram here. It's
+28:59
+already it's in the doc, right? Uh I'll show you what an agent does. So
+29:06
+typically you know when you think about agent you might think that agent is something smart that will do things for
+29:12
+you right which is which is correct uh but like the AI models can do a lot
+29:18
+of things now so you know a lot of people think that hey you know AI models they are bit like agents so what is the
+29:24
+difference between uh an AI model and an agent right so uh AI AI models are
+29:32
+basically like your brain right you got your brain in your head but unless you have your your legs you have your body
+29:39
+right or you have some tools around you you cannot do a lot of good work right so agent is something that does work for
+29:45
+you right and it uses the AI model as a brain as a as as its brain right to make
+29:52
+decisions but ultimately to do work the agents they will need tools you have to
+29:59
+give agents the tool to do actual work So
+30:04
+that means like you know the agent will have uh brain which is like um the LLM
+30:11
+models right and the agent will have tools. So tools can be anything, right? Tools can be it can be API, it can be
+30:17
+MCP server, it can be a search engine or it could be anything. It could be anything that you want the agent to do.
+30:25
+But what's important is right is that uh the agent should be able to use the tool
+30:33
+at the right time at the right uh you know with you the during the right
+30:38
+moment uh when the user is asking the agent to do something right. So and the
+30:44
+other the other part of the agent is also the data management. So one of the
+30:49
+you know big difference between uh the normal your normal application
+30:56
+and the agentic application is that inside the agentic application there is a lot of uh data being created all the
+31:05
+time right so when the user logs in and you know the types in uh you know the
+31:10
+instructions or anything right generally it tends to be in a natural language you know you ask the agent to do something
+31:17
+And the LLM also responds back in a natural language, right? So that means a new data is being created all the time.
+31:24
+And this amounts to quite a lot of data, right? And to really really work well,
+31:31
+right? You need to be you need to make sure that all your information all the data is being used in the session to uh
+31:41
+to take next steps. So uh so this part right so there needs
+31:48
+to be something that can manage all this memory meaning like in all this data
+31:53
+that can also look up the brain which is LLM when it's needed and also can
+32:00
+orchestrate tools right can also use the particular tools manage the tools so
+32:06
+that you know you can use any tool in the in the right moment right so this is
+32:12
+called orchestration Right? So what ADK does, what agent development kit does is
+32:18
+it does the orchestration for you. Right? So that means you can just tell hey u ADK right so this is my model
+32:26
+these are the tools that I have now do everything else right this is the agent I want you build the agent for me. So uh
+32:35
+the agent the ADK will handle you know all this complex stuff that happens
+32:41
+behind the scene for you that makes building agents very very simple.
+32:50
+Uh so come back to the code lab right we are at step five right now. So I'm just
+32:56
+trying to explain uh what ADK is right. So you can easily build agents, you can
+33:02
+build uh like you know the multi- aents as well, right? You can orchestrate tools very easily. So today in this core
+33:10
+lab what we're going to do is right. So today we going to do until step eight, right? That means we're going to uh
+33:16
+create a very simple agent and then we are going to deploy it. Uh and
+33:22
+uh in this agent what we going to do is we are going to use Google search as
+33:27
+tool. So that means you know if uh you give agent some instructions that
+33:33
+requires Google search the agent will do Google search on its own you know you don't have to tell okay you know use
+33:40
+Google search or something like that right the agent will make the decision to use the Google search on its own and
+33:46
+the other thing really cool thing is that right the ADK also has things like
+33:52
+sequential agent parallel agent and loop agent right so The
+33:59
+sequential agent uh means you know you create this multi- agents where the agent follows like you
+34:07
+know one step after the other right so typically like you know when you're building agents for the business
+34:13
+especially right so the business have this particular business flow where you know one step is finished and then using
+34:20
+that the result from that step you have to go to the next step and so on right so the sequential agent which is also
+34:26
+part of ADK is very helpful for doing that. And the second one is the parallel
+34:33
+agent. The parallel agent is like the name mentions, right? You run multiple
+34:39
+agents in parallel, right? So uh so this is very good for something like very
+34:45
+open-ended problems where you want to run multiple simulation at the same time and get the result in the end. Right? So
+34:52
+typically for things like you know let's say you are trying to build a coding agent for instance right and you want to
+34:58
+have like you know multiple coding uh happening at the same time and in the end you just like pick the best one
+35:05
+right so for that sort of scenario having a parallel agent is very useful so um parallel agent while very useful
+35:12
+right it is not used very often in typical business scenarios but if there
+35:18
+is some kind of open-ended problem where you have to run multiple simulation at the same time then I think parallel
+35:25
+agent will be very useful. So the last one is a loop agent. I think
+35:30
+loop agent is probably the most important type of agent. So what you do
+35:35
+is you run the agent in the loop right. So this is this is why you know the agent is so good because you can do this
+35:43
+right. So uh first you ask the agent to do a job maybe like in let's say one
+35:48
+example is you ask the agent to uh create an image and then the image might
+35:54
+be perfectly fine or image might not be fine right so if it is just a normal LM
+36:00
+system you are just going to get that result but not the you know whether the uh whether the image is correct or not
+36:07
+right so what you can do is you can put this through a loop like so So you can
+36:13
+have the other agent which acts as a a judge like a critic right. So uh you add
+36:22
+another agent and this agent will judge the results from the the previous agent
+36:28
+and then if the result is fine it will just pass it. If the result is not fine it will send it back to the uh agent
+36:35
+again saying okay you know this uh result was not correct so do it again
+36:40
+right build it again. So if you do this loop enough number of times you are
+36:46
+going to get uh a correct response at some point. But again what you have to be really careful is that you know you
+36:51
+have to make sure that you know you control the loop so that you do you do not you know go in infinite loop
+36:58
+otherwise that's going to be that's going to take a very long time and it also might incur a lot of cost as well.
+37:07
+Uh so u it also has built-in evaluation right so you can do you can build the
+37:14
+evaluation data set right from the ADK uh and also it's ready to deploy which
+37:19
+means like you know it's already integrated with things like uh cloud run and there also there's also one more
+37:25
+environment called agent uh engine uh and you can uh containerize and you can
+37:32
+deploy the agents in either agent engine or the cloud Today we are going to use cloud run to deploy our agent.
+37:44
+Okay. Now we can move to the actual agent building. Right. So uh we are
+37:50
+going to move to step six now.
+37:55
+Now make sure your you know cloud shell editor is open. Uh if it's not open then
+38:00
+open again. So I already have my cloud shell editor open so it should be fine. If you I
+38:07
+think you all of you already have this open but if it's not open uh please open again
+38:21
+and uh then uh if you don't do not have the terminal uh you can do again same
+38:27
+like previous previously what we did right you can open the new terminal I think we already have this we already
+38:33
+have a terminal here so we can move to the next step. So the first thing we're going to do is we are going to create a
+38:41
+new directory, right? Uh for this particular agent. So uh let's click this
+38:47
+uh and then so this way we create a new directory.
+38:55
+Uh and the next one is we are going to go into that directory by doing cd
+39:01
+inside the directory.
+39:08
+Okay. Okay. Give me a thumbs up if you have created a directory and managed to CD inside the directory.
+39:16
+All right. Great.
+39:29
+Now we are going to move into next step. Right. um in our environment what we're
+39:34
+going to do is we are going to use this thing called UV. So UV is a package management tool uh in Python which is
+39:41
+very fast. So we're going to use that. So I think in uh the cloud shell editor
+39:47
+it's already installed but we just make sure we in install it if it's not installed. So uh let's install it
+39:54
+by doing pip.
+40:04
+So uh I think in most of the cases it should already be installed.
+40:19
+Uh okay now we let's move to the next step. Uh we are probably already inside this dire just to make sure we are we
+40:25
+are in the correct directory. So just we do this. I think we already in here for still just for the sake of correctness.
+40:34
+Uh now we need to create uh an
+40:39
+environment a Python environment a virtual environment right. So this is
+40:44
+what we do. We create a new environment, Python environment in here.
+40:55
+Okay, so this should create a new Python environment and it already says here
+41:02
+like source you can do this to activate this Python environment. So we going to run this command source
+41:11
+um vin activate and we are going to
+41:17
+activate this particular python environment.
+41:23
+So if you see something like this in the beginning adui in the beginning right in
+41:28
+the beginning of the uh terminal means uh your Python is activated.
+41:36
+Okay. So this is a sign. So if you see something like this ADK UI in the right in the beginning that means your uh
+41:44
+Python environment is activated. Okay. So let's go back and just quickly go
+41:52
+through this one more time. Right. So what we did here was right if your cloud shell editor was not open we opened it.
+41:59
+I think every for everybody everybody I think it was open. So we are going to re use the same uh cloud shell editor
+42:05
+right. So if your terminal was not open, we opened the terminal and then what we did was we created a project directory
+42:13
+using mkder command right and then uh we
+42:18
+went inside the the directory the ADK UI and then we installed uh UV which is our
+42:28
+package uh package management uh tool. Uh and then
+42:34
+inside our folder we created a new virtual environment. Then we did source
+42:40
+activate. Now I think for everyone the source must be activated. So uh give me a thumbs up
+42:46
+if you have managed to activate the Python environment the virtual environment.
+43:00
+Okay. Now let's install ADK. Okay, let's install ADK. So we're going to use this
+43:07
+particular version. Um so like I mentioned before, right, the the version is changing quite a bit recently, right?
+43:15
+So uh just to make sure that you know our lab completes uh without any problems. I
+43:22
+picked this version number but later on you can go and you can try the newest version and see you know how it works.
+43:29
+Uh so uh today we are going to use this version. So just make sure you know the version is included when you install
+43:35
+ADK. Okay, let's install uh ADK.
+43:48
+For that we simply enter this command in the terminal. Again inside the cloud
+43:54
+shell editor terminal we put this command and we run it.
+44:05
+Uh so we run the second command which is uh python env.
+44:12
+Let's run that command as well.
+44:18
+Okay. So here we ran two commands right? So we
+44:24
+installed the uh Google ADK which is ADK and then uh python.nv.
+44:30
+Okay. So now give me a thumbs up if you have done this already finished installing
+44:36
+the libraries.
+44:41
+Awesome. Okay. Now uh let's go into the
+44:47
+folder. But I think uh you know you are already inside here but we'll make sure we are inside the correct folder by
+44:54
+doing this. Uh so we'll do this one more time. We in the right folder. Okay.
+45:02
+And so what we need to do is right we need to create this environment file env
+45:07
+file right. So inside the env file what we have is the critical information that
+45:13
+tells ADK about what kind of environment we are in right. So you can either set
+45:20
+this as an environment variable. Uh you can do that in Windows or you can do
+45:25
+that in the Linux as well. Inside Linux you just do normal export command.
+45:31
+Right? In Windows you can do set. Uh but this is lot lot more convenient if you just use file. So we are going to do
+45:38
+this right. So we're going to set this uh four or five environment variables.
+45:43
+Uh so we're going to set the Google cloud project. This is very important. We're going to set the Google cloud
+45:48
+location. This is also important. Uh so we are not going to use imagine today
+45:53
+but you know uh for the the subsequent code lab we will use this. So we'll just
+46:00
+set this for now. And then we'll use uh we we'll also set which model we are
+46:06
+going to use right uh the geni model. So you can either create this file just by
+46:12
+creating file a new file and then copying everything right or we can just
+46:18
+use a cat command as well right. So today we are just going to use cat command and for that we just copy this.
+46:24
+You can uh click on this copy code sample link to copy this entire thing.
+46:30
+Right. uh and we will paste it here.
+46:41
+Okay. Now, if you just do something like you
+46:48
+know uh ls ls minus a, you should be able to see
+46:54
+env file here, right? Uh so I'll just do more more
+47:00
+env I you can see all the commands all the uh environment variables right here.
+47:06
+So you can also do it from here on the side on the side menu. You should be able to see your project ADK UI right
+47:14
+but you'll see nothing now right to see to actually see the ENV file what you
+47:20
+can do is right you can do view and toggle hidden files.
+47:27
+If you do this, you should be able to seev file, right? Okay, I'll do this one
+47:32
+more time. Right. Uh to see the
+47:38
+env file you just created, what you can do is you can do view
+47:43
+and toggle hidden files, right? And toggle hidden files. So uh I think this is similar to like
+47:50
+you know lot of the coding editor tool you're using uh
+47:55
+view toggle hidden files okay
+48:01
+or you can simply use the command line right uh you can do use the more command as well either way is fine
+48:09
+okay okay give me a thumbs up if you have managed to create file and you managed to confirm it as
+48:26
+Okay, I see some thumbs up, some thumbs down. Okay, I'll just I'll just wait uh another like a minute or so here. I'll
+48:32
+just let you guys catch up. Right. Uh so, let me just like quickly
+48:39
+uh summarize the steps that we did here, right? So first of all what we did was
+48:44
+we created the the necessary Python environment required uh for this cord
+48:50
+lab right? So that means we need to install ADK. So uh in step six we got
+48:56
+first of all right we installed UV which is a package manager and then using UV we installed some of the packages that
+49:03
+we need for this particular cord lab right and then what we did was we
+49:09
+created this environment fileb file where we put all the necessary
+49:17
+environment variables right so uh the first one says We are going to use a
+49:24
+vertex AI uh which means we're going to use Google cloud right um the Google
+49:29
+cloud project uh Google cloud location imagine model geni model right and we
+49:34
+copied this everything and in the cloud
+49:40
+shell editor we just pasted this
+49:45
+right we pasted this uh and
+49:50
+uh you can simply do something like more.v to see the file inside or
+49:58
+you can also confirm this from the side uh explorer. All you have to do is view
+50:05
+toggle hidden files. If you do this, you should be able to see file bit like
+50:11
+this. Okay. So here you should be able to see your own project.
+50:17
+uh you should be able to see the location is US central and imagine model and the geni model you should be able to
+50:23
+see all of this okay uh so now let's move to the next step
+50:34
+uh let's move to step seven okay
+50:42
+so before I move to step seven I have to warn you guys one more time, right? Uh
+50:48
+so in the doc file I mentioned one thing that there is a small bug in uh uh the
+50:56
+visual editor right so because of the bug what happens is right the first agent you cannot edit even if you create
+51:04
+the first agent inside the visual code editor right you are not able to edit it right so this is like a known bug it's
+51:10
+it's out there right but we are fixing it right now uh but there's a a good
+51:15
+workar around is that we know we just ignore the first agent, agent zero, right? And then we start with agent one,
+51:22
+right? If we start with agent one, we should be able to uh
+51:27
+work with it without any problem. So let me go back here.
+51:38
+So yeah, can you not send the crab emojis, please? Thank you.
+51:44
+Um also quick time check uh Harin we have uh yeah just we can extend if
+51:50
+needed but just letting you know that uh we have till 9:30. Uh step eight is the
+51:55
+result submission. So I'll just take about a minute there. Uh but so it's it's another how many minutes
+52:00
+left. We have 15 minutes. 15 minutes. Okay. Uh okay let's let's go
+52:07
+through the steps now. Right. So uh the next step right what we do is we
+52:14
+do cd adkui right
+52:25
+and uh next step is and then we run this command called adk web.
+52:34
+So
+52:42
+yeah, you can feel free to you can extend also Har if needed. Uh we have blocked till 10. Just letting you know
+52:48
+if uh just to watch out for the time that's all. Okay. Okay. Okay. I think I should be
+52:53
+done in 20 minutes maybe. Yeah. Okay. So once once you uh run the
+52:59
+command, right? You should be able to see something like this, right? Uh now the application is running on uh this
+53:05
+right. So I uh so what you can do is now is you can do uh controlclick right you
+53:14
+should you won't be able to click right away this but if you press control command if you're using a Mac you can
+53:21
+use command commandclick so press control and click click on this link
+53:28
+right if you do this the link will open okay link will open
+53:33
+like this and you should be able to see this uh ADK web UI right so this is the
+53:41
+ADK web web UI where you can create agents and you can test a agents right
+53:47
+uh so like I mentioned before right first what you're going to do is we are going to create this thing called agent
+53:53
+zero because you know we are we cannot edit the first agent so we'll just do
+53:59
+create agent zero uh so to do that what we do is we click on create new agent
+54:05
+agent here, right? And agent zero. Okay.
+54:11
+And then create. Okay. I'll go I'll do this one more time. Okay. Click this plus button.
+54:18
+Create new agent. Right. Click on this and agent
+54:26
+zero. Okay. And now I will create this.
+54:31
+So now you can see right you we can't we cannot do anything with this right. So this is a bug. So I apologize for that.
+54:40
+So uh now what we're going to do is we are going to create one more agent on
+54:46
+top of this. Right? So uh again press
+54:51
+this plus button. So ignore agent zero. Right? Now we're moving to agent one. Now
+54:57
+uh click on the plus button.
+55:02
+Okay. And press agent one.
+55:07
+Uh, type in agent one and create. Okay. I'll do one more time. Okay. Plus agent
+55:16
+one. Agent one. Create. Now you should be
+55:21
+with something like this, right? So this is uh the visual agent builder, right?
+55:27
+So you can you can build the agent using the GUI tools like this. So one thing
+55:34
+you have to absolutely make sure is that right before you after you make any changes you must press the save button.
+55:41
+If you do not press the save button everything will be gone right. So make sure you press the save save button. So
+55:48
+we'll do that almost immediately right now. Right. What we'll do is once you have this screen we'll press the save
+55:56
+button. Okay, press save button.
+56:03
+Now make sure that agent one is selected on the left hand side. Right, agent one
+56:10
+is selected on the left hand side. And then just type something like, hey, what
+56:16
+can you do? something like this. Right
+56:25
+now it says I'm agent one. I can do these things. Right? This agent actually is cannot do a lot right now. Right? So
+56:32
+now what we're going to do is we are going to add one a tool to this agent so
+56:37
+that this agent becomes more useful. Okay. Uh so to do this what we're going
+56:43
+to do now is make sure that the agent one is selected right. Uh okay so before I move to this
+56:52
+step I just wanted to make sure like you know u u can you give me a thumbs up if you have if you're already here.
+56:59
+Okay, great. Uh, okay. So now what I what we can do is we want to add a tool
+57:05
+to this agent. So we are going to press this uh edit button. So this is like you
+57:11
+know a pen mark, right? Not the plus this the edit button. Okay, we're going
+57:16
+to press the edit the uh the edit button. And uh now what we're going to
+57:22
+do is we're going to add a tool to this agent. Okay,
+57:27
+tool. So, we're going to use a builtin tool. Okay,
+57:33
+there's many built-in tools, right? There is like you know Vert.exi search tool, there's enterprise web search tool. There many many tools out there,
+57:39
+right? Uh so today we're going to use very simple tool or you can also create your own tool if you want. Right? Uh but
+57:46
+today we're going to use very simple uh Google search tool and we create. Okay.
+57:53
+Now the Google search function is added to this agent. Uh now after you do that
+57:59
+right from tools right tools built-in tools Google search right once you add you
+58:06
+should be able to see Google search here and here as well and after that make sure you save it. Saving is very
+58:13
+important. Okay saving is very important. So now
+58:19
+what we're going to do is we're going to restart the agent. To restart what we do
+58:25
+is first of all we need to quit the server. To quit this we press Ctrl C. So
+58:31
+Ctrl C will kill the server.
+58:36
+Okay. If you are in Mac command C uh so control + C like any any other uh
+58:44
+server right? Uh so you press that and we are going to do
+58:50
+ADK web one more time. We're going to press ADK web one more time and we're
+58:55
+going to restart the server.
+59:02
+Okay. And again controllclick here. Ctrl
+59:09
+click. Right now select an agent or agent one.
+59:15
+Select. Okay. Okay, let's ask something like, okay, what is the
+59:23
+weather in Yokohama? So, I live in Yokohama, so I'm I'm going to ask like, you know, what's the weather in Yokohama
+59:29
+today?
+59:39
+So you can see right uh the uh so what happened here is that because we gave
+59:45
+this Google search ability to the agent right and when I asked hey what is the weather in Yokohama today the the search
+59:53
+that the agent was able to uh understand what I was saying right and then uh it
+59:59
+it figured out that hey it had to use Google search right so using Google
+1:00:04
+search it was able to get uh the today's weather. Okay. So give me a thumbs up if
+1:00:12
+you manage to make Google search work. Oh great. Okay.
+1:00:17
+Also um just a quick plug here. This is the steps step eight screenshot right?
+1:00:24
+Uh no no the step eight is going to be next one. So we we have to deploy it now.
+1:00:29
+Got it. Uh okay. Now next is we are going to
+1:00:35
+deploy this app to cloud run. Okay.
+1:00:44
+So for this we're going to move to step at eight. Yeah I think you have already done all of these. So we are just going
+1:00:50
+to skip and go to step eight. So like I mentioned before right uh the
+1:00:57
+cloud run is the environment where you can uh deploy these agents right uh so
+1:01:05
+that everybody can actually see it everyone can use it right so to do that what we're going to do is we first of
+1:01:11
+all we're going to use uh go to the directory the correct directory
+1:01:21
+let's close this once uh close this as well. And again, Ctrl C. Let's
+1:01:28
+control C and shut down the server. And make sure you in the right directory. Oh, no, not this one. Make
+1:01:35
+sure you in the right directory by going to CD your
+1:01:40
+uh folder, right? And then
+1:01:46
+what we do is we download a
+1:01:52
+script. So this is the script that will actually uh deploy
+1:02:01
+to the cloud run right so I mentioned before that you know the
+1:02:07
+cloud run is very well integrated with the ADK right so
+1:02:13
+uh so this is the command you use right in in the cloud run so you don't have to to use this command right here because
+1:02:18
+this command is already inside the this uh deploy cloudr run py Y script, right?
+1:02:24
+So, uh this is how it works, right? So, so these are the environment. These are the variables that we are using to uh to
+1:02:31
+deploy the agent to cloud run. Uh so now what we're going to do is
+1:02:39
+we're going to run this uh the deploy cloud run function to deploy this agent
+1:02:45
+to cloud run. So just copy this
+1:02:56
+Now it will automatically uh you know try and deploy this inside the cloud
+1:03:01
+run. So this might take like you know few minutes right uh 3 4 minutes
+1:03:21
+So now the deploying started right. So just uh one more time right. So what
+1:03:28
+you do is first of all go to the correct folder and then uh using this command
+1:03:36
+the curl command download the deploy cloud run to your uh
+1:03:42
+local folder. Right.
+1:03:47
+And then uh so inside inside the deploy cloud run right we have this command
+1:03:54
+embedded inside it right. So this is going to actually uh
+1:04:00
+deploy the agent we just built in cloud run. So this is the command it's already
+1:04:05
+in here. So we are simply going to run this deploy cloudr run. py to
+1:04:13
+actually uh deploy it. Okay. So once you deploy it right, it might
+1:04:19
+take some time. Uh once in a while it might give you something like hey do you
+1:04:24
+want to do this or do that? So just say yes to everything. Uh in the end you
+1:04:29
+should be able to see something like this. Uh you should be able to see a cloudr run app right. So uh so today
+1:04:39
+right so there are two options. One is like you know if you are able to get to this link right then you can simply post the
+1:04:49
+uh this uh screenshot of this link right of this uh of this screen. Uh
+1:04:57
+so somehow you know the cloud run fails and something happened right but if you manage to get to the step seven and if you manage to get to this part then this
+1:05:04
+is also okay. So you can also put this as your you know uh submission screen.
+1:05:10
+So it's it's up to you. You can use both. Yeah. So just one uh quick tick note
+1:05:16
+here. Um the result screenshot in her screen right now that you're seeing the
+1:05:23
+last screenshot of step eight or the undeployed version which is in step
+1:05:28
+seven. The only catch is that you you want to take the whole screenshot from your screen and uh be able to submit it.
+1:05:34
+You would have received an email the apps link. If not, I'll send it again in the chat. um that you need to use to
+1:05:41
+submit the user ID and password credentials uh also were sent in email to you all. So you will have all those
+1:05:47
+details to go ahead and submit the results. So please do that. And uh let
+1:05:52
+me just give you the link really quickly.
+1:05:59
+There we go. It's there in the chat. That's the credentials for this you'll
+1:06:07
+have in your email. Thanks Siri. Please carry on. Yeah. Okay. Yeah. So, uh like you know
+1:06:15
+we mentioned before, right? So, please post the uh screenshot of the entire screenshot uh either for the step seven
+1:06:22
+or step eight like whichever you can get to.
+1:06:27
+Uh so let me see mine mine's still deploying
+1:06:34
+might take uh so if deployment fails right uh for now
+1:06:41
+uh so it's most likely due to some permission error or something like that right you can simply post this one
+1:06:49
+and then you can retry uh deploying it later in your own
+1:07:00
+Okay. Um, Harim, if the other two points are only informational, you can just show them how to do it. You don't have
+1:07:06
+to like wait for each step. Oh, okay. So, in my case, I just got
+1:07:12
+this deployed, right? So, you can simply access this link. So, this is in cloud
+1:07:18
+cloud run, right? Cloud run. it is deployed.
+1:07:26
+So you should be able to see something like this, right? So uh it's again the same thing. So what is the
+1:07:55
+So I I got the uh today's weather report again from the Google search right. Uh
+1:08:01
+so yeah uh once you are done with this please do you know post your results. Uh
+1:08:09
+can you give me a thumbs up if you have managed to uh deploy it?
+1:08:21
+Okay, awesome. I think a lot of people have already managed to deploy it. Uh okay, so I think like you know u uh so
+1:08:27
+this is basically the end of the today's code lab, right? So there is actually more in this code lab. I would I I
+1:08:33
+strongly encourage you to go and do a little bit more, right? um it involves like you know actually
+1:08:40
+inter interacting with uh the nanobanana tool and also creating images and things like that right so you can do a lot just
+1:08:47
+using the GUI uh the agent builder uh and yeah so I think this is going to be
+1:08:54
+it from my side today uh thanks for your patience thank for thanks for staying
+1:09:00
+with me for for such a long time late in the evening uh so with this I'm going to
+1:09:06
+pass it to Abby. Thank you so much Harin. That was uh
+1:09:13
+really phenomenal and I see a lot of uh engagement, a lot of questions and a lot of um completions for each step. So
+1:09:20
+thanks everyone for staying with us through the end. At peak we had about 800 folks joining us um and so many of
+1:09:27
+you stayed back till the end. So that's really a great sign, great start to season 14. Uh once again congrats and
+1:09:34
+thank you for being on board and um get getting started with us for season 14's
+1:09:40
+end to end agentic serverless datadriven agentic uh AI applications theme.
+1:09:46
+Tomorrow we are going to build something really interesting as well. Um tomorrow there will be code. We'll also be
+1:09:52
+looking at orchestration layer. We are going to build a transit agent multi-
+1:09:58
+aent system actually along with database specific details and also other
+1:10:04
+opensource integrations. Uh we'll use lang chain forj for uh agent framework tomorrow and I'm really excited to be um
+1:10:12
+talking to you all again tomorrow. So I hope you can all join in time just like today and once again uh in your email
+1:10:18
+you have the details you'll also receive the details um of the recording link for today's session which will be in YouTube
+1:10:25
+the link to which will be shared shared with you all in email and it'll also be available on the session page as well um
+1:10:32
+so thank you once again and har uh amazing session thanks to you for
+1:10:37
+joining us thank you everyone thanks harin's LinkedIn uh details were sent to
+1:10:43
+you already in email earlier today before the session. So feel free to connect with him. Uh if you have
+1:10:48
+questions, you can also chat with Rain. Um express your interest about other topics that he's working on. Um he posts
+1:10:55
+about his work a lot too. Yeah. So thanks everyone. Talk to you all soon.
+1:11:01
+Bye. Have a great evening. Thanks Arain again for staying late for us. Bye.

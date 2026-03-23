@@ -1,0 +1,1536 @@
+https://www.youtube.com/watch?v=QloDtmpWRWA
+
+Поиск по видео
+0:00
+Definitely. Perfect. It started recording. So I'll just go ahead and quickly start.
+0:09
+So this is how the code lab looks like and the title of the code lab is building an autonomous supply chain
+0:16
+agent with uh Gemini 3 flash and alloy DB. Right? And the title may seem
+0:23
+complex to you at first, but when we really break down what we are doing in this code lab and what we are actually
+0:29
+doing in this entire process, not only will it seem and it is very easy to
+0:35
+actually complete the lab and learn a lot here in the process, but it is also very important to learn the
+0:41
+architectures that we're using here, the kind of nuances that we're looking at when we're thinking about the technology
+0:47
+that we're using. Right? So quickly taking you all through the overview. Usually I've seen that whenever and all
+0:55
+of you would have seen it as well that let's say if you had the picture of a box 10 boxes in a picture 15 boxes in a
+1:02
+picture and you go ahead and ask any common LLM not going to name any of
+1:08
+them. Uh you ask any common LLM that hey count the number of picture boxes in this picture. it'll most likely
+1:15
+hallucinate. Maybe it had 15 and you the AI guessed 12. And this is very
+1:21
+important of a use case to actually tackle because this is not just about supply chain when you're making projects
+1:28
+as a student and you need accuracy or when you are actually using uh agentic
+1:33
+vision in your production systems in a company that you're working in or in anything that you're doing. Vision has
+1:39
+become a very very important aspect of all of our agents and which is why we
+1:45
+need to be able to implement deterministic AI engineering which is
+1:50
+you know a practice of building AI systems that do not guess if you ask it
+1:55
+to do something complex it will 100% do it right and that's exactly what we are
+2:02
+going to do here right so very quickly going through the architecture what
+2:07
+we're going to do is we are going to go ahead and create two agents, a vision agent and a supplier agent. The vision
+2:15
+agent is going to go ahead and connect to Gemini 3 flash. And the supplier agent is actually going to go ahead and
+2:21
+connect to Vert.exai embeddings and Aloy DB, right? Alloy DB is going to give us
+2:27
+the scale and the speed that we need. And it's going to act as a very high speed vector database for us. And all of
+2:34
+this we are going to interact with all of this through a front end that is already built for you inside the code
+2:40
+lab. Right? So pretty exciting things today that we're going to do. The vision agent is uh using Gemini 3 flash and
+2:48
+code execution. The memory agent is using Alob AI with the scan index and
+2:54
+the agents are talking to each other using the A2A protocol which is enabling
+2:59
+agentto agent communication. Right. So we'll quickly begin with the collab,
+3:04
+I'll just go off camera now so that everybody is able to focus on the screen
+3:10
+and let me get started. Okay, so now that you all have the billing enabled
+3:16
+and the project enabled and you kind of have an idea of what we're doing, I'll also keep explaining on the go exactly
+3:22
+what is it that we're doing and in the interest of time, we'll actually learn while doing things and we also have a
+3:29
+very good uh you know kind of surprise for all of you. So we'll we'll take you through that just in a moment, right?
+3:36
+But before we begin, let's quickly go ahead and start up our uh Google Cloud
+3:41
+console. So what you'll want to do is you'll want to go ahead and use cloud
+3:46
+shell. So I will click on uh go to console.cloud.google.com.
+3:52
+So that's the place you want to be at. Console.cloud.google.com. And you want to make sure that you are
+3:58
+selected in the project that you want to be selected in. Right? The first thing that you want to do is click on this
+4:05
+icon that says uh open cloud shell. This will make you connect a terminal and
+4:11
+authorize your machine which is where you are going to go ahead and do some of the initial things. Right. One thing
+4:17
+that we need you to do right now is just make sure that you are authenticated in your terminal. So what you can do is
+4:24
+that you can go ahead and uh can I repeat with step? Uh so you
+4:29
+need to go to console.cloud.google.com google.com. That's the website that you need to go to.
+4:37
+And this is where you need to go to for opening up the project page. This is the homepage of Google Cloud. And you just
+4:44
+need to make sure that you are authenticated inside the terminal. Right? By default, when you've
+4:50
+authorized your terminal, you will be authenticated. So you can copy paste this command from the codelab which is
+4:56
+g-cloud o list and that will display the account that is currently active
+5:02
+connected to this cloud shell terminal. So that is what we're doing. The next part is the supplier agent like we
+5:10
+discussed needs the alloy DB database to actually go ahead and retrieve data from
+5:15
+it push data back to it give it the memory it needs and be very fast right
+5:21
+and we in the interest of time and also for a better experience what we're going
+5:26
+to do today is instead of all of you creating your own alloyb instance we
+5:32
+have already created an alloyb instance for all of you that all of you can use
+5:38
+to complete your codelabs and you can connect to it without any issues at all
+5:44
+as a part of the codelab and that's what I'm going to do as well. I'm not going to create an alloyb instance. I will go
+5:51
+ahead and use a shared alloyb instance that we've created for you and we will all do it together. Right? So a very
+5:59
+very important thing is that if you are watching the recording of this call and you are not in this call right now any
+6:06
+of your friends or after this session you will want to go ahead and create your own alloyb instance and complete
+6:14
+the code lab the way it has been written and mentioned just for the people in
+6:19
+this call we have created a special shared instance that will be deactivated
+6:25
+after the call to save everybody's and have a better experience. Right? So
+6:30
+you don't need to take care of things like embedding generation and things like that. So we'll quickly go ahead.
+6:37
+What you want to do is you want to go ahead and click uh come to this step
+6:43
+which is get the code which will help you take the repository that we have already created for you. So you want to
+6:50
+click on this blue button that says open in Google Cloud Shell. Not the first one. Do not take the first one but take
+6:58
+the second one. Right. Open in Google Cloud Shell. Pamy, I see that you're asking uh there's a question can I use
+7:05
+an previous alloy DB? Yes, you can use a previous alloy DB, but you'll need to seed it with data and generate some
+7:12
+embeddings etc. And you'll have to follow some steps that we're going to skip today. So, if you are going to
+7:18
+follow along and would want to reach the end, it recommended that you use the shared instance. But if you'd want to
+7:25
+use your own Alloy DB instance and seed the data, all the steps are in the code lab. Right? So just repeating the step
+7:32
+once again, you have to come to this step which is get the code and click on this button that says open in Google
+7:39
+flood shell. This will open a new tab that says open in Google Fl. You're
+7:44
+about to clone this repo. Click on trust repo and click on confirm. And what this
+7:50
+will do is it will go ahead and open up and clone the entire repository of
+7:56
+exactly the entire code that you would need to do today's code lab in a very
+8:02
+structured way. Open the editor for you configure everything for you. It will even open a tutorial on the left right
+8:09
+for you which will take you through all the steps. You can see there are about 13 steps. We'll not follow it right now
+8:15
+but you can always follow it later but right now close everything else uh on
+8:21
+the screen close the terminal close the uh tutorial etc and just make sure you
+8:27
+are able to come to this particular screen so how many of you have reached this particular screen a quick show
+8:37
+perfect that's great right so now what we want you to do is go ahead and click
+8:42
+on terminal and click on new terminal. And this setup what we've just done is going to
+8:50
+be the place where you are going to go and set up on things where you are going
+8:55
+to go ahead and run things, deploy things. Everything that is going to
+9:00
+happen is going to be in this particular page. So I've just zoomed into my
+9:06
+screen. Is it better now? Perfect. So what we'll do is we'll
+9:13
+quickly get started with the steps of the code lab and I'll also explain why we're doing what we're doing uh in the
+9:20
+process of doing it. Right? So the first thing that we need to do is set our project in the terminal because after
+9:27
+setting our project our terminal is connected to our billing account and all of the APIs etc that we want to use.
+9:34
+Right? So there's a very simple command which is g-cloud config set project that we're going to use. So we just paste
+9:40
+this command and we will backspace into the arrows and then after project we
+9:47
+will enter our project ID. Make sure you know what your project ID is. If you do
+9:53
+not know what your project ID is. Go back to console.cloud.google.com.
+9:59
+Necessarily this might not be your project ID. This might be your project name. Your project IDs are always going
+10:06
+to be in the third column here in the select a project dropdown. Right? So my
+10:12
+ID is the same as my project name. So I'm just going to copy that. I'm going
+10:17
+to paste it here and I'm going to press enter. And what will happen is my project will get set in the terminal. So
+10:24
+you will see that it appears here in like a lime yellow color. And then once this is here, you are good to go. Right?
+10:32
+So the next thing that we'll do is again for everybody on the call, you do not
+10:37
+need to go ahead and enable public IP or all of these things. Uh we uh we have
+10:43
+done all of these in the shared instance. So you do not need to worry about it. But anybody else who's
+10:48
+watching this recording or anybody else who's trying this later, please go ahead and follow the steps exactly as they
+10:55
+are. Right. So that's that's perfect. So let's go ahead and try to you know go
+11:01
+ahead and do everything here. So the only thing that you need to do right now is run the setup script. What does the
+11:09
+setup script do? We have gone ahead and simplified this entire experience for you where we will verify that you have a
+11:16
+working project. You have Python installed. you have all the APIs enabled and we just want to go ahead and set up
+11:23
+your entire environment variables just by a simple interactive experience.
+11:29
+Right? So what we'll do is we'll copy this command which is sh setup.sh which
+11:35
+will basically go ahead and run the setup file which is present in the root of your directory. And once you run
+11:42
+this, you will see that the script will automatically start checking whether you
+11:47
+have authenticated in your terminal, whether you have Python, whether billing is enabled and all of these things. And
+11:54
+you can see it says that hey, I checked that these are the four APIs that are not enabled. Would you want me to go
+12:00
+ahead and enable them? So why do we need these APIs? Well, you need AI platform
+12:06
+to generate embeddings. AI platform is nothing but the embedding API uh not the
+12:11
+embedding API but the AI API for vertex AI alloyb is well alloyb compute is to
+12:18
+measure everything that you're doing and service networking is all for the communication so whenever you see
+12:24
+missing APIs detected just press Y and what the kind of script will do is it
+12:30
+will go ahead and enable all the APIs by itself right so it is a very interactive
+12:37
+sort experience where you can just choose what you want to do and what you not want to do and the script will go
+12:43
+ahead and enable the APIs for you. Everybody able to do this? Yes, Abby,
+12:49
+there's a question uh they're asking for the path for the file I think the script.
+12:55
+So, it's in the root itself. So, all you need to do is uh go uh in the be in the
+13:01
+root and just do sh setup.sh. It's exactly how it is in the codelab. So
+13:06
+once you are in the terminal, all you need to do is set your project. Once you set up your project, you need to just
+13:13
+type sh setup.sh and the script will run. You should see uh autonomous supply
+13:20
+chain setup on your terminal. Is everybody able to see it? A quick show of thumbs up.
+13:30
+It is showing no such file or directory. Uh maybe you're in the wrong uh
+13:36
+location. Make sure that uh your location shows visual commerce Gemini 3
+13:41
+alloy DB and you're not inside any folder.
+13:48
+Okay. So the next thing that we want to do is to enable Vert.x AI and the vision
+13:55
+agents and everything else. What we will want to do is go ahead and get an Gemini
+14:01
+API key so that we are able to use Vertex AI inside of our agents. Right?
+14:07
+So what we'll actually do is the steps are right on your screen. So
+14:16
+okay so what we'll do is we'll go ahead and visit this website which is a
+14:21
+studio.google.com/api. Go ahead, open this API key uh website.
+14:28
+You can use any of the existing keys that you have if you would want to. What I'd recommend is go ahead create a new
+14:35
+API key. Name it let's say I'll name it CVS14 L3 and choose the project that you're
+14:42
+actually working with. Right? So you can go ahead import a new project and I will
+14:48
+choose this particular project to work with. I'll create this key and I will go
+14:53
+ahead and copy this key um from here. Right? So this is the key that gets
+15:00
+created. You can just copy it from here. And what you can do is you can just
+15:05
+paste your Gemini key here and press enter. Right. The next thing that it
+15:10
+tell you is that hey we want to set up alloy DB for the supplier agent.
+15:16
+Okay. Sure. Let's let's go a little bit slow. So in the setting up the Gemini
+15:21
+API key part, you will have to go ahead and open a studio.google.com.
+15:28
+You'll want to create your API key for Gemini here. So what you'll want to do
+15:34
+is create an API key. Name your API key anything that you would want to and
+15:40
+choose your project that you would want the API key to be from. Right? If you do
+15:45
+not see the project that you've created in this list, click on import project
+15:51
+and then you will see the projects in one of these lists. So
+15:57
+if you have missed any step, I'm just showing the API key step again right now. So you can just look at that and
+16:04
+you will be able to get the API key. So you can just create a new key. Press on
+16:09
+this button and then you should see an API key created on this page. So I'll
+16:15
+just wait here for 10 seconds for all of you to finish creating your API key and then we'll move to the next step.
+16:23
+Any questions? I see Koshik's question about no space
+16:29
+left on device. The best thing you can do there koshik is to uh remove all the
+16:34
+other projects except for the one that you cloned today from your cloud shell machine and try again.
+16:47
+So a quick show of thumbs up on how many people are able to create the API key.
+16:53
+Perfect. I see a lot of people are able to go ahead and create the API key. So we'll move on right. So what we'll do is
+17:03
+that I just see giant's question that says a pre-flight check failed uh no
+17:08
+authentication. Whenever you see an error you will also see the solution right there. So when you're seeing that
+17:15
+error that the authentication is not there just go ahead and uh type G-Cloud
+17:22
+O login which is what it will show you and you can go ahead and authenticate to Google cloud. So just make sure that
+17:29
+you're able to do that right. So what we're going to do is right now like I
+17:34
+said you will have to use a shared alloyb instance for this particular
+17:40
+codelab today and so that you know we do not spend 15 minutes in creating a
+17:46
+alloyb instance or seeding data into it or anything like that right so go ahead and choose option number one which is
+17:53
+creating an alloy uh using a shared alloyb instance and then it will ask you for some details now how do you get
+18:01
+these details. We have a secure way of granting you access to all of these details. So I'm going to just paste a
+18:08
+link in the chat. So this link will actually help you in
+18:14
+getting the details required for the particular u you know uh connection
+18:20
+details for alloy DB. So just go ahead enter your name. So I will enter my name
+18:27
+and go ahead and enter the access code and the access code a little biasly is code
+18:34
+vapasa is the best. So that's the access code
+18:44
+once you go ahead you'll see the connection details right here for alloyb string.
+18:50
+Are there any sorts of questions uh before I move ahead on the
+18:55
+Yes. M can you repeat this step why you're doing this and what they need to do to to connect with the instance that
+19:02
+you're providing? Yes, I'll repeat this step. Yes. Sen this is not in the code lab
+19:08
+step because this is exclusively for participants in the call. Um we experienced that because of the volume
+19:14
+of the call itself the folks on the call we were not we we we got resource
+19:19
+exhaustion error yesterday and we want to avoid that. So we created shared resources which we all can use in the
+19:25
+call today. So that's why it's not there in codelab. So if this particular step alone if you were to follow the code lab
+19:32
+later today or even now you don't have to do this but it'll take 15 minutes for the Lloyd instance to set up which is
+19:38
+even if you do the quick setup way. So that's why we're doing this. Go ahead M. Thank you Abby. So we'll quickly
+19:45
+building on that context, right? So let's go ahead through the setup one more time. I'll cancel this setup and
+19:52
+I'll quickly go through it one more time. Once you have set your project here inside Google Cloud Terminal, what
+19:59
+you will want to do is go ahead type sh set setup.sh.
+20:05
+Right? What this will do is launch a setup script that will help you make sure everything is right in order for
+20:12
+your agents to work and you do not get any errors later. So you can see that it
+20:18
+is checking for your authentication, checking for your project, checking for your billing, checking for all of these
+20:23
+things, right? In any case that you see that the API is not enabled, any API is
+20:30
+not enabled, just press Y, which means that you can enable the APIs. It'll take
+20:35
+about 10 to 15 seconds to enable the APIs and then you will move ahead.
+20:41
+Right. The next thing that you'll want to do is have a Gemini API key where you
+20:47
+will want to go ahead to this particular website which is a studio.google.com/api
+20:54
+key. This is how the website would open to and just go ahead click on create API
+21:01
+key. You can name your API key anything. Choose the project that you wish to. If
+21:06
+the project that you're currently using is not in this list, just click on import project and you will see the
+21:14
+project here in this particular list. Select that project and just go ahead
+21:19
+and click on import. Right? Then go ahead click on create key and then you
+21:26
+will have the key created in one of these places. You can see that I have just created the key here and here is
+21:34
+the key. I will copy it and I will paste it here when it is asking me for the
+21:40
+Gemini API key. Press enter. The next thing that I will want to do is set up
+21:46
+an Alloy DB instance. So what it will do is it will go ahead and scan your Google
+21:52
+Cloud project automatically. If you have any alloyb instances in your Google
+21:58
+cloud project which you would uh normally if you would have created the alloyb instance using the easy setup
+22:05
+tool it will just detect that instance and you will not need to go ahead and enter a connection string or enter
+22:12
+anything else. You will just need to enter the database password. But right now since we want to save everybody's
+22:19
+time what we will want to do is we will use a shared alloyb instance just for
+22:24
+the people in this call and we will go ahead and type one and it will ask you
+22:30
+for some particular details right uh it will ask you for the alloyb project ID
+22:36
+and some more details how do you get these details you can just come to this
+22:41
+particular website I've pasted the link in the chat for you
+22:46
+and I'll also give you the passcode which is
+22:56
+that. So you will come to this particular link enter your name and then you will have the connection details
+23:03
+right here. So you will copy it one by one. So it asks you for the project ID
+23:09
+just enter the project ID. It asks you for the region. Just copy the region. Enter the region. It asks you for the
+23:16
+cluster name. Copy the cluster name and enter the cluster name. It asks you for
+23:23
+the instance name. Just go ahead put the instance name. And it asks you for the
+23:28
+service account key. The path to the service account key. Just go ahead and
+23:33
+download this particular service account key from here. And you will be able to
+23:38
+go ahead and download this. Right. Move. If people see instances from the
+23:46
+previous sessions, what do you tell them? Can they just provide the shared instance name in the place where it asks
+23:52
+for instance name? So if they if they see uh instances from
+23:57
+the previous one, they can still choose option one.
+24:03
+Got it. That should have answered Subati Ray's question.
+24:12
+Right. And what you can do is you can now go ahead and download this service
+24:18
+account which is the next step and make sure that you have been able to download this particular service account and just
+24:25
+make sure that you are able to get this into the root of your
+24:30
+uh codebase that is here in the Google cloud shell. So you can see that I have this service account here. I'm just
+24:37
+going to drag it here. And you can see that I have the service account here. I am going to do something right now and
+24:45
+not press enter yet because I know all of you will want to see it again. So
+24:50
+what I want you to do is download the service account key from this particular page. Just hit the download button and
+24:57
+you will have the service account downloaded for yourself. Right? Once you have it downloaded, very simply just
+25:05
+place it into the particular chat uh repo uh that is here for you and then
+25:13
+once you have it copy the name of the file and just paste it here because you
+25:19
+are in the root. Is that easy enough? Everybody able to do it?
+25:31
+Okay, I'll wait here for a second. Um, what is the question?
+25:36
+We are not getting the prompt to select option for a new DB. Okay, let me do one
+25:41
+thing. So,
+25:48
+I'll I'll make it even easier for you. I'm pasting the env.
+25:54
+Just go ahead and paste this uh make av file.
+25:59
+So what I want you to do is for everybody who's not getting the option to select the shared instance the env
+26:06
+that I have just dropped in the chat just go ahead to that env paste it in
+26:12
+the root of your repository and just copy that paste it here and the only two
+26:18
+things that you need to change are the Gemini API key and the Google Cloud
+26:23
+project. Just make sure that you change the Gemini API key and the Google Cloud
+26:29
+project. Rest everything remains the same. Yeah, please don't forget to change the
+26:34
+API key and your project ID.
+26:40
+Okay, rest everything else remains the same. The entire configuration is here. You do not need to enter anything. For
+26:47
+anybody who's not able to get the option or not able to, you know, get there, just copy paste the env that I've pasted
+26:54
+in the chat into the root of your folder and change the Google cloud project name and the Gemini API key. And if your name
+27:02
+for some reason is different of the service account, just change that as well here.
+27:08
+How to import the JSON file here? If you have it here in your download history, you can just drag and drop it. Or if you
+27:15
+have inside let's say a folder or something like that just copy it from
+27:20
+your folder wherever it is in your downloads just copy it locally from your machine and paste it. So Ctrl Ctrl + V
+27:28
+into the particular uh Google cloud uh console. So you will be able to paste
+27:33
+it. It will ask you are you sure you want to paste it? Just click on paste.
+27:41
+again. Paste the envir.
+27:47
+Okay. Now, is everybody able to do it?
+27:56
+Perfect. So, we'll we'll now go ahead further if
+28:01
+there are any questions. So, alloy DB password is again here in the particular credentials itself. It is the same as
+28:08
+the passcode which is code web asa is the best.
+28:15
+It's there in the env that I've just pasted in the chat as well.
+28:23
+Okay, everybody's able to do this.
+28:30
+Can you tell me what to paste in the path to the essay file key? just put the name of the file key. So just the name
+28:38
+of the service account is what you need to put there. So when you've pasted the service account here, you will see the
+28:44
+name of this file. Just put the name of that file. JSON is not getting pasted in the
+28:51
+terminal. Just you don't have to paste it in the terminal. Paste it in the
+28:56
+explorer and you will be able to do it.
+29:04
+Okay. Okay. No extension needed like JSON. Yeah, put
+29:11
+the dojson extension. No changes needed in the JSON. Okay. So,
+29:18
+let's continue with the code lab now. So once you are done with all of this, you
+29:24
+can just skip step number three which is database setup. If you are watching the
+29:30
+recording later or if you are going ahead and creating this on your own, you do not want to use the shared instance,
+29:37
+just go ahead and follow all of these steps. I'll quickly go how to do them just in case you want to do it when
+29:43
+you're doing it later, but you do not need to do it right now. Okay, for everybody whose envir
+29:51
+and which is using the shared instance, you do not need to do any of the number
+29:57
+three steps and you do not need to do anything. If you want to set the path for the essay JSON file, all you need to
+30:05
+do is open your env. And in this particular variable, make sure it's just
+30:11
+the name of your file. That's all you need to do. Okay, great. So, what you can do in the
+30:19
+entire database setup is go to your Alloy DB instance. So, this is the step that you do not need to do right now.
+30:25
+I'm repeating again. It's just in case you want to do it later, but I'm just
+30:31
+showing it to you in case. So, it's in the recording and you can do it later.
+30:36
+Okay. So, once you open this page, this is the code lab. So once you open
+30:42
+the page just authenticate with the username and the password and the database. So you can authenticate
+30:53
+and the password is what you would have set during your easyloy tool. But this
+30:58
+one this is the shared instance that I have given all of you access to. So this is the one that all of you will be using
+31:05
+right now. And you can see that it already has data. So it already has a
+31:10
+table. It already has everything and this is what all of you will be using right now. Okay. So that's all you need
+31:17
+to do. After that you just need to run some commands. So it's very simple. Can you stop it and tell them where they
+31:24
+can find the password for the shared instance?
+31:29
+It's here. The password for the shared instance is here. And if you've already copied the
+31:36
+ENV that I pasted in the chat, the password is already input there. So if
+31:41
+you've copied that, the password is already in the env. Yeah. How to open the
+31:48
+Yes. Abi, they need that for logging into alloy DB studio.
+31:54
+Sorry. No, I'm I'm saying they need to copy that for logging into alloy DB studio.
+32:02
+Right. The password. Yeah, none of them will be able to log in, right? It's not in their accounts. But
+32:09
+later when they set it up easy themselves, then they will want to uh use the password that they have. But
+32:15
+right now, they won't be able to go to Alloy DB Studio. Okay. I thought you were logging into
+32:21
+alloyb Studio right now. Yeah. Yeah. I'm just showing it in case for the recording later. Do you not want
+32:26
+me to show it right now? No, go ahead and show it, please. Sorry for interrupting the show.
+32:31
+No worries. So for everybody who's going to watch the
+32:37
+recording later, I'm just showing this step for all of you on how do you actually set these things up and later
+32:44
+if you want to create you know do the setup on your own then you can just do that right. So make sure that you are
+32:52
+able to come to this screen with the setup that you would have done and then just do the steps here that are present
+32:58
+in the code lab. So you will see that there are some commands that you need to run and you can create uh enable
+33:07
+extensions. So you can copy this, you can paste it here and you can click on
+33:13
+run. These are all from things where uh you know you need to do in case you're
+33:18
+using your own instance but since you're not you don't need to do this and you
+33:23
+can just skip all of these steps. It's very clear on what to do in these steps. So I'm not going to cover them to
+33:29
+confuse everybody. Just we will proceed with the steps that you actually need to
+33:34
+do for today's code lab in the interest of time and make sure that all of you are able to complete the code lab very
+33:41
+smoothly. Right. Great. So let's quickly understand the
+33:48
+architecture. Right. The agent stack consists of a vision
+33:56
+agent. It consists of a supplier agent and it consists of a control tower. What
+34:02
+you'll be able to do is you will be able to make all of these agents talk to each
+34:07
+other and they will be able to go ahead and do an entire supply chain use case
+34:13
+by themselves. Right? So what you will be able to do is you will be able to go
+34:18
+ahead and make the vision agent talk to the supplier agent. Make sure you need to
+34:25
+talk to the control tower and all of these things. So the first agent that we will start with is the memory agent,
+34:32
+right? And what does the memory agent do is it actually goes ahead and it goes
+34:38
+ahead and remembers millions of parts of data using alloy DB scan.
+34:46
+Right now what we're going to do is we are going to quickly go ahead and start this agent. So all of you should be on
+34:53
+this particular screen right now with your terminal open. Hopefully you have your ENV setup done and you have
+35:00
+everything done. So you have your ENV. The only two things that you need right now is your service account in the root
+35:08
+folder and your ENV setup and yes you need the JSON extension in the path. So
+35:16
+that's just you telling the code that hey this is the file that is there for
+35:21
+my service account and this is placed in the root. Okay. So make sure that you
+35:27
+have this particular file inside the root of your folder and the names of
+35:32
+these two files match with each other. Okay. If for some reason your file name
+35:38
+is different here, make sure you change it here as well. Okay. So now we'll quickly go ahead and
+35:46
+start the process. So what you'll want to do is make sure that you have no servers running. So one by one very
+35:53
+simply go ahead and just perform these steps where you will navigate into the
+35:59
+supplier agent directory. So this is the agent directory where all the code is
+36:05
+and this is where the supplier agent code is. And what you'll want to do is
+36:10
+start the server of the agent. Right? So
+36:16
+if you press this command, what will actually happen is your agent gets started. And how can you actually verify
+36:24
+that your agent has gotten started is you can copy this command which will
+36:29
+show you the agent to agent card for your agent and you will be able to see
+36:34
+it here inside your terminal. So when I put this command which is curling the
+36:40
+agent card for the agent, you will see that my agent has started. This is the autonomous fulfillment for industrial
+36:47
+parts via alloyb scan. Are you able to get this particular agent output in the
+36:52
+terminal?
+37:02
+Uh is there any question or are you able to get it? Okay. You want me to repeat it from which step? Just once.
+37:14
+Okay. So, I'm just going to repeat it from this particular step. So, what we
+37:20
+want you to do is after pasting the JSON file. Okay. After pasting the JSON file,
+37:25
+just make sure that your env is set up. In your enenv, the only two things that
+37:31
+you need to make sure, no, you do not need to install the requirements.txt. the setup takes care of itself. Okay, so
+37:38
+all you need to do is you need to go ahead and make sure that your Google Cloud project matches the project you
+37:44
+are in. The Gemini API key is your Gemini API key which you've gotten from
+37:50
+AI Studio. And the third thing is that you need to make sure that the name of the service account matches the name of
+37:57
+the service account in your folder. Right? You can get this service account
+38:02
+from this particular website that we've pasted in the chat and the passcode for it is also present in the chat. Right?
+38:10
+So once you have done all of these things, what you'll want to do is just follow the steps in the code lab. For
+38:16
+the people who are getting the error that it could not be started in port 8082, which is why make sure that you
+38:24
+follow the codelab passwords uh properly. So
+38:30
+you copy this step, you paste it here. This will make sure
+38:35
+that you do not have anything running right now. Then you go ahead and
+38:41
+navigate to the agents directory to actually find the code of your agent and
+38:48
+go ahead and start it. Right? What is the agent that we're talking about? The agent that we're talking about is this
+38:55
+particular agent. It's the inventory agent that is actually going ahead and going to do an alloy DB vector search
+39:02
+for finding parts and suppliers. What we are going to do is start this
+39:08
+agent very quickly. So I will go ahead and start this agent very very very
+39:14
+quickly. So I'm already in the supplier agent directory. You need to do the pip install here in this particular step. So
+39:21
+you can see that I do the pip install. Then after this what we will do is we
+39:26
+will just start the AGM server. You need to just
+39:32
+copy this command, paste it and press enter. When you press enter, you should
+39:38
+see it should just give you a fourdigit code. And then once you copy the next command, you should get an output that
+39:46
+looks something like this, which is the description of your agent. And this is
+39:51
+your agent card that actually exposes your agent to other agents in the system
+39:57
+that will help it identify that this agent, you know, is available to talk
+40:02
+to, right? Okay. The next thing that we'll want to do is
+40:08
+make sure that we are able to use the cosine similarity operator. The cosine similarity operator is very very very
+40:16
+important because the cosine distance actually helps us identify the
+40:21
+embeddings and identify you know find the nearest match. So what we are going
+40:27
+to do
+40:32
+which step uh I see a lot of questions. So, can you
+40:37
+failed to connect to the post couldn't connect to the server?
+40:43
+Okay, step three.
+40:49
+So, what you will want to do, I'm repeating once again, is make sure that you run this particular step first. Just
+40:57
+make sure you run this particular step first where you kill any existing
+41:02
+servers that you have. I'll do it once again for all of you
+41:08
+very very very quickly. Paste this particular command pill
+41:14
+f uicon. Press enter. Take the next command which will ensure that you
+41:20
+navigate inside the supplier agent directory and inside the blue you should
+41:26
+see that you are in supplier agent. Right after that what you will be a what
+41:32
+you should do is that you should go ahead install the requirements. So you
+41:38
+will want to go ahead do the pip install. So I will do the pip install and then
+41:46
+you will see that the pip install happens. Once the pip install happens all you'll
+41:52
+want to do is start the agent server. So this is the next command, right? Once
+41:58
+you've started the agent server, what you'll want to do is just check if your
+42:04
+agent is actually running or not. And if you press this particular command which
+42:09
+is the curl command, you should get this particular output which says capabilities description default input
+42:17
+modes etc. Right? So are you all able to get this particular output?
+42:25
+Perfect. I see a lot of people are able to get it. So that's great. Right. So
+42:31
+now what we'll do is we'll quickly go ahead and complete the rest of the steps. So what you can do now is follow
+42:38
+the steps in the code. They're very very simple. So what you'll want to do is go to this particular file which is
+42:44
+inventory. py. This particular file is present right here inside the supplier
+42:50
+agent directory. And what you need to do here is enable your supplier agent to
+42:58
+actually go ahead and use the capabilities of cosine distance. Right?
+43:04
+So around these particular lines you will see around this line uh line 105
+43:11
+you will see that 116 actually you will see there is a SQL query. SQL equals to
+43:18
+select part name from inventory. What you'll want to do is replace this with
+43:24
+this particular query. And if you see what this query does for everybody who's
+43:30
+a database enthusiast in the particular, you know, meeting, this is the cosign
+43:35
+distance operator that is being used by Postgress SQL and we are going to cast
+43:40
+the embeddings and the scan index will just work automatically. Right? So what
+43:46
+I will do is I will copy this query. I will come here. I will only take these
+43:52
+two lines, the SQL and the cursor execute and I will replace it with the
+43:57
+lines from the codelab and make sure that it is indented properly. Okay. So
+44:03
+make sure that the indent is in line with the comments on top. So once you edit it, it should look something like
+44:10
+this. I'll pause here for a second for everybody who's doing it along with me. Make sure that your indent is proper.
+44:18
+Your SQL query looks something like this. Okay. There is also a couple of folks uh
+44:24
+encountering fail to connect to the local host port issue. I know you
+44:30
+addressed this but after that there are a couple of questions about it.
+44:36
+Okay. So make sure you go into the right
+44:41
+directory and make sure you run the right commands. I've opened a fresh terminal right now. So I will connect my
+44:48
+project again. I'm in the root right now. So G-Cloud conflict set project. Uh I'll select my project ID.
+45:05
+After this, what I'm going to do is copy this first command, which is killing any
+45:10
+existing process that I have and pressing enter. Right? This will make
+45:16
+sure that no servers are currently running in my entire Google cloud terminal. Then I will copy this command
+45:24
+which helps me navigate to the agent directory and the supplier agent directory and I press enter. Now you
+45:31
+will see that you are inside the supplier agent directly. Next you should
+45:37
+install the requirements required for this agent to run. And once you've installed them you will see that again
+45:44
+you are back in your terminal where you can run more commands. The next thing
+45:50
+you can do is this one line that you need to run is starting the server of
+45:55
+the agent. You press enter and it gives you a fourdigit code. That means the
+46:01
+server has started. How do you actually verify the server has started? You will
+46:08
+take the next command which is the curl command and paste it in the chat and you
+46:13
+will see an output like this. It's does it work for everybody now?
+46:19
+Perfect. We'll continue with the uh steps. So you
+46:25
+replace this particular SQL query with these two lines with these lines. So
+46:31
+only and only these two lines. So I will do this part again as well. So it
+46:37
+previously looks like this. When you have just freshly cloned the repository when you're navigating to it for the
+46:44
+first time you will it will look like this. And then you need to copy these
+46:50
+lines from the code lab and replace these two lines which is line number 116
+46:56
+and 117 with the lines you have just copied from the code lab and just select
+47:01
+it and press tab twice. Okay. Once you do this your queries will
+47:08
+be aligned and then you can just go ahead and close this file.
+47:14
+Once you do this, what you can do is just go ahead and test out the agent once again to see if it is still active.
+47:23
+And just one second,
+47:36
+right? So when I curl this, since I close my terminal, everything has stopped. So I will just go ahead and
+47:43
+start the agent once again.
+47:54
+And now when I check for the agent, it should be all well. Right? So you can
+48:01
+see that now I have the agent with the SQL query right here. And now if I
+48:06
+actually try to make it test something. So this is the query that will actually
+48:11
+verify your connection of the supplier agent with the alloyb shared instance
+48:18
+where you can just copy this particular command paste it in your cloud shell terminal and when you press enter this
+48:26
+will actually use your shared service account call the alloy DB which is the
+48:32
+shared instance and search for an item. This is what this particular query is
+48:38
+doing. Right? So you can see that the Python snippet returns a supplier from the seeded data and you can see I've
+48:45
+done every step in front of you and it has returned warehouse shelf boxes for
+48:51
+me with a supplier. Do are you all able to see this line?
+48:58
+Perfect. So the common errors are addressed here in this particular section where if you
+49:05
+are getting an error that says no such file or directory you are not in the repo root just go back to the home
+49:11
+directory and then follow the steps. If you get an error that says port 88 8080
+49:17
+in use just copy this command and then repeat the steps like that for every
+49:23
+single error there is a solution given here. So just please follow the steps
+49:28
+and you should be good to go. Right, the next steps are fairly simple and they will go very fast. So we will go ahead
+49:36
+and try to complete them very quickly. I can see somebody's already deployed it as well. So that's great. We'll quickly
+49:43
+complete it for everybody else and we will keep time for some questions in the end. Right. The next agent that we want
+49:50
+to look at is the vision agent. The vision agent is the one that will use the agentic OCR and this agent is one of
+49:58
+the most important agents in this entire orchestration system right because like
+50:03
+I said there is a big hallucination problem with general LLMs where let's
+50:09
+say you upload a picture of boxes it might say that hey I see only 12 boxes
+50:14
+but in reality there are 15 and how are we going to fix this we will use Gemini
+50:21
+3's code execution ution and thinking config. So it will actually write code
+50:27
+while you ask it a question, right? That is very very very cool. No other model
+50:35
+does that right now for vision. And this is something that will get you sent
+50:40
+accuracy in any vision tasks and it has just come out with Gemini 3 right and we
+50:46
+are going to do the main step of this particular kind of uh entire
+50:51
+architecture which is enabling the thinking config and enabling the code
+50:57
+execution tools. So the steps are very simple again open the file which is agents vision agent agent. py. So we
+51:05
+will go ahead open the vision agent directory. Open the agent. py file.
+51:11
+Scroll down and you will see that there are some things that are commented here.
+51:17
+Line number 71 uh to 77 are commented. What you will want to do is just
+51:23
+uncomment line 72, 73, 74 and 77. And
+51:30
+the code lab shows you exactly how it should look like. If you want you can just copy this and replace this whole
+51:37
+thing with this from the code lab. But in the end it should just look like this. Line number 72, 73, 74 and 77
+51:46
+should be uncommented. And what does this do is it gives your vision agent
+51:52
+the superpower to actually think. And there are multiple levels you can make
+51:57
+it think at firstly and the second thing is that it will actually go ahead and
+52:03
+you will be able to enable code execution right. So that is another thing that you
+52:09
+will be able to do. So also line number 75 should be uncommented as well. So
+52:16
+that is another thing that you will be able to do. Once you're able to do this you can again start the vision agent.
+52:23
+It's the same process as the previous agent. The code lab also tells you to do
+52:29
+a path check. If you are still in the supplier agent directory, just make sure
+52:34
+you go back to the repo root with cd dot / cd dot dot.
+52:41
+So sort of you don't need the line numbers again. Just follow what is in the code lab. The codelab is very clear
+52:47
+with the steps on what exactly do you need to replace. So just find that in the file and you should be good to go
+52:54
+like uh once you look at it trust me it's very simple right so when we're starting the vision agent we will go
+53:01
+back into the root of the repository so you will see I will do it in front of you cd dot / dot this means we are
+53:10
+changing the directory and going back to the root of the repository the root of
+53:15
+the repository will always be the name of the repo that you have cloned
+53:21
+which is visual commerce gemini 3 alloy DV right and now again the steps are
+53:26
+very very very simple you just navigate into the vision agent directory which is
+53:31
+this directory that we just made a change in you go ahead and install the requirements for it so you do a pip
+53:38
+install requirements and then you will go ahead and start the vision agent
+53:44
+server right so I will start it and you can see now there is a process two with
+53:49
+a fourdigit code and then you will go ahead and try the same curl command again and you will this time get the
+53:57
+similar structure but this time the description is an autonomous computer
+54:02
+vision agent that is using Gemini 3 flash is everybody able to get this output
+54:12
+perfect that's perfect right so this is what you needed to do to invoke and make
+54:18
+the vision agent The vision agent and supplier agent are now ready and the final thing that we
+54:24
+need to do is make sure that they are able to communicate to each other. So spending 2 minutes very quickly on how
+54:32
+exactly is are we going to enable this. Traditionally we have been using REST
+54:38
+APIs for agents to connect to different agents URLs API tokens etc. But this is
+54:45
+not very efficient to do for agents, right? Which is why A2A standardizes
+54:52
+this entire architecture where traditional REST APIs is use hardcoded
+54:57
+URLs, they use API docs, they use integrations which are manual. But the
+55:03
+A2A protocol actually uses a defined structured agent card which is something
+55:09
+that you've seen multiple times. The output that you see here this this is
+55:14
+nothing but an agent card. So what you're seeing here the capabilities the
+55:20
+default output the description everything is an agent card right the
+55:25
+entire JSON is an agent card. What we need to do is you actually don't need to
+55:31
+do anything. The entire agent card is already created for the particular
+55:37
+supplier agent. So you don't need to do that. All you need to do is again follow
+55:42
+the steps. So again for anybody who's getting a path not found, agent not
+55:47
+found, any error, please follow the steps in the code lab. So the first thing that you need to do is do a path
+55:54
+check. If you are in the vision agent directory, come out of it. Right? Come
+56:00
+back to the root of the repository. So copy this command cd dot dot / dot dot
+56:06
+and you will see that you are back to the root of the repository. Now what do you need to do? You need to kill your
+56:13
+previous agent and you need to just go ahead and start it again. So I will go
+56:19
+ahead and go navigate into the supplier agent directory. I will start the agent
+56:25
+again. So you will see I have a third process now that has started which is the agent. And now if I again run a curl
+56:33
+command, the agent card is right here. Right? So this is something that you
+56:39
+will be able to see. Everybody gets an output until here. Everybody's able to get this output.
+56:47
+Perfect. And although it seems like it was very simple which is what I said in
+56:52
+the start what you are able to do is now you have been able to go ahead and create a memory agent which uses alloy
+57:00
+DB. You've been able to create a vision agent which is using Gemini 3 flash and
+57:06
+code execution and you've also made them talk to each other. I'll pause here for 2 minutes because after this it's just
+57:13
+the demo bit. I can see that you know uh some of you are getting some errors. So
+57:20
+if you are getting the errors that uh no agent is found or no directory is found
+57:25
+just make sure that you are in the right directory. If it says couldn't connect
+57:31
+to the server for the port that means that you are not started the agent
+57:37
+perfectly. Right? So what you will need to do is just make sure that you start
+57:43
+the agents perfectly from the correct directory and then you will be able to
+57:48
+do it. Just one uh the database step SQL step is all the way back in the first
+57:53
+step. So sadly we will not be able to repeat it from there. But if you are stuck anywhere you can watch the
+57:59
+recording later or you can just go through the codelab steps. They are very very clear on what to do and you will be
+58:06
+able to do them yourself. Right. What does the final output look like Tatika? We'll come to that. Uh we've not reached
+58:12
+the final output yet. But when we're talking about the agents talking to each other apart from theory, so imagine
+58:19
+this, right? Let's come back to this architecture diagram for a second. You can have different agents. You can have
+58:25
+a vision agent, a supplier agent. In another use case, you can have three agents. In another use case, you can
+58:31
+have 30 agents. How do you make sure that when you want these agents to pass
+58:37
+inputs and outputs between each other? There is a very easy way to do this,
+58:43
+right? How do you make sure is we use the A2A protocol which is the agent to
+58:49
+agent protocol. This protocol actually helps you make agents talk to each other
+58:56
+via a JSON card which is an agent card. You will see an example of an agent card
+59:01
+here. So you can see this is how an agent card looks like and the best part
+59:07
+about this is that these don't need to be only a Gemini based agent cards. If
+59:13
+you are using Llama index, you are using any other LLM agentic uh framework. As
+59:20
+long as you are able to go ahead and create this agent card and expose your agent, you can find the documentation
+59:27
+related to it. But your agents will be able to talk to each other, right? And
+59:32
+that's what it means by using A2A. The final thing that we are going to do is
+59:38
+using a very cool thing to actually see how does all of this work in action. So
+59:44
+what you're going to do is now that you have all your agents started, what you will want to do is go ahead and make
+59:51
+sure that you are in the repo route again. So I will clear my terminal. Type
+59:57
+this command pwd and it should end with gemini 3 alloy db since it has other
+1:00:03
+things in the end that means we are not in the root so we will do cd dot dot /
+1:00:08
+dot that brings us back to the repo root if I do the command pwd again which is
+1:00:15
+present working directory then you will see that your terminal says that you are
+1:00:20
+back to the root of the repository then all you need to do is run this script
+1:00:26
+called run. SSH which will actually take care of running all your agents. So if I
+1:00:33
+just open the run.sh for you while it is actually running you will see what it will actually do is it will make sure
+1:00:40
+that you have your Gemini API key. It will make sure you have your Google cloud project and it will go ahead shut
+1:00:47
+down any previous services that you have and start all the services again. And if
+1:00:53
+everything looks good, everything is successful, you will see all services running where you can now just go ahead
+1:01:01
+and your final front end is on port 8080. So click on web preview. If you click on
+1:01:09
+web preview, click on preview on port 8080 and you will be able to open up
+1:01:15
+this particular autonomous supply chain control tower and you will be able to do this. Uh
+1:01:22
+Jaraj, if you're able to still see the alloy DB set manager, what I recommend you do is copy this command pill
+1:01:31
+fubicon. Paste it in the terminal. This will kill your alloyb setup manager and
+1:01:38
+then you actually go ahead and you will start it. So you will be able to do it
+1:01:44
+right. Once all of you are able to open this screen, we've given you some quick images to test out. So you can just go
+1:01:51
+ahead and test out any one of these images. Just click on them and what the agent will actually do is the agent will
+1:01:59
+go ahead and start scanning this image for how many number of boxes are inside
+1:02:05
+of it. Right? The agents I will again repeat how to test this. So what do you
+1:02:11
+actually do is once you've completed all the steps
+1:02:17
+are you all able to hear me? Yes.
+1:02:23
+Okay, perfect. Not sure why this is disconnected.
+1:02:37
+Okay. So, how can you actually test out what you have just built? So make sure that
+1:02:44
+your uh terminal has the agents already
+1:02:50
+uh you have your project set. So
+1:02:56
+oh I forgot the C. Okay. So make sure that you have your
+1:03:02
+configuration set. All you need to do is make sure that there are no processes running. So I saw somebody said that
+1:03:09
+they are still able to see the UI of Aloyb setup manager. So what you will want to do is copy this command. Make
+1:03:17
+sure that you kill every service that is existing already running and then go
+1:03:22
+ahead and copy this command which is shrun.sh. That will actually go ahead and run all
+1:03:28
+of your agents. And once the agents are run, all you need to do is click on this
+1:03:35
+icon which is web preview and then just go to preview on port 8080. Right? This
+1:03:42
+will start a front end like this which will actually help you test out the agent. I will test it out for you also
+1:03:50
+show you how it looks like. But uh a bonus here is that you should be able to
+1:03:55
+deploy this uh agent to cloud run. And one very good thing is what you will be
+1:04:01
+able to actually do is that when you actually deploy it. So from the root itself just run this command uh sh
+1:04:09
+deploy deploy.sh you actually can enter your name for the
+1:04:15
+deployment. So let's say I enter my name moit and it will show you the summary saying that this is your project, this
+1:04:22
+is your region, the builder is Mohit. You can all enter your own names and you
+1:04:27
+can just either press Y or press enter. What this will actually do is deploy
+1:04:32
+your agent to cloud run. And when you actually deploy it, you will be able to
+1:04:38
+see your name on the deployed website. So if any of you want to post this on
+1:04:44
+LinkedIn, any of you want to share this project with anybody else, go ahead,
+1:04:49
+show them that you made agents talk to each other. make them, you know, see how
+1:04:55
+agentic vision works. What you will be able to do is deploy this to cloud run.
+1:05:00
+And when you actually deploy this to cloud run, I'll show you how that looks like. Until then, let's test out our
+1:05:06
+agent. So I ended the let me just run this. So,
+1:05:15
+G-Cloud config S project CBS14
+1:05:22
+L3 and I'll run the agents, right?
+1:05:29
+So, I'll test out the whole agentic system for you on exactly what does it do. I can see already people have been
+1:05:35
+able to go ahead and run the agents and able to place an order. But we will also
+1:05:41
+do it for everybody. So when you actually go ahead and open
+1:05:47
+this, you can see it looks something like this. Let's use this image. It will go ahead and scan the image. So you will
+1:05:55
+be able to see that this is the vision inspection agent in action. This is the endpoint for the agent. These are the
+1:06:02
+skills that it has. These are the inputs that it accepts, etc. Click on continue.
+1:06:08
+And by the time you finish reading it, you will see that the agent actually identifies that you have 14 boxes in the
+1:06:15
+picture. If you want, you can upload any other boxes or any other picture with any other things inside. And next thing
+1:06:22
+that you can do is now this will move on. The agent discovers through the A2A
+1:06:28
+protocol the supplier agent which will help it place an order. So now what the
+1:06:34
+agents will do is they will try to search for a vendor that ships cardboard boxes right and you can see a supplier
+1:06:42
+match is found this happens through alloy DB and then you can see that an
+1:06:49
+order is placed so you will be able to place an order so that is how simple the
+1:06:54
+code lab actually is when you're actually performing the steps for anybody who's watching the recording
+1:07:00
+please go ahead and just follow the steps in the code lab for setting up the alloyb database and setting up the
+1:07:07
+database setup doing all of these steps. They're outlined very clearly and you
+1:07:12
+will be able to go ahead and do the whole thing without any hiccups for anybody who's trying to connect to the
+1:07:19
+shared instance after like half an hour or an hour after this call. You will not be able to connect to this which is you
+1:07:26
+know because we did it for the call. But we hope you really like the code lab the
+1:07:31
+output. Uh you can share the deployed version. It will have your name on it and you will be able to do everything.
+1:07:39
+So I hope that is a quick time check. Uh sorry if I've taken too much time but uh
+1:07:46
+please Abi if you want to close it or have any anybody has any questions.
+1:07:56
+This was uh phenomenal Gohit. Really enjoyed. Um so this particular session
+1:08:04
+we do not have a specific result submission but we have a different challenge for you because Mohit went out
+1:08:10
+of his way to create a social media sharable
+1:08:16
+uh deployed version of the app. So I'm looking forward to seeing all of your shares and tags and other things on
+1:08:22
+LinkedIn. It's going to be pretty colorful, I guess. Um, when he was discussing this idea with me, when we were having a call about this, I
+1:08:28
+thought, uh, this is this is something that's that's going to, you know, flood
+1:08:34
+my not just mine, but all of our code community, all of you, your uh, LinkedIn
+1:08:40
+notifications. So, I'm looking forward to that. But, um, the challenge is not
+1:08:46
+result submission, but whatever you're sharing about this, like whatever post you're sharing. Um I shared this
+1:08:52
+yesterday uh something called go with personas spotlight. Uh so we want you if
+1:08:57
+you starting 16th if you shared anything after 16 minutes yesterday and today and for the rest of the month with until we
+1:09:03
+finish the season um if you're sharing something and if you're tagging folks um
+1:09:09
+feel free to put the link and other details that the form requires into a form uh the link to which I'll share
+1:09:15
+right now immediately in this uh meeting chat. So this is so we can assess that
+1:09:21
+we'll see along with the top 25 that we recognize every season. This particular season we'll also recognize a certain
+1:09:29
+number of top influential posts or influential uh comps that you're doing on social media only because you've been
+1:09:36
+doing a phenomenal job and we're really overwhelmed and impressed with everything that you share and we want to
+1:09:42
+share that spotlight with you all. So we'll give a shout out. We have a good 40,000 member following including the
+1:09:49
+LinkedIn channels, the meetup group and also the newsletter channel and
+1:09:54
+everywhere else. So you'll also get a shout out in those places. So that's what in addition to the recognition
+1:10:00
+along with the top 25 and the reward that I mentioned. So here is the form. Um there's no template as such you get
+1:10:08
+creative. uh whatever result he showed you want to share that screen like it's not that is not the only one that we're
+1:10:14
+looking for to be on LinkedIn whatever you completed any screen or any page that captivated you or share your
+1:10:20
+experience it can be a post it can be a video it can be a snippet of code
+1:10:25
+whatever it is that you find is catchy that you can tag folks um that are in
+1:10:32
+your team who's building with you or basically we if it's a group of people not together at one point but tagged
+1:10:39
+tagged in your post right a group of people tagged so we'll be looking forward to seeing all those things it's really exciting I I really want to see
+1:10:45
+who the community is right we know some of you who have been repeating hashtag yes thank you for reminding that there
+1:10:51
+is a hashtag um I'll share it's there in the form it's my codeasa group sorry if
+1:10:57
+it is cringe but here we go that's the hashtag
+1:11:06
+all right Um mo do you have any closing comments about uh the sessions sessions questions that you see on the
+1:11:12
+chat? So I think uh one thing is that it's
+1:11:18
+about the uh couldn't connect to the server. The couldn't connect to the server error is only because we are not
+1:11:25
+running it from the correct directory. So just please make sure that you are in the directory that the code lab asks you
+1:11:31
+to be in and all the servers will start multiple people have been able to do it. So everybody will be able to do it. So
+1:11:37
+that's that's just what it is. But other than that, I see that everybody's really liked, you know, having the A2A real
+1:11:44
+demo. So I'm really glad that worked out. And thank you so much everybody.
+1:11:52
+Thanks for that, Mo. And I see a few people asking questions about whom to tag or what to tag. Hashtag I've given
+1:11:59
+whom to tag folks that are already working alongside you virtually in code with personal sessions. people that you
+1:12:04
+know, people from your work or people that you want to notify about this that you're doing this and you want to bring
+1:12:10
+on board for next season. So either way, uh the more the marrier. So we'll be looking for the groups that you're
+1:12:16
+tagging. It can be anyone that you are interested to to to showcase or
+1:12:21
+spotlight as part of code. So that's pretty much it. Once again, we are at time. We finished very very much on
+1:12:27
+time. So um everything else that we discussed today is in the code lab. Um
+1:12:33
+the only thing that won't be there is the shared instance but that's okay because you will get an experience of setting up the cluster and instance on
+1:12:39
+your own if you follow the code lab step by step. There's no result submission for this session. You have a social
+1:12:44
+media the uh challenge that is the link to which I shared already. I'm going to share it again for your benefit. I I
+1:12:52
+actually pinned it at least if you copied it. could you please share?
+1:12:58
+Or I can do that again except that each time the link gets different because I didn't store it somewhere. I'm just
+1:13:03
+getting the short link again and I'm sharing. And the hashtag that we want is my code group.
+1:13:19
+There we go. I pinned it again. So feel free to Yeah, either one of the same for same link. Thanks Justin for sharing
+1:13:24
+that. All right. Thank you so much once again Mohit. Um you're actually Moit is
+1:13:30
+currently presenting from Miami. Are you in Miami Moit? Are you traveling somewhere else?
+1:13:37
+Orlando right now but yes Miami next week. Oh amazing. You're having fun. All
+1:13:43
+right. So he took time to set this set this up for us and to talk to you all.
+1:13:48
+So I'm really thankful and really grateful for codeasa leads and also for the community that's repeatedly
+1:13:53
+participating. I see so many repeat participants and that makes me smile and
+1:13:58
+all of us smile. So thank you so much for that. But don't worry about it. Uh go ahead and follow the code lab at your
+1:14:03
+own pace. You can keep it deployed if you want. Um no result submission. If you want to delete the cluster, please
+1:14:09
+do that. No worries. Um thank you everyone. See you again tomorrow. I know tomorrow is uh Ugadi. We are going to
+1:14:16
+connect anyway for another session. I'd be speaking tomorrow and then we have a session day after um very breezy
+1:14:24
+sessions. We have only one result submission left which is on the f on the Friday session. Tomorrow also there is
+1:14:30
+no result submission but we have another challenge for you. Please join in because tomorrow's session is going to
+1:14:35
+involve memory session memory short-term memory and long-term memory. Short-term memory using session and context
+1:14:41
+long-term memory using Vert.x AI memory engine. and together we'll put these pieces together using ADK uh for the
+1:14:48
+framework and this will be a Python stack again tomorrow and we'll also be using MCP toolbox but don't worry we'll
+1:14:54
+save much time I'll give you the deployed MCP endpoint so that we'll rush to set up the project and we'll go
+1:15:00
+through the code block by block and then we'll also go through the uh the
+1:15:06
+deployed application we'll go through the architectural components so you can build your own production green applications that's for tomorrow and day
+1:15:12
+after tomorrow is a very interesting session as very close to my heart but uh come back for that I'm not going to reveal that now it's there in codeasa
+1:15:18
+site if you want to look but all that said the final session that is on Tuesday is right off of the event
+1:15:26
+everyone will be thrilled to listen in I'm excited to learn as well uh I'm not
+1:15:31
+the speaker for that we have Lavine Nang from the cloud AI team who'll be presenting and talking about um skills
+1:15:38
+agent skills design patterns uh best practices for your application so you can just sit listen and watch and just
+1:15:45
+do a couple of commands here and there and enjoy that session all in all because it's going to be really
+1:15:51
+important and really interesting. Monday's session is also very interesting because we have Bitquery in the mix. Um Bitquery, we cannot miss
+1:15:59
+Bitquery in our season. So we have Bitquery and we have contextaware agents being built on Monday. So I'm looking
+1:16:05
+forward to seeing you all uh through the season. Yeah. So see you tomorrow. Happy to you
+1:16:12
+in advance and thank you once again Mohammed. Do enjoy your time. Thank you so much for staying late. Thank you so much everybody.
+1:16:19
+Slept a bit but yeah whatever. Enjoy your day. Bye. Thank you. Bye.
+1:16:24
+Yeah. Oh top 25 how we consider um maximum number of submissions plus fastest finger first. So both those
+1:16:31
+metrics will be taken into account for top 25.
+1:16:37
+Yeah only three result submissions. But the social media uh challenge number one which was shared today will also be
+1:16:43
+considered for a certain number uh based on the influence that has been established.
+1:16:49
+Yes. Then you have a question you can talk now.
+1:16:58
+Uh social media challenge we'll reveal the number based on the quality of submissions we get.
+1:17:04
+Yes Gorang you have a question. Go ahead. social challenge is on till the end of
+1:17:12
+the month uh sorry end of the season which is 20 the Tuesday
+1:17:17
+and we'll give two days time after that too so till Thursday of that week
+1:17:23
+fastest finger means the early submitters earlier submissions
+1:17:31
+offline Google office meetups yes we did have one in Hyderabad uh again I'm not
+1:17:37
+in the selection business. So we have folks to do that from uh the events team
+1:17:42
+that's running it. So I don't have a say in that. Um they decide what uh what goes into that. Um so yes we do have
+1:17:50
+offline sessions now and then and students careers it's basically if
+1:17:55
+you're already using Google cloud in your working uh experience for example whether it doesn't matter whether you're
+1:18:01
+a student you're everyone's working these days. There's no either you're an intern or you're already working as an apprentice or you're a full-time or an
+1:18:06
+experienced professional with 5 years, 3 years, 7 years, 15 years of experience and we have people ranging from zero
+1:18:13
+experience to you know 15 plus years of experience in the in the mix today if you if you're wondering. So it's useful
+1:18:19
+for everyone because everyone's getting onboarded with everything that's latest and greatest. We have to we cannot let
+1:18:24
+the baggage of things that we know outweigh the things that are out there
+1:18:30
+now. We have to keep up with the pace. So we have to keep going and we have to keep learning. That it doesn't matter.
+1:18:36
+It is important to students careers. If if you feel that you're you're interested in development, you're
+1:18:42
+interested in building and learning the latest and greatest in tech, then this is the place to this is one of the places to be of course. Um but if you
+1:18:49
+feel like this is all overwhelming, you have to start somewhere. And the the reason I
+1:18:55
+think this is the easiest and the best way to start is because you're starting by getting your hands dirty. You're
+1:19:01
+building it. You're learning by making mistakes. We are hacking together. We make mistakes. Sometimes our commands
+1:19:06
+don't run. We you're helping us debug sometimes and I'm debugging with you. Moit was answering your questions. He
+1:19:12
+went back forgetting a certain command. So when you when you build like that, you're never going to forget why you
+1:19:18
+started in the first place. You're never going to forget why you did certain things. What are the design components, design elements behind this? So that's
+1:19:24
+why this is the best way to learn if you're really building to um get that experience not to just get a
+1:19:31
+certification or uh or just focused on whatever is coming up lined up for you.
+1:19:36
+This is purely experiential. It's purely for the sake of getting exposed to everything handson. So it will help you
+1:19:43
+in the long run. This is not for short-term wins. This is for a long-term success. So that's that's how I look at
+1:19:50
+it. you'll find out what's there for top 25.
+1:19:56
+Uh last season's winners can post what they received.
+1:20:01
+See, we don't look for anything specific from we don't so at least in the virtual
+1:20:06
+sessions, we don't filter uh we want virtual. Yeah, Sachin, I'm not getting
+1:20:12
+your question. I see that you encountered an error.
+1:20:18
+CloudShell error failed to connect. But you need to go to the logs why it's failing to connect.
+1:20:30
+If it failed to connect, you have to check uh what is happening. There's no other if there is no other log, you need
+1:20:35
+to find out um local host port 801. There is a curl
+1:20:41
+command that you're running and it's failing to connect. You'll have to actually look at the logs as to what is happening. Uh Moit, are you there? You
+1:20:49
+did explain what happens when they when the connection fails, right, Moit?
+1:20:56
+Or is did you drop off? I think he dropped off. Got it. So why don't we do this thing?
+1:21:03
+Maybe maybe you have follow the wood lab, set up your own instance and try it out. Could could that help? Um or check
+1:21:10
+the logs. Yes, that would one thing that will help. Delete the instance all over and start all over again.
+1:21:16
+Yeah. Hopefully that helps. Yeah.
+1:21:26
+Yesterday's session. You need the end point. I'll give it to you. One second.
+1:21:50
+So this is the end point for yesterday's session. Cool. All right, we are way past time.
+1:21:57
+Thank you so much everyone. Uh happy once again. Uh which is for folks who don't know uh new year for one of the
+1:22:04
+states in uh southern India or a couple of states in southern India I think.
+1:22:10
+Cool. Thanks everyone. Bye. See you all in tomorrow's session. Looking forward. Bye.
+
+Все видео
+
+Автор: Abirami Sukumaran
+

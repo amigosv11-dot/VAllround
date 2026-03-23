@@ -1,0 +1,589 @@
+https://www.youtube.com/watch?v=f2AlihGuRI0
+
+Поиск в расшифровке
+0:011 секундаAll right,
+0:088 секундcool. So, the recording has begun, I hope.
+0:1515 секундYeah. So, let's get started.
+0:1919 секундIn today's session, we are going to build a supply chain or an inventory orchestrator multi- aent system with
+0:2626 секундADK, agent development kit, alloy DB for database and vert.x AI memory bank for long-term memory um uh orchestration for your agent.
+0:3838 секундSo we'll build a Python flask application consisting of the main orchestrator agent that routes um the
+0:4545 секундflow to multiple sub aents and necessary tools uh to the sub specialist for the specialist agents like inventory
+0:5252 секундыspecialist and logistics manager specialist and then we are going to integrate it with memory short-term session and context and long-term vertex
+1:011 минута 1 секундаAI memory bank and then we are going to have a very simple visualization or web interface for Um I didn't put put too
+1:081 минута 8 секундmuch thought into the web interface itself. What was that?
+1:141 минута 14 секундOh, that's okay. Yeah. So, we we do have a simple web interface for the agent. However, don't read too much into it.
+1:221 минута 22 секундыIt's just for uh interfacing with the application itself. Um feel free to build your own application or use the codebase to build something very specific for yourself, for your for your
+1:311 минута 31 секундаprojects or for your business um or whatever it is that you're trying to build.
+1:371 минута 37 секундSo what are we going to do? What is exactly the text stack or what is the flow? Um again like I said before we're going to use alloyb for postgress SQL
+1:441 минута 44 секундыfor our database. Alloy DB is the um 100% Postgress compatible Google cloud fully managed uh database that we've
+1:521 минута 52 секундыbeen using in the past season and also now uh in the past season we also did some cloud SQL and this season we also going to do some bitquery but for today's session we'll continue through
+2:012 минуты 1 секундаwith Aloy DB. Of course, we've already discussed the advantages. We talked about how the transactions are um 4x
+2:082 минуты 8 секундfaster as compared to your self-managed um instance of your posgress um and 100x faster for analytics queries um or
+2:172 минуты 17 секундintelligence queries like AI and other things as compared to your self-managed posgress. So um you would have firsthand witnessed how fast alloy DB is with
+2:252 минуты 25 секундembeddings in previous season itself because we did a 50,000 row embeddings um generation and vector search comparison. It's okay if you did not
+2:332 минуты 33 секундыattend that session. Don't feel left out or don't feel like you you've missed out. It's um I mean of course the sessions are all recorded and all are
+2:402 минуты 40 секундavailable on code with pass website. You can go there on the landing page. You can go there and look for past seasons and look at the uh code labs and
+2:482 минуты 48 секундrecording there. Um each session is brand new. So if you're just attending one of code partner sessions for the first time today, don't feel alone. It's
+2:572 минуты 57 секундum also nothing to be concerned about because this is a brand new application. It's a brand new stack. Of course,
+3:033 минуты 3 секундыcertain things might be um unusual or new for you if you're not familiar with the stack, but just know that alloy DB is a database and it's great. Um I mean
+3:123 минуты 12 секундit's just postress on steroids like I used to say and I continue to say that because that's how I've experienced it.
+3:183 минуты 18 секундUm but it's uh it's super fast. It's uh very advanced in it AI capabilities. Um and its columner compute nature makes it
+3:263 минуты 26 секундeasy for your analytics. It's it's an edge tap database which means you can do hybrid transactional and analytical processing which is not many databases
+3:343 минуты 34 секундыout there. So that's um that's really the fun part. All right. So just know that as a database like a great database for now if it's brand new for you. Next
+3:413 минуты 41 секундаis the MCP toolbox for databases. So we all know or at least have heard of MCP which is model context protocol as we
+3:483 минуты 48 секундwould like to call it. the USBC for all things agents, right? The universal uh type-c integrator. So, basically what it
+3:563 минуты 56 секундdoes is it integrates tools or basic or other computer or other uh services to your actual agent application. That's
+4:044 минуты 4 секундыwhat MCP is. It's a standard protocol to connect your tools to agents um tools from wherever and agents from wherever.
+4:104 минуты 10 секундBut it depends on how much or how flexible or resilient your MCP server is in order to provision that level of um that level of uh what do you call that?
+4:214 минуты 21 секундаI mean uh what is the right word for it? I'm not forgetting the word. Anyway, that level of flexibility in terms of
+4:284 минуты 28 секундproviders and in terms of platforms yeah um in in terms of platform platform agnostic nature whatever it is that your
+4:364 минуты 36 секундum tools wherever it is your tools are from your uh agent should be able to talk to it. Not many MCP servers are capable of doing it all depends on how
+4:444 минуты 44 секундыyou divide design it and how you provision it provision the access and configurations for it. But MCP toolbox for databases is a free uh sorry it's an
+4:534 минуты 53 секундыopen-source tool from Google um and you can take a look at that Google cloud's very own open free open source um service that's available to provision
+5:025 минут 2 секундыthis MCP capability for your database tools to your agents but the best part it supports more I think 47 or 57 I
+5:115 минут 11 секундdon't know the exact number it is 1 17 some seven a two-digit number it's that's greater than 40 and ends in seven
+5:185 минут 18 секундRight. Um so that many databases it supports and not all of these of course cloud does not have 47 databases. It's
+5:265 минут 26 секундacross all platforms, all providers and even uh cloud not I mean across not even
+5:335 минут 33 секундыcloud specific database any other like open source database or anything that's available out there um any provider for that matter go take a look at MCP
+5:405 минут 40 секундtoolbox or databases documentation you'll understand you'll be able to orchestrate all of your tools across all of your databases
+5:485 минут 48 секундum in one control plane in one orchestration layer and connect them with your agentic application So that's what MCP toolbox is. It's not just a connector, don't get me wrong.
+5:585 минут 58 секундIt's not just an integrator or orchestrator. It it does much more. It provides security. It allows um of course the configuration, the connection
+6:066 минут 6 секундpart. We already discussed observability and so many different things. Imagine being able to connect your tools from
+6:146 минут 14 секундlet's say alloyb, bigquery um MongoDB on Google cloud or neoforj or for that matter spanner anything around the uh
+6:236 минут 23 секундыacross all platforms and making it all talk to one application with one orchestration layer. So that is what MCP
+6:316 минут 31 секундаtoolbox for databases is. Um recently we also launched the Java SDK for um MCP toolbox for databases and we actually
+6:396 минут 39 секундdid one of our sessions and a session two using that Java SDK. Today we're going to use the Python SDK which was launched a while ago. Uh that
+6:486 минут 48 секундwas the first um SDK that was the client library that was launched for NCP to Toolbox for databases. The the the MCP
+6:546 минут 54 секундыtoolbox service itself is a binary that you can download which we'll see today.
+7:007 минутuh you don't have to do the steps because I have like I said in the past like we did in one of the sessions uh we I'll expose the service so that you all
+7:087 минут 8 секундcan access it uh but just watch and understand so that we don't spend so much time in the configuration which is automated and you simplified for you
+7:167 минут 16 секундhowever I want you to the concepts are new and it's an L300 like a complex system so I don't want you to spend time
+7:237 минут 23 секундыin every every step rather understand the initial setup steps and I'll give you the service uh we'll focus you will
+7:317 минут 31 секундаfocus on building hands-on the application part and understanding the components of the application layer itself. So that's what we're going to do
+7:377 минут 37 секундtoday. Um so like I said MCP toolbox service is an um installable binary um
+7:447 минут 44 секундыthat you will connect to it through the client libraries using different languages. Today we'll use the Python one. Um and you have to expose you can
+7:517 минут 51 секундаrun it in your local you have a visual way of um creating and interacting with your tools through MCP toolbox. But we are not going to do that today. We will
+8:008 минутdeploy it as a service on cloud run and we utilize that endpoint directly in our application. Why? Because having it as a
+8:078 минут 7 секундservice allows you like today we all of us are going to use the same toolbox endpoint. Imagine we are building different applications, right? You're
+8:148 минут 14 секундgoing to use the same toolbox endpoint for multiple tools. But we are not going to build multiple applications. We're going to build the same applications.
+8:218 минут 21 секундаBut you get the point, right? Next is ADK agent development kit. A a very popular um framework uh opensource
+8:288 минут 28 секундframework from Google. Of course, you would have all learned we we've talked about ADK quite a bit for the last three seasons. Here and there we've used ADK.
+8:348 минут 34 секундыUm in in this um season's sessions, the second session where we used MCP toolbox, we did use a framework, but we did not use ADK. We used lang chain for J. In yesterday's session, we used ADK.
+8:468 минут 46 секундUm in today's session also we use ADK for agents instructions into the whole uh framework for your agents and we use
+8:538 минут 53 секундыvert.x AI memory bank which is the important part of today's session which is providing long-term memory allowing your agent
+9:019 минут 1 секундаto customize and personalize the preferences and past interactions across sessions for your user. You might be thinking what is the big deal? Why do I
+9:109 минут 10 секундneed it? Because imagine going to a retail store, not physically like on a digital on the digital media on the
+9:189 минут 18 секундdigital mode. You have the app talking to the retail agent and you're saying that listen, I don't wear leather. I don't want anything made of leather.
+9:269 минут 26 секундShow me some footwear. Um I want I want shoes that I can use for jogging and so on and so forth. Now 3 weeks later, you
+9:349 минут 34 секундыwant to talk about the shoe or something. uh or you want other uh suggestions or you didn't like it, you want to return it and remember you have
+9:429 минут 42 секундыto explain everything from the scratch once again to the agent. Is that a good experience? No. The reason is you want your agent to be personalized for your
+9:509 минут 50 секундneeds. Of course, you can store all the information all the um this is not we are in an agentic era, right? We are no longer using normal chats using static
+9:589 минут 58 секундchoose option number one from this list of options. It's not like that. It's all natural language. We don't even want to type. We want to be like I don't know we
+10:0610 минут 6 секундwant to uh talk in if possible in fewer words right as as short as uh fewer
+10:1310 минут 13 секундwords as we can is what we want to do and we want the agent to inherently implicitly understand our stand
+10:2010 минут 20 секундunderstand our likes and dislikes or what we we we want the agent to preempt in certain scenarios. Um not that it's
+10:2810 минут 28 секундall already there even though the technology is available we have not fully utilized it for various reasons.
+10:3310 минут 33 секундыUm one particular thing is the orchestration part not having [clears throat] some of the things out of the box available because customizing this using your own you can use fire
+10:4110 минут 41 секундаstore you can use allo ID you can use anything bitquery for that matter to store um session context each and every line but imagine you say hey how are you
+10:5010 минут 50 секундand imagine the agent conversation getting stored for every single hi and hello that you're typing how much of a
+10:5810 минут 58 секундcomputer is there but how much of space and how much of token how much of context size are you going to take up each time. So we want to avoid all that
+11:0511 минут 5 секундand we want something intelligent and out of the box and that's what Vertx AI memory engine memory bank is for you. Um
+11:1311 минут 13 секундit only takes the facts which you'll see in today's session. You can say hi hello whatever I need this I need that but
+11:1911 минут 19 секундit'll remember the facts. If you say I'm living in Bangalore, India, the weather is like this. I want to know whether I the delivery for this particular product
+11:2711 минут 27 секундwill reach me um in this time because the weather is like this is anything going to be impacted in terms of delivery or something. So if you're asking a question like that, it will
+11:3511 минут 35 секундtake the fact that you are living in Bangalore in India. Uh and the next time you're talking, it's not going to store every single word that you're typing,
+11:4311 минут 43 секундыright? So depends on how you configure again what is your what is your what we used to call as word cloud in the past.
+11:4911 минут 49 секундAgain, we are not going to configure a word cloud, but we're going to configure what and how you want your memory bank
+11:5611 минут 56 секундto understand to to to perform like how well you want your memory bank and how long you want your memory to memory bank
+12:0312 минут 3 секундыto store the conversation, the facts that it stores and so on and so so many levels and so many layers of layers of configuration. Imagine doing all of this
+12:1112 минут 11 секундmanually customizing on your own having your own datab. I'm not discouraging you from doing that. But there's a way out
+12:1912 минут 19 секундof box and that's what we're going to build uh with today. All right. And session service of course it's not just
+12:2612 минут 26 секундthe long-term memory. It also it is also about this short-term memory. Right? You're talking after three questions.
+12:3112 минут 31 секундаYou don't want your agent to ask I'm sorry I'm just a large language model. Tell me from the beginning who are you?
+12:3712 минут 37 секундWe don't like that right? So we want to have the session session and we also have session context and we also want to have the the call back context and all
+12:4512 минут 45 секундthose things. um so that the application can perform better and at the same time the user can get a better experience. So that's exactly what we're going to do
+12:5412 минут 54 секундыtoday. And the flow for the application that we're building is going to be like the user is typing a query. The memory
+13:0013 минутbank is going to check inside its in its past information to see if there is
+13:0713 минут 7 секундanything relevant in the stored in the bank that it can use to talk to you or
+13:1413 минут 14 секундto serve you better. uh if if it is there or if it's not there it will just pass it on and delegate it to the next one which is the main the specialist
+13:2313 минут 23 секундыthat um that takes care the orchestrator that takes care of which specialist to call and then it'll execute the corresponding tool to perform that
+13:3113 минут 31 секундаoperation the tool which talks to um alloy DB through MCP toolbox the orchestration layer all right and the
+13:3813 минут 38 секундresponse is returned to you in a specific format all that is boiler plate you can look at the code um and then finally based on the newer conversations
+13:4613 минут 46 секундthat you have had just now in the recent um uh interaction. It will store the significant interactions and save it
+13:5413 минут 54 секундыback to the memory. So that's what the memory bank that's what we're going to build.
+13:5913 минут 59 секундAll right, all ready to go. Show of thumbs if you have understood and are excited
+14:0714 минут 7 секундto get started. Perfect. Let's get started. The before you begin step, don't forget to copy the code lab link.
+14:1414 минут 14 секундIf you don't have it, please please help with the codelabs link in the chat. We have already set up the project. We have already enabled billing account and we
+14:2314 минут 23 секундыhave linked the project and billing account and we're all set to go. If you have not linked the project to a billing account, it's fairly straightforward. U
+14:3114 минут 31 секундаyou know how I showed that you can see linked billing account and manage billing account. Go to manage billing account and select the billing that you want. That's about it. the code lab that
+14:4014 минут 40 секундis there um not this code lab the this code lab also has it if you go to before you begin um there is a green box as you
+14:4814 минут 48 секундcan see in my screen right now which says how to redeem credits using this link refer the hyperlink actually has a list of steps
+14:5614 минут 56 секундmoving on activating cloud shell now that we already have a project and we have have a billing account already up
+15:0415 минут 4 секундыand running let's go ahead and make Sure you're all able to see the Google Cloud Console
+15:1115 минут 11 секундlike this. You see the search bar on top in the center and then to the right side of your search bar you have the Gemini cloud assist button and right next to it
+15:2015 минут 20 секундyou have activate cloud shell button. Go ahead and click the activate cloud shell button. This should provision a cloud
+15:2815 минут 28 секундshell machine and cloud shell editor for you. Sorry cloud shell machine with editor and terminal for you. It'll ask you to authorize. Click authorize.
+15:4315 минут 43 секундыAnd once you have authorized it will bring you to the terminal.
+15:4915 минут 49 секундTerminal is so you can talk to Google cloud services using G-Cloud commands or other cloud shell commands. Um editor if you click open editor you will see the
+15:5815 минут 58 секундactual um editor where you can store write projects store projects build and
+16:0516 минут 5 секундeverything. Now one thing you would want to know because this has very minimal it gives you space in memory and compute
+16:1216 минут 12 секундright the memory is very little that it all allocates for you right so you may want to go there and delete your existing projects that you don't want
+16:2016 минут 20 секундanymore um if you don't know what you don't want anything that you built across these this throughout the season you can delete it off because we don't
+16:2916 минут 29 секундwant it right now so that you get some space to execute today's session so just delete everything.
+16:4616 минут 46 секундTake a minute there. Please delete everything otherwise you won't be able to clone the project today.
+16:5916 минут 59 секундYou may be thinking this is a brand new project. Why is it show still showing projects here? It's because it's linked to your project ID, sorry, your Gmail
+17:0717 минут 7 секундaccount, right? So, it will with the clouds machine that it allocates, it's linked to your billing account or it's linked to your email account, not just
+17:1417 минут 14 секундto the project. So, it will be shown that
+17:4617 минут 46 секундTake a couple of minutes here. Please go ahead and delete the previous projects.
+17:5217 минут 52 секундыOtherwise, you wouldn't be able to clone today's project.
+18:2418 минут 24 секундыAll right.
+18:3418 минут 34 секундыShow of thumbs. How many of you are ready? They reject the existing projects in your terminal or new editor and good to go. Thank you. Uh let's go to the code lab now.
+18:4618 минут 46 секундSo we are we done with the first few steps. Go to if you're not see if in your terminal, click open terminal and come back to the terminal uh thing again.
+18:5618 минут 56 секундMake sure you're able to see your project ID here in the terminal prompt.
+19:0119 минут 1 секундаIf you're not able to see your project ID, it's going to be a problem. You will have to run the G-Cloud config set project ID command. It's there in the code lab in step two of the codelab.
+19:1219 минут 12 секундPoint number six. Just copy the part where it says G-Cloud config set project. Copy that. Come back here.
+19:2019 минут 20 секундpaste it and space enter your project ID and then it'll set your project and you should be able to see your project ID.
+19:3019 минут 30 секундIf it still doesn't show your project ID, you have to run G-Cloud or login which would tell me that you're not
+19:3819 минут 38 секундauthenticated which is highly unlikely because we just authenticated using your Gmail account uh when you open the terminal. But if it still causes uh
+19:4719 минут 47 секундissues, just do g-cloud login and it'll ask you it it is self-explanatory. It'll ask you to click a link and copy the
+19:5419 минут 54 секундыlike choose authorize using authorize specific permissions and then it'll ask you which email account you want to use and then it'll ask you if you want to
+20:0120 минут 1 секундаallow and you click allow and then it'll give you a code. Copy that code and come back and paste it here and that's it. You'll be done. All right.
+20:1020 минут 10 секундSo that is one step you need to do.
+20:1420 минут 14 секундAnd if you're all done with it, the last and final step for before you begin is point number seven in the code lab. Um,
+20:2220 минут 22 секундыif you see the word link is hyperl. So,
+20:2620 минут 26 секундright click and copy link address from point number seven in step two of the code lab. Go back to the tab where you
+20:3420 минут 34 секундыhave Google Cloud Console open. Make sure you paste that in the tab search bar and hit enter. It should take you to
+20:4320 минут 43 секундыenable APIs page. Enable access to APIs page. You're doing this because you're telling Google Cloud that you're enabling these services for this specific project.
+20:5420 минут 54 секундыIt will ask you to confirm project. Confirm it by clicking the next button.
+20:5820 минут 58 секундAnd then you can see all the services APIs that we are going to enable today for this project. Click enable. You
+21:0621 минута 6 секундdon't have to enable it every time if you're using the same project. uh for example if you're using repeating this project if alloy DB API is already
+21:1421 минута 14 секундenabled yesterday you don't have to enable it again so if you're reusing the project and you did complete this step yesterday or the sessions before
+21:2321 минута 23 секундыyesterday you can just skip this part but make sure it is the same project if you're not sure enable it anyway there's
+21:3021 минута 30 секундno harm in doing that but there is harm in forgetting to enable because it will throw error in the later stages
+21:3821 минута 38 секундall right so once You complete that the enable button is disabled as you can see in my screen which is proof that your
+21:4621 минута 46 секундnecessary APIs are all enabled. So close that and we're all set with before you begin. Next one is database setup. So
+21:5521 минута 55 секундthis is the step that you don't have to do today. It is simplified however for you to do a oneclick and run. Click that
+22:0222 минуты 2 секундыbutton. Make sure it is opening it in the same tab as your Google cloud console with the same user login. Um so click trust repo checkbox select it and
+22:1122 минуты 11 секундthen say confirm. It will automatically open the cloud shell terminal with a tutorial on right. You just have to do
+22:1822 минуты 18 секундsh space run.sh to run the script and it'll open a small web app in your local which you can then use to configure your
+22:2722 минуты 27 секундalloyb cluster instance and uh network setup which will take care of everything behind the scenes. But since we have a
+22:3422 минуты 34 секундыlot of people in the call today using uh the same billing account project because everyone's sharing our own project
+22:4122 минуты 41 секундаcoupons but still this is coming from the same uh free credit project. So it
+22:4822 минуты 48 секундwill be resource the resource for that project will be exhausted. So it will tax the system and you will not be able
+22:5522 минуты 55 секундto uh complete that step. So for the sake of that which we experienced in session two um and uh we also did the
+23:0323 минуты 3 секундыsame thing in session two where I gave you the deployed endpoint from toolbox. So that's what we're going to do today.
+23:0923 минуты 9 секундSo you don't have to do these steps today but I'm just telling you what you would ideally do to set your alloybs cluster instance and network
+23:1723 минуты 17 секундconfiguration. It's straightforward but feel free to do this if you want to repeat this code lab at your own time to just go through it the codelab way.
+23:2723 минуты 27 секундYeah, next step. You don't have to do this step. So, we are moving on to the next step which is schema provisioning.
+23:3323 минуты 33 секундыAgain, this is something you don't have to do. I'm just going to tell you what all went into preparing this data for you. So, uh for that I also need to open
+23:4223 минуты 42 секундыthe alloyb instance so I can showcase a few things.
+23:4823 минуты 48 секундI'll open this in a new tab and in the search bar I'll type alloy db. You don't have to do this. You can
+23:5623 минуты 56 секундjust watch um I'm just making the alloy DB is console ready so that I can
+24:0624 минуты 6 секундshow to you what the data looks like for today's session. All right. So what I did in preparation for this session is I
+24:1324 минуты 13 секундcreated the alloyb cluster instance network configuration and everything that's required. I enabled the extensions Google ML integration so I
+24:2124 минуты 21 секундаcan integrate with all the models that I have in Vert.x AI and I enabled the vector extension so I can use PG vector
+24:2924 минуты 29 секундum natively from alloy DB to store embeddings and to process embeddings and to perform vector search and then I created the table shipments and products
+24:3824 минуты 38 секундshipments with these fields ID name category um stock level distribution center region embedding and last updated
+24:4624 минуты 46 секундtime and the shipments table with shipment ID product ID status estimated arrival and route efficiency score. If
+24:5324 минуты 53 секундыyou notice the embedding column in the products table is used to store embeddings for um the name, category and
+25:0325 минут 3 секундыsome description of the product itself converted into embeddings. So how do we do that? There is a data ingestion step.
+25:1125 минут 11 секундThe first couple of steps are to create the tables which is DDL. The next one is the DML, the data manipulation language
+25:1725 минут 17 секундwhere we are going to ingest or insert data. And I'm running a procedure to a
+25:2625 минут 26 секундroutine to just insert not 50,000 records. I think I'm inserting Yeah, I am inserting 50,000 records which is
+25:3425 минут 34 секундыinteresting. All right. Uh random records. So this this particular um uh SQL statement block right here, this
+25:4225 минут 42 секундыprocedure will insert a few not a few a few thousands of records into the products table. And as you can see right
+25:5025 минут 50 секундhere, we have used the are we using the emberings column here? No, actually we have updated the embeddings in a
+25:5825 минут 58 секундseparate column. I'll show you that in a bit. So basically we are inserting um some dummy record dummy in a sense
+26:0526 минут 5 секундrecords that we want to use in a data in a table um in the top block. And the next one we are inserting records specific to certain
+26:1426 минут 14 секундum to certain um what do you call that industry some products specific to certain industry like food and refreshment personal care etc so on and
+26:2326 минут 23 секундыso forth demo specific record so that we can remember what we want to search for when you're testing this application.
+26:2926 минут 29 секундum nothing big, no big deal. It's both the same table. It's inserted into products. This is also inserted into products. It's just that these are random records and these are demo
+26:3726 минут 37 секундspecific records. So we can come back and search for something that we know will work. I mean this will also work.
+26:4426 минут 44 секундыIt's just that this is random data. This is very specific data. Next is inserting into shipment data table. Uh sorry,
+26:5126 минут 51 секундаshipment table. Here also we've generated some random records uh creating shipments for 70% of the products that we've created. All right.
+26:5926 минут 59 секундAnd then um again we are inserting some duplicate shipments uh to show complex logistics.
+27:0727 минут 7 секундAlthough these are all just for data complexity not really significant for the architectural discussion we having today. Next is granting the permission
+27:1627 минут 16 секундwe are running we're granting um execute to run embeddings function. We're
+27:2327 минут 23 секундыbasically granting execute embedding permission to the user posgress because the user that we are using here is
+27:3027 минут 30 секундposgris um on the alloyb instance that we have created for the to interact with the data and then uh we are providing
+27:3827 минут 38 секундthe alloyb service account permission to talk to vertx AI because we are going to use the models um both for embedding and
+27:4627 минут 46 секундfor uh AI. Next is the generation of embedding step. Here we have written a simple um select sorry embeddings
+27:5627 минут 56 секундgenerate update query. This is also update statement. There's also a DML to remember I told you about the embeddings column which will store um the
+28:0528 минут 5 секундembeddings for the concatenation of the fields name category and distribution center so that when you're searching it
+28:1228 минут 12 секундcan search contextually right so we are storing the embeddings by calling the embeddings function and using the text
+28:1928 минут 19 секундembedding 05 model from vortex AI and this is the reason we enabled and granted permissions for embeddings and for talking to Vertx AI service and this
+28:2828 минут 28 секундstatement ment right here will generate embeddings for all the field sorry all the rows in the products table into the field embedding that's it the schema is
+28:3728 минут 37 секундprovisioned you don't have to do this step right now because for the demo purposes the toolbox which is the next step is already deployed and will be
+28:4528 минут 45 секундprovisioned to you in the chat shortly all right just know that we have set up alloy DB and set up the data provision schema and everything that's required
+28:5328 минут 53 секундыfor this use case the next part is toolbox I already explained in detail just before we started the hands-on part today what MCP toolbox for databases
+29:0229 минут 2 секундыmeans and what that service is all about in this particular use case. So we are um downloading the toolbox binary from
+29:1129 минут 11 секундuh by running these three these three lines of command from the code lab in step number five uh inside this SCM agent toolbox folder which we just
+29:1929 минут 19 секундcreated right now in the pre in this particular step. You're not going to do this. I'm just telling you what we did,
+29:2529 минут 25 секундright? And we're going to install this toolbox. And this is the most important part where I want you to pay attention is the tools.l. So basically, we
+29:3429 минут 34 секундыdiscussed um initially also in previous sessions what toolbox does and how it interacts with the database. The basically it's a binary which uses
+29:4229 минут 42 секундыtools.yamel which is the YAML file that holds the connection to your source. Not hardcoded. Of course, you can use
+29:5029 минут 50 секундsecrets, you can use environment variables, you can choose your own way to authenticate and to provision your sources. But in for the sake of the
+29:5729 минут 57 секундdemo, I hardcoded it. Um, and then in tools, we have defined a few tools. For example, search products by context.
+30:0630 минут 6 секундThis is the query where we are using the cosign similarity vector search query.
+30:1130 минут 11 секундUh, and then there is another tool which is check inventory level. These are database tools. Um, basically set of queries. You can also write natural
+30:1830 минут 18 секундlanguage queries NL to SQL because alloy DB inherently supports that using the vertx AI integration that it has the
+30:2630 минут 26 секундfeature called NL to SQL and MCP toolbox for databases also has the capacity to do NL to SQL. So do take a look at that.
+30:3430 минут 34 секундыI have written some blogs and published those things. There's also a code lab around it but we are not using that for today's session. We are writing strict
+30:4130 минут 41 секундаqueries. The reason is the focus is not this. So we are using closed queries not open-ended ones. Although I'm sure I
+30:4930 минут 49 секундhave used open-ended queries like this search blah blah blah from products where name like so and so that is one of
+30:5730 минут 57 секундthe tools which is check inventory levels. The next tool is tracking shipment status. So it is going to shipments table and tracking the status
+31:0531 минута 5 секундof the shipment for whatever it is that the user is asking. And then we have analyze supply chain risk. This is where
+31:1331 минута 13 секундwe are using some advanced things like rerank and filter shipments based on risk profiles. Remember the risk
+31:2131 минута 21 секундаanalysis is based on what is going on in that particular region and stuff like that. Right? So it's an intelligent query. However, we have written the
+31:2831 минута 28 секундwhole query. We didn't leave it to um we we did something intelligent.
+31:3431 минута 34 секундыSorry, I missed this part. Huh. Although I didn't think we'll discuss this in detail, but take a look at this. I have really put some thought into this. So
+31:4231 минута 42 секундыthis one is um a vector search query again but it is reranked um using semantic ranker default. So it'll take
+31:5031 минута 50 секундthe meaning of the concatenation of these values and it will do a reranking using this alloy db function uh ai.rank
+31:5831 минута 58 секундwhich is uh something that we need to highlight here and that's why I'm doing this. Um just take a look at this. So reampi.rank will actually rank values
+32:0832 минуты 8 секундbased on its semantic meaning and the prompt that you provide. Right? So it's basically like human level valid almost human level validation to say rank this
+32:1632 минуты 16 секундbased on the product material. Of course you can write queries for it. Of course you can rely on LLM to do that for you.
+32:2232 минуты 22 секундыBut this will be more accurate because you're reranking the results as well and you're making the LLM think like you would uh using this particular method
+32:3232 минуты 32 секундыand giving appropriate form of prompts for it.
+32:3632 минуты 36 секундSo I the reason why I'm not diving further deep into into this tool is because our main focus is the memory
+32:4332 минуты 43 секундыbank part. Uh but do take a look at these tools that we have defined here.
+32:4832 минуты 48 секундThese are the four tools. Uh we have consolidated that into a tool set called supply chain tool set. Now I have gone ahead and deployed this in cloud run. Of
+32:5732 минуты 57 секундcourse there are multiple ways to deploy it. You can deploy it in your own environment wherever you want and manage it. But cloud run is awesome. It has
+33:0433 минуты 4 секундыit's very intelligent. It has agent capabilities. so many things. So, Cloud Run is the default choice for me. I went ahead and deployed it in Cloud Run and
+33:1233 минуты 12 секундif you like Cloud Run, you should do that too uh for observability and other reasons um that you continue to use Cloud Run for. So, I have done this step
+33:2233 минуты 22 секундыcompletely and I have the endpoint available. I'm going to share this endpoint right now in the meeting chat.
+33:2733 минуты 27 секундThis is the part that you need to pay attention because you will need to store what I'm going to share just now in the chat.
+33:3833 минуты 38 секундPlease uh save this copy this. I've pinned this endpoint leads you also take a copy of this so that if someone repeats
+33:4633 минуты 46 секундuh uh repeatedly asks where it is or what it is you can just come back and paste it. Thank you.
+33:5433 минуты 54 секундыNow if you use this link that I pasted in the chat and do a / ai/tool
+34:0134 минуты 1 секундаset and hit enter and do a pretty print you will see all the tools defined here that we just created in the toolbox.
+34:1134 минуты 11 секундAll right so coming back I've already deployed it. So we have completed all the five steps. This is the next part.
+34:1734 минуты 17 секундYou're getting hands- on at this point because we're going to set up the application and walk through the code. Show of thumbs only if you got to this,
+34:2434 минуты 24 секундыgot to understand everything we discussed so far and still find it interesting. Continue.
+34:3234 минуты 32 секундыGreat.
+34:3434 минуты 34 секундыThank you. Thanks for confirming. Going back to the code lab, please go to the code lab. Go to step number six, which is agent setup.
+34:4234 минуты 42 секундыSo, what we're going to do right now is the application is ready for you. You're going to clone this repository. You're going to update the environment
+34:5034 минуты 50 секундvariables. I'll tell you what where what to put where. Um, and we'll walk through the code and then we'll run we'll deploy
+34:5734 минуты 57 секундthe agent in agent engine and we'll compile it and then we'll deploy it in cloud run and test the whole thing.
+35:0335 минут 3 секундыReady? Great. Now copy the g clone command from step six of the code lab
+35:1135 минут 11 секундand come back to your um
+35:1935 минут 19 секундcome back to your uh what is that terminal Google cloud shell terminal.
+35:2835 минут 28 секундSo this is where you should come back.
+35:3035 минут 30 секундSo I'm also going there. Let me just open a new.
+35:4035 минут 40 секундOkay, let me just do it here. No problem. All right, so I'm just going to paste this get clone. You should also do this. Get clone and this whatever you
+35:4835 минут 48 секундcopied from the code lab and hit enter.
+35:5535 минут 55 секундThere we go. So it is cloned and cloning complete. Next one. Go back to the code lab
+36:0236 минут 2 секундыand What is the next step? I'm doing a code walk through right away. We'll come back and do the code walk through in a bit.
+36:1036 минут 10 секундDon't rush into it right now because we we have a few things to discuss. Uh but before you move away from that,
+36:1836 минут 18 секундjust do a CD and get into the project SCM- memory hyphen agent. Just make sure you're inside this directory and then
+36:2736 минут 27 секундyou click open editor. So this should actually take you you can just click the open editor
+36:3536 минут 35 секундbutton. I don't have it. So I'm going through the open folder route. You will have the open editor button just like this. Um you will toggle between open
+36:4436 минут 44 секундыeditor and open terminal like this easily. All right. So go ahead and make
+36:5036 минут 50 секундsure your editor is open like this. So you can see SCM memory
+36:5936 минут 59 секундagent as you can see right here we have our app py. We'll go we'll do the code walk through in a little bit but remember we using the osenv environment
+37:0937 минут 9 секундvariable um so so many environment variables that we are referencing here from app. py so we need to go to env
+37:1837 минут 18 секундplaceholders. So I um suggest that you all go to the env file in the folder
+37:2637 минут 26 секундthat we just cloned in the project that we just cloned. Go to env file um and make sure you see genai use vertex AI
+37:3437 минут 34 секундыset to true. This means we are telling that we are going to use vertx AI and not the AI studio API key. Next one is Google cloud location. Leave it at US
+37:4337 минут 43 секундыcentral 1. Next one Google cloud project. This is the place where you put in your project ID. Don't copy mine. Put
+37:5037 минут 50 секундyour project ID. How do you find your project ID? You can right click the Google Cloud logo or you can just click the project picker and on the right hand
+38:0038 минутside you have ID. Left hand side you have the project name. On the right hand side you have the project ID. So copy
+38:0738 минут 7 секундthat and paste it here. Again there is two place placeholders for project ID. I don't know why I did that. It's just redundancy. But still play paste it
+38:1638 минут 16 секундanyway because the I think I'm using I'm referencing the same project ID by different variables. Bad practice. But don't do that. But uh for for the sake
+38:2438 минут 24 секундыof this demo just uh repurpose it. Paste it again in both the places. The project ID. The next one. Same thing I've done
+38:3338 минут 33 секундыwith location and region. I have uh duplicated the values. US Central one in two different variables. Please bear
+38:4238 минут 42 секундыwith me and continue to use it twice in the env file. And then next one is agent ID. At this moment you don't know what your agent ID is. So leave it like that.
+38:5338 минут 53 секундыLeave it as a placeholder. Same thing in the reasoning engine name. You know what your project ID is. So replace the project ID placeholder along with the
+39:0139 минут 1 секундаangle brackets and enter your project ID or paste your project ID there. However, you don't know your agent engine ID yet.
+39:0939 минут 9 секундSo leave it like that. Don't replace the placeholder yet. But one thing you know is toolbox server. So remove that placeholder variable and copy the one that I pasted in the meeting chat.
+39:2439 минут 24 секундыThat's it. So this is important. Uh you don't need the slash. Do we need the slash? Let me see. I don't think it matters.
+39:3739 минут 37 секундYeah, you don't need the slash. just remove the last training uh slash in the toolbox server. That's it. So you have
+39:4539 минут 45 секундyour env. I know that there are uh agent engine ID placeholders occurring twice which are not replaced yet. I understand
+39:5339 минут 53 секундыbut we don't know yet what your agent engine ID is. So we're going to leave it alone for now and go to your app. py.
+40:0140 минут 1 секундаShow of thumbs. How many of you were able to successfully clone the project and replace your environment variables? Great.
+40:1040 минут 10 секундNow go back to the code lab. Let's look at what the next steps are.
+40:1740 минут 17 секундCode walk through. So uh you can go to app.py and search for orchestrator. I'm going to use the codelab to just
+40:2540 минут 25 секундhighlight a few things. So what is the orchestrator agent doing? It is using a gemini 2.5 flash model. It is giving the
+40:3240 минут 32 секундыsystem instructions. It is the main orchestrator agent that talks to other sub aents like inventory and logistics
+40:3940 минут 39 секундand the corresponding tools um which is we'll come to the preload memory
+40:4740 минут 47 секундtool. The reason why I'm pausing here is because I've not talked to you about the memory tool yet. Just know that we're using a preload memory tool. Um so we'll
+40:5640 минут 56 секундjust leave it at that. Next scroll down you see the inventory agent which is one of the sub aents and in this sub aent we are giving system instructions as to
+41:0441 минута 4 секундыwhat this agent should do and we are describing giving a description a proper description of what it is supposed to do and then we are defining tools for
+41:1341 минута 13 секундinventory agent. If you look at the full code you will understand what these tools are. So let's look at the full code anyway.
+41:2341 минута 23 секундыWhere are we?
+41:2741 минута 27 секундGo to app. py. Here we are. Um, if you look at this code, you will see where we have tools.
+41:3941 минута 39 секундThere we go. So here we have defined tools as a variable on top in line number 45. It is actually talking to the
+41:4741 минута 47 секундtoolbox server which is an environment variable pointing to the endpoint that I shared with you where we have our all where we have all our alloy DV tools
+41:5641 минута 56 секундdefined and in a tool set and that's what we are storing in tools we are retrieving we're loading the tool set and storing it in a variable called
+42:0442 минуты 4 секундыtools and this is what we are referencing in the sub agents which is inventory and the other specialist agent
+42:1242 минуты 12 секундwhich is logistics. they're using the same set of tools because it knows which tools to pick. So we are just giving it the entire tool set. It will know which
+42:1942 минуты 19 секундone to pick for what purpose. Um you can go through the prompt and other details later. Yeah. Now uh I already told you
+42:2842 минуты 28 секундwhat this toolbox server placeholder does here. Moving on, we need to set up the agent engine. So if you see in your
+42:3742 минуты 37 секундapp. py code you will see a part where you have a block of comment right below
+42:4542 минуты 45 секундthese um agents you see in the first run there is a in line number 116 it says in the first run create the agent engine by
+42:5442 минуты 54 секундыunccommenting just the line below that's it not many just this one line so what I'm going to do is I'm going to copy these three
+43:0143 минуты 1 секундаu quote marks from the top and I'm going to paste it below that I Just where am I pasting it? I'm just going to paste it.
+43:1443 минуты 14 секундWhat we are essentially doing here is uncommenting this part. Remove both the
+43:2243 минуты 22 секундыquotes. Actually remove the top three line quotes and the bottom three quotes because what we want to do is we are going to create an agent engine.
+43:2943 минуты 29 секундRemember we are deploying our agent engine because the agent engine deployed ID is required for registering the
+43:3743 минуты 37 секундmemory bank. So that's why this is necessary. First we'll register this agent to an agent engine and then we'll create the memory bank step. So remember
+43:4643 минуты 46 секундa placeholder in thevd file that we left unassigned that will get fixed right now. So go ahead to line number 114
+43:5643 минуты 56 секундwhere we are looking at um 114 right
+44:0444 минуты 4 секундыyeah sorry I'm just repeating the step one
+44:1344 минуты 13 секундmore time I'm going to line number 116 sorry 116 and I'm removing the three quotes from 116 and I'm removing it from
+44:2144 минуты 21 секунда1 2 3 also the top and bottom comment codes. The reason I'm doing that is I want to first create the agent engine and I want to print the resource name so
+44:3044 минуты 30 секундthat you can copy that. This is necessary for you. All right. So go ahead and just do uh first let's do a pip install
+44:4044 минуты 40 секундright pip install r requirements txt.
+44:4644 минуты 46 секундCopy this command because I'm going to send it to you in the chat. So you can run this as well.
+44:5344 минуты 53 секундыMake sure you're inside the SCM memory agent folder in the terminal and then you do a pip install-r requirements txt.
+45:0445 минут 4 секундыNow that you've done it, it will install all the dependencies that are necessary for this agent. So next step, it should
+45:1145 минут 11 секундcomplete it and you should see the prompt clear. Oh, what did I do?
+45:1845 минут 18 секундThere we go. So now what I'm going to do is python app. py. I'm going to run this python app. py python file. The reason
+45:2745 минут 27 секундis I want this won't work. The reason is there are a lot of placeholders and we have not we we have to set up the agent ID and other things. So it won't work.
+45:3645 минут 36 секундHowever, this part will be complete.
+45:3945 минут 39 секундThis is the instantiation part where you're creating agent engine. This is important because you will reference this agent engine further along in this
+45:4845 минут 48 секундapplication. So that is the only reason we are registering this application. So I'm running this. I'm going to paste this command again in the chat. Go ahead
+45:5645 минут 56 секундand do the same thing. python app. py.
+46:0846 минут 8 секундGive it a minute.
+46:1346 минут 13 секундbecause now it's creating an agent engine. It will display what we need.
+46:2146 минут 21 секундаMake sure you open the env file in the editor and wait until this important part shows up. I'll tell you which one that is.
+46:3746 минут 37 секундClose this. We don't want to open preview right now. Scroll up. I mean I meant don't close the terminal. Just close a pop-up that opens. Yeah, we
+46:4546 минут 45 секундdon't need that. It won't work. What we need though is look for the part which shows you the agent engine info. As you
+46:5346 минут 53 секундыcan see in my screen, you should see something like info vertx AI genai agents and agent engines. You will see
+47:0247 минут 2 секундыthe whole thing. Don't copy the whole thing. Just copy from the part where it says the the single quote part. After that, you don't have to copy the quotes.
+47:0947 минут 9 секундJust copy within the content within the quotes. Copy that. Oops, I accidentally
+47:1647 минут 16 секундdid Ctrl C. Uh, just select that. It should be automatically copied for you.
+47:2147 минут 21 секундаI'll do a right click and copy. Now come to your env file. You already have a double quote there. Replace the whole thing.
+47:3347 минут 33 секундыreplace the whole thing with a string that you copied from the terminal in the reasoning engine app name placeholder.
+47:4047 минут 40 секундThe last part which is the numeric uh reason engineing engine number that you see in the end of that link that you
+47:5047 минут 50 секундcopied or the uh location that you not location what is it the reasoning engine um endpoint that you copied is your
+47:5847 минут 58 секундactual agent engine ID. So just copy that bit and then paste it in your agent
+48:0548 минут 5 секундID placeholder. That's it. Now yourv file is complete.
+48:1148 минут 11 секундOnce again just to repeat what we did is install dependencies using the command install r requirements.txt.
+48:2248 минут 22 секундыNext we did python app. py because we wanted to run the app. py to make sure our agent engine instance is created.
+48:3148 минут 31 секундаIdeally, we would do it in two separate Python files so that I'm not looking like a clown commenting and uncommenting code in between. But it's okay. Um I
+48:4048 минут 40 секундjust didn't want to do that. I just wanted to run this application twice with an error first time because we just wanted that first part to get completed which is the agent engine creation.
+48:5048 минут 50 секундSo that we got the endpoint for your reasoning engine and we replaced the whole reasoning engine as it is in the reasoning engine app name placeh folder
+48:5848 минут 58 секундand then we copied the last numeric bit of that agent engine endpoint into your agent engine ID uh placeholder. That's
+49:0749 минут 7 секундit. Now go back to app. py you have to undo the comment uncomment part. So do a control z there and control z there. If
+49:1649 минут 16 секундcontrol Z doesn't work or command Z doesn't work, just put um just comment out um the use the three quotes in 116
+49:2549 минут 25 секундand in the block codes between 116 and 123. You can you need to comment them otherwise in every run it'll keep
+49:3349 минут 33 секундыcreating a brand new agent engine. We don't want that. You want to create it only once. Um it nothing will go wrong
+49:4049 минут 40 секундif you keep creating agent engine. You will just be utilizing your resources unnecessarily. You'll deploy this in multiple engines for no reason. So one
+49:4849 минут 48 секундtime is enough. Comment it. Block commitment lines 116 to 123. And now go
+49:5549 минут 55 секундto line 124 after the first run. Now we already have our agent engine block. Sorry, agent
+50:0350 минут 3 секундыengine created. So we have to unccomment the 124 line.
+50:0950 минут 9 секундComment out line number 126. That's a mistake. I forgot to put the hashtag hash there. So, comment line number 126
+50:1750 минут 17 секундalso and scroll down to line number 139 and remove the three quotes which is the block code. Basically, uncomment the
+50:2650 минут 26 секундlines 127 through 138. That's all I'm saying.
+50:3150 минут 31 секундаOne of those lines is left unintentionally uncommented by mistake.
+50:3450 минут 34 секундыSo you have to uh comment out 126 line number 126 because it's just a comment text. All right. So basically what we're
+50:4450 минут 44 секундыdoing here is the first run we created an agent engine and in the future runs we are going to update your already
+50:5050 минут 50 секундcreated agent engine by referencing the endpoint that we already declared in ourv file. That's pretty much it. So all the necessary changes now are complete.
+51:0151 минута 1 секундаLet's walk through the code that we uh skipped in the previous step.
+51:0751 минута 7 секундSo what did we do now? We created the agent engine and we set up the application to update the agent engine with memory bank configuration. So what
+51:1551 минута 15 секундwe uncommented just now in step two. If you go to the code is the part where we are now we created the agent engine
+51:2351 минута 23 секундыpreviously in a skeleton mode. Basically it was a vanilla agent agent. It was not configured with anything. Here we are
+51:2951 минута 29 секундactually configuring it uh with context specific memory bank configuration as you can see right here this the
+51:3751 минута 37 секундspecification for that is memory bank config and we using um the endpoint to
+51:4351 минута 43 секундыthe vertex AI's Gemini 2.5 model which means there are so many other details
+51:5051 минута 50 секундthat you can configure there are so many other details that you can configure for your memory bank please reference the memory bank documentation for everything
+51:5851 минута 58 секундthat you can do with memory bank how you want to I have gone with default time to live which is very short you have to extend it if you want by including those
+52:0652 минуты 6 секундdetails in the configuration I went with default configuration because I didn't want too many lines of code here so I can show and talk about it but there are many other configurations that you can
+52:1552 минуты 15 секундdo here for your memory bank I have just configured the model that's about it um you can talk about what kind of uh items
+52:2352 минуты 23 секундыyou want to store what is your um application about you can give so much information to your memory bank that can be configured through simple JSON
+52:3252 минуты 32 секундыattributes inside this configuration um snippet which we are skipping we're going with default values so it will
+52:3952 минуты 39 секундintelligently that is Gemini 2.5 flash is the model that we are choosing here and because it is in the default mode it
+52:4652 минуты 46 секундwill let the model choose what is a fact versus what is fluff all right moving on
+52:5352 минуты 53 секундыnow to the code lab next step context run in memory once Again, we'll just review the code and then the next step
+53:0053 минутыfor you is deploying to cloud run. Up until that time, we just have to go through the code five more minutes and then we'll do the deployment. Meanwhile,
+53:0753 минуты 7 секундshow of thumbs, how many of you got to the point?
+53:1453 минуты 14 секундCool. There's not much complication in this code lab because the toolbox endpoint was already shared with you.
+53:2053 минуты 20 секундAll we did was clone the repo, ran the application the first time by unccommenting the first set of comments and then kept your agent ID endpoint,
+53:3153 минуты 31 секундаuse that in your placeholders in EMV file and then commented the first comment block and uncommented the second block code. That's all we did.
+53:4553 минуты 45 секундAll right, moving on. Uh context run in memory. This is just a quick overview of how we are handling session here.
+53:5453 минуты 54 секундыUm, as you can see right here, we have provisioned the session through app name and user [clears throat] ID. Right? So,
+54:0054 минутыwe've created that for app name and user ID. You have to define the content. You have to define the scope. Right? So, we are scoping it out per user for an app.
+54:0954 минуты 9 секундSo if Abi as a user is typing or having that conversation um this session
+54:1554 минуты 15 секундuh for the entire app for my for my user account will remain saved.
+54:2354 минуты 23 секундыSo Abby for this app will have will have a session retention uh when I come back right so that's what I'm trying to the scope is basically user level and app
+54:3254 минуты 32 секундыlevel that's what I'm saying all right and then we are creating the session where it's necessary and we are using
+54:3854 минуты 38 секундthe runnable method of the runner method of um ADK ADK framework to uh kickstart
+54:4754 минуты 47 секундor to in to initialize the whole session creation and running your agent or triggering your orchestration agent steps. The next part, remember how I
+54:5654 минуты 56 секундsaid um we configured memory bank. Now for the next part, we are initializing the memory bank. So this is the part where we are defining the vert.x AI.
+55:0555 минут 5 секундThere are two services that we can use with ADK memory. Inmemory memory service and Vert.x AI memory bank service. The
+55:1455 минут 14 секундdifference is actually defined somewhere here in this green box right here. The in-memory service there are many
+55:2255 минут 22 секундыdifferences but the main striking difference between the two is that uh the in-memory service stores all the conversations within the scope of the
+55:3155 минут 31 секундаapp app for the user like whatever Abi is chatting with this app will be stored if you're using inmemory service whereas
+55:3855 минут 38 секундif you're using memory bank service it allows to store only the facts the important things within a conversation that I'm having with the app. So that's
+55:4655 минут 46 секундa key differentiating factor that you would need to know. So I wanted to call that out. So as you can see right here we have the we have committed out in memory service. We are not using that.
+55:5655 минут 56 секундWe are using the vertex AI memory bank service in the scope of the agent project location as part of its
+56:0356 минут 3 секундыinitialization parameters. And then we are defining the agent. We are passing in the session because that is important. And we're also part passing
+56:1156 минут 11 секундin the initialized memory bank service here along with the app name. That's it.
+56:1656 минут 16 секундWhat is exactly happening then? What is configured? As you can see right here,
+56:2256 минут 22 секундыonce the conversation is triggered,
+56:2656 минут 26 секундit goes back and checks if there is anything in memory that is relevant to what the user is chatting about and then
+56:3456 минут 34 секундыit comes back and then it uh responds or calls the corresponding sub aent or the sub or the tool that is being used and
+56:4256 минут 42 секундыthen while responding it also takes the elements of the conversation that need to go back into memory go into memory read new uh records that need to go into
+56:5156 минут 51 секундаmemory will also get stored. So that is exactly what is happening here in this agent execution piece where long-term memory is involved. That's what the code
+56:5956 минут 59 секундexactly does. All right. So that is the part which we do using add session to memory. the current session. If you do
+57:0757 минут 7 секундadd session to memory and you pass in the session object, it will automatically take your session details and it will take only the facts because
+57:1557 минут 15 секундinstead of inmemory service, we're using memory bank service and it will add the session to memory as part of your agent execution. So that's what I said before.
+57:2457 минут 24 секундыI just repeated this along with the code. Next, okay, I already told you before even responding to you, it goes to memory and checks to find anything relevant. So how is that happening?
+57:3457 минут 34 секундыThat's what we are doing using memories.
+57:3757 минут 37 секундretrieve function. It's part of the agent engines um agent engines um ob
+57:4557 минут 45 секундsorry class. You get the memories retrieve function and the retrieve uh parameters that you want to pass is the app because the the scope that we are
+57:5357 минут 53 секундыdealing with is app name and username user ID. So you go in there and retrieve everything that this user has stored in
+58:0058 минутmemory in the past as a list. We're just printing it here uh in this code snippet. You can run the code in local
+58:0758 минут 7 секундand to see what is getting printed. And we using remember this tools which I said I'll come back to later. We're using this tool in the orchestrator
+58:1558 минут 15 секундagent because we are calling this preload memory tool um which will tell the agent to go back and run the snippet
+58:2458 минут 24 секундыto retrieve what is needed from the memory for this user for this particular app. So that's exactly what is being
+58:3158 минут 31 секундаdone here. call back context like I said we cannot have a black box for um a supply chain application uh enterprise
+58:3958 минут 39 секундlevel right um so what we're going to do you you'll see that once the app is deployed is that we have a narrative engine we are telling how did the agent
+58:4858 минут 48 секундcome to the conclusion of calling this agent or what is the trace so that entire trace is printed in the agent on
+58:5658 минут 56 секундthe right hand side in the user interface you'll see that so the entire call back context trace is visible that's why we used this. There's no other purpose that we've used this here.
+59:0459 минут 4 секундыUm we're using that to actually understand the trail of your agent itself. All right, this step we've already completed. We are not going to
+59:1259 минут 12 секундrun it locally again. Let's jump straight into deploying the app on cloud run. But before that, show of thumbs um to confirm that you understood where we are.
+59:2459 минут 24 секундыVert.x session service is not short-term retention implementation. Just to clarify that session is different.
+59:3359 минут 33 секундыOh, I'm sorry. No, Anubong is right. My bad. Uh, what I was going to say is memory bank service versus in-memory service. Um, yeah, Anab is right in
+59:4259 минут 42 секундыsaying the Vert.x AI session service is for short-term memory and the um what is the other one? Memory uh Vert.x AI
+59:4959 минут 49 секундmemory bank service is for long-term memory. Inmemory memory service is also for long-term memory but that is for storing everything. Whereas Vortex AI
+59:5759 минут 57 секундmemory bank service class will only store the package will only store what is fact as you configure. So thanks a number for clarifying that.
+1:00:071 час 7 секундUm cool let's move on to step number nine of the code lab which is let's deploy to cloud run.
+1:00:151 час 15 секундCopy that code snippet the clo G-Cloud run deploy command by using the copy code sample button. go to a text editor
+1:00:221 час 22 секундыwhere you can just paste it so that you can replace the placeholders that you replaced in environment variable. You have to do that again. Sorry. All right.
+1:00:321 час 32 секундыSo, copy your project, replace your your project uh placeholder with your actual project ID. replace your uh your app
+1:00:411 час 41 секундаengine URL with your uh entire endpoint your app engine endpoint that
+1:00:491 час 49 секундyou placed in the variable reasoning engine app name in your env copy from env and replace it here in your app
+1:00:581 час 58 секундengine URL placeholder including the angle brackets again the toolbox server this should be the endpoint that I gave
+1:01:061 час 1 минута 6 секундyou um So leads if you have that handy please paste it otherwise I can ping that again. Um the toolbox server
+1:01:141 час 1 минута 14 секундendpoint you already have it in your environment file. So place paste it from paste it from there. And the last one
+1:01:201 час 1 минута 20 секундthe agent engine ID this should be the uh numeric part of your agent engine URL which you already placed in the
+1:01:281 час 1 минута 28 секундreasoning engine app name variable. So once you have all of that ready, add one more um one more parameter in the end
+1:01:361 час 1 минута 36 секундwhich is missing in the code lab. Uh not the parameter, not the environment variable, sorry. Uh just another attribute in the G-Cloud command itself
+1:01:451 час 1 минута 45 секундwhich is space hyphen memory space 2 GI. The reason we want to do
+1:01:541 час 1 минута 54 секундыthat is this will take up a little bit uh your service will be unavailable if you don't or at least one GI
+1:02:011 час 2 минуты 1 секундаyour service will render unavailable if you don't assign this memory. So I recommend you to do that. I'll paste this part in the code lab really
+1:02:081 час 2 минуты 8 секундquickly. Give me a moment memory to J. You can do just one G.
+1:02:191 час 2 минуты 19 секундThat's enough. Just append this to the end of your G-Cloud command.
+1:02:271 час 2 минуты 27 секундThank you. One of Thank you. They just thanks Justin. Yeah. So I've pinned this
+1:02:341 час 2 минуты 34 секундыappend this um parameter this attribute to the end of your G-Cloud command. If you go to the code lab,
+1:02:421 час 2 минуты 42 секундыcopy the G-Cloud command, replace the placeholders from your ENV file and append this bit in the end with a space of I have already introduced a space,
+1:02:511 час 2 минуты 51 секундаbut if the space is not getting copied,
+1:02:531 час 2 минуты 53 секундыthat's fine. Just introduce a space at the end of your G-Cloud command after you have pasted the agent engine ID.
+1:03:001 час 3 минутыThere should only be one space. Don't put multiple spaces, one space. and then paste what I've pasted in the in call messages right now which is um the
+1:03:081 час 3 минуты 8 секундmemory attribute. Now you should be good to go. Hit enter.
+1:03:211 час 3 минуты 21 секундаPaste it and hit enter.
+1:03:271 час 3 минуты 27 секундWait, maybe I'm using a wrong uh Yeah, maybe I'm using a wrong uh thing.
+1:03:421 час 3 минуты 42 секундыYou you don't worry. Please carry on. I just entered the wrong ID in my G-Cloud parameter.
+1:04:201 час 4 минуты 20 секундI I'm authorizing because it's um it's not recognizing my ID. You don't worry about it unless you have to authenticate also. Don't worry about what my screen
+1:04:281 час 4 минуты 28 секундis showing right now. Please go ahead and wait for your uh cloud run deployment to complete.
+1:05:241 час 5 минут 24 секундыInteresting one. Oh, sorry. I'm in the wrong folder. My bad.
+1:06:081 час 6 минут 8 секундOkay, so now my cloud g-cloud run deploy command is going on. Show of thumbs, how many of you completed the
+1:06:161 час 6 минут 16 секундdeployment? How many of you got the deployment URL endpoint successfully able to open the app?
+1:06:261 час 6 минут 26 секундIf you're if you're still if your deployment is still going on, I will still have to wait because my deployment is going on. If you're stuck in not knowing what to replace the ID, just go
+1:06:351 час 6 минут 35 секундback to reference your env. Um if you followed that that step correctly, you will know um you have your engine ID um
+1:06:441 час 6 минут 44 секундыreturned from when we ran the Python app. py and then we have the reasoning engine app name from that. We pasted it
+1:06:511 час 6 минут 51 секундаand then we took the last part of that the numeric value of your reasoning engine endpoint and copied it to your agent engine ID and all the variables
+1:07:001 час 7 минутthat your G-Cloud run deploy statement expects um are all here in your EMV. So you just
+1:07:071 час 7 минут 7 секундhave to copy the values from here and paste it in the G-Cloud run deploy placeholder placeholders.
+1:07:141 час 7 минут 14 секундAll right. So once you copy that and then go back to the terminal and making sure that in your terminal you're within the folder of the root folder of the
+1:07:221 час 7 минут 22 секундыcurrent project current working directory then you paste the G-Cloud run deploy command and hit enter because it will look for the source in that
+1:07:311 час 7 минут 31 секундаdirectory and that's it and it's going on. If you were um stuck in one of the previous steps much early on today, please follow
+1:07:391 час 7 минут 39 секундthe code lab later. You should be able to complete. It's pretty straightforward what we did.
+1:07:541 час 7 минут 54 секундыString indices must be integers not str.
+1:07:571 час 7 минут 57 секундIf you are running it locally, probably you would have got that error. Let you complete the G-Cloud run deploy command.
+1:08:231 час 8 минут 23 секундыJust check what it should be showing other lines where the error has occurred. So just check that. Come out of the terminal. Um if it's showing
+1:08:311 час 8 минут 31 секундаthat's a pretty annoying Python type error that's str indices just look for where it is failing because most of you
+1:08:381 час 8 минут 38 секундhave already completed the deployment and I just my deployment is going on uh without issues. So if your deployment has encountered an
+1:08:471 час 8 минут 47 секундerror in build phase, look at the build logs. If it is encountered an error um in the deploy phase, you'll have to look
+1:08:541 час 8 минут 54 секундыat the logs explorer to see the deployment logs. And if it's successfully deployed, you click the link and it is failing saying resource
+1:09:031 час 9 минут 3 секундыunavailable. Instead of 1GI, increase it to 2GI and then deploy. Um, if
+1:09:091 час 9 минут 9 секундeverything else is working fine, try clicking one of the options that is showing in the agent.
+1:09:161 час 9 минут 16 секундI'll just give it a couple more minutes for my deployment to complete. Still going on. It's It's building container now. So,
+1:09:251 час 9 минут 25 секундI'll have to wait.
+1:09:311 час 9 минут 31 секундаYeah, if you have to enclose Oh, product ID enclosure.
+1:09:361 час 9 минут 36 секундInteresting. Unless there's a space that's causing a problem. But how will you enclose it with a double quotes in the G-Cloud command? Wouldn't it error?
+1:09:501 час 9 минут 50 секундI don't know. I was never able to pass it with double quotes in the G-Cloud command. So for anyone looking for uh if if that works for you uh for one of you,
+1:09:591 час 9 минут 59 секундyou may want to try that option.
+1:10:021 час 10 минут 2 секундыYeah, if you get information like there is a timeout Amisha, you have to go to the deploy logs, you have to go to logs logs explorer and see what is wrong.
+1:10:111 час 10 минут 11 секундMaybe your agent engine or something is wrong. This is actually a runtime error. You need to look at what is wrong.
+1:10:351 час 10 минут 35 секундOkay, almost done for me.
+1:10:391 час 10 минут 39 секундIt is setting it's creating revision for those who have successfully I just
+1:10:491 час 10 минут 49 секундdeployed it not this one but previously I just deployed it right before the session the current one is still going
+1:10:541 час 10 минут 54 секундыon and um the link that I got was
+1:11:021 час 11 минут 2 секундыoh my current one is done so anyway I'm going to use this one the supply chain app so So, mine is successfully deployed. I'm going to click this link and open it um in a new tab.
+1:11:151 час 11 минут 15 секундAs you can see right here, it's taking about a few minutes to load.
+1:11:241 час 11 минут 24 секундыI should have done a 2G. Anyway,
+1:11:391 час 11 минут 39 секундhow how many of you show of thumbs how many of you got the agent uh deployed and running?
+1:11:461 час 11 минут 46 секундOkay, great. Okay, mine has also come up. So as you can see this is the global orchestrator the the main agent the the
+1:11:551 час 11 минут 55 секундroot agent and as you start interacting it will immediately start looking in memory storing in memory fetching from memory if there is anything and you can
+1:12:031 час 12 минут 3 секундыsee on the right hand side is the callback trace that I was referring to.
+1:12:071 час 12 минут 7 секундSo right now I'm just going to ask premium my screen stop. So basically I'm asking it to show me this is just samples that I've pasted here. You can
+1:12:141 час 12 минут 14 секундjust type in whatever you want if you know the data. But since we didn't look at the data as much um I'm just using the uh placeholders there but feel free
+1:12:241 час 12 минут 24 секундыto type whatever you want. Um and once you get a response you probably have want to have an interaction like I live in Bangalore or I live in so and so
+1:12:321 час 12 минут 32 секундыcity. This is my country and um this is what I'm looking I I'm looking for shipments to this particular region. Is there anything that you can uh tell me
+1:12:401 час 12 минут 40 секундabout logistics for this place and stuff like that? You can interact. So it will take the facts from it. You can
+1:12:471 час 12 минут 47 секундunderstand that by referring to the fact that what referring to what you think is a fact from your previous conversation in the upcoming conversations. You can do that.
+1:13:051 час 13 минут 5 секундIt's going slow. It should have done a 2GI.
+1:13:091 час 13 минут 9 секундYeah, Rashi, if you're getting a service unavailable, uh I don't know if you did the hyphen hyphen memory. If you missed that, you have to set the memory to be 1
+1:13:181 час 13 минут 18 секундGI or 2GI. 2GI will be faster. As you can see right here, mine is returned.
+1:13:231 час 13 минут 23 секундыSo, it has given me the list of products um list of premium ice cream. The stock level for premium ice cream. I'm going
+1:13:311 час 13 минут 31 секундаto say I live in Bangalore, India. I would like to know any logistics
+1:13:401 час 13 минут 40 секундinformation or delivery um information that you may have with this city.
+1:13:481 час 13 минут 48 секундIt'll take it's taking time. I should have done 2GI but anyway. So now it you can reference this later.
+1:13:551 час 13 минут 55 секундNo specific for Bangalore, India at this time which is which is fine. I'm just going to say okay then what cities do
+1:14:031 час 14 минут 3 секундыyou have information for?
+1:14:161 час 14 минут 16 секундOkay. Check for Okay. Okay, there's none for New York.
+1:14:291 час 14 минут 29 секундUm, I'm just going to say anything in Europe. What do we have here?
+1:14:391 час 14 минут 39 секундOh, we have Mumbai. I should have said Mumbai. Show me for Mumbai.
+1:14:491 час 14 минут 49 секундThe reason I'm having this conversation is to just take it away from the fact that I originally gave it Um,
+1:15:001 час 15 минутokay. Show me stock level for ice creams in Mumbai.
+1:15:161 час 15 минут 16 секундSo as you can see on the right hand side um you can look at the agent logic flow for every response.
+1:15:281 час 15 минут 28 секундspecific. That's weird. Rename my screen.
+1:15:341 час 15 минут 34 секундыOh, that's the reason. Um, show me stop
+1:15:501 час 15 минут 50 секундin one way.
+1:16:001 час 16 минутOkay, there we go. So, it was able to fetch the premium ice cream stocks for Mumbai Central. Uh, now
+1:16:101 час 16 минут 10 секундI want to find the same for the city that I live in.
+1:16:261 час 16 минут 26 секундThere we go. So this is what I wanted to demonstrate. So I said I want to find the same for the city that I live in while not referencing the city that I
+1:16:341 час 16 минут 34 секундыmentioned previously. So it has actually stored this in memory Bangalore, India.
+1:16:401 час 16 минут 40 секундSo it says the inventory system does not appear to have a distribution center in Bangalore, India. Therefore I cannot provide stock levels for this. So this is exactly what I wanted to demonstrate.
+1:16:481 час 16 минут 48 секундNow you can come back and try it several hours later. Close the session, reopen it um entirely and then start a whole new application.
+1:16:591 час 16 минут 59 секундSay uh where do I live?
+1:17:031 час 17 минут 3 секундыRight? Um so it should be able to tell you say there you go. It says you live in Bangalore, India. So that's exactly
+1:17:101 час 17 минут 10 секундwhat I wanted to demonstrate. And that is the end of today's session.
+1:17:161 час 17 минут 16 секундUm show of thumbs. How many of you got your application working and got responses from your agent? Uh how many of you understood the importance of
+1:17:251 час 17 минут 25 секундmemory uh in your agent? Not just from this application, this demo app that we did, the perspective of this demo app,
+1:17:311 час 17 минут 31 секундаbut overall and how many of you are going to take it back to your applications to build with memory, your agents to be built with memory. Cool.
+1:17:411 час 17 минут 41 секундаThat's a good number. Um submit anything? No, there is no result submission today. Uh the next result submission is tomorrow. So we have only three result submissions today this
+1:17:491 час 17 минут 49 секундseason. Uh we already completed two of those. However, if you were not able to participate in the result submissions in the past, you will get the link of where
+1:17:591 час 17 минут 59 секундto submit the result in your um email. I keep sending it every day. You would have received it today also. You'll receive it tomorrow along with this
+1:18:061 час 18 минут 6 секундvideo from today. Yes, Anush, thank you for sending that result submission link in the chat. Um you will also have your username and password credentials in all
+1:18:151 час 18 минут 15 секундof your emails um that are sent from the system um from the event system and then you will also receive
+1:18:221 час 18 минут 22 секундыuh what to submit for a specific session as you go into this app CV Labs it will tell you what to submit. Uh but today there is no result submission. However
+1:18:301 час 18 минут 30 секундthe social media challenge which we started a couple of days ago that was Anov's idea. Thanks again Angov. And we're going strong there. So, I'd like
+1:18:381 час 18 минут 38 секундfor you folks to participate in that and uh I'm going to share the link to that again here. You can continue to take that as a as a thing for today as well.
+1:18:481 час 18 минут 48 секундUm there we go. I'll share the link. Where is it?
+1:18:571 час 18 минут 57 секундHere you go. This is the form.
+1:19:021 час 19 минут 2 секундыYeah. Rojan when you open the CV result submission uh app it will ask you for username password it will be there in the email that you would have received
+1:19:101 час 19 минут 10 секундbefore joining the session if you just registered right before you joined the session like 10 minutes before I sent an
+1:19:181 час 19 минут 18 секундemail but if you joined or registered 15 or 20 10 minutes um before the session start then you would not have received the email you'll get it along with
+1:19:261 час 19 минут 26 секундtoday's recording you can use that uh user credentials for submitting the form is there for your uh social media challenge if you want to participate
+1:19:341 час 19 минут 34 секундыwhat you need to submit what it is all about it's there written in the form please take a look and I hope the idea
+1:19:411 час 19 минут 41 секундаbehind memory using memories or making your um agents or multi- aent systems
+1:19:491 час 19 минут 49 секундcontext not only context aware but also but also um persisting of the users and not just
+1:19:571 час 19 минут 57 секундusers information but whatever the user is communicating with the chat um so So that's exactly what we did today. In tomorrow's session, we'll talk about we
+1:20:051 час 20 минут 5 секундwe'll extend the same application. So don't delete anything now. Keep the application because tomorrow we'll do it anyway from the scratch because there will be new folks joining in. However,
+1:20:151 час 20 минут 15 секундif you are here today, there's nothing you're going to lose by deleting this because you're it's just an application that you have cloned. Um tomorrow we
+1:20:241 час 20 минут 24 секундыwill come back and um build model armor part for it or just delete the application. It's okay. I'll give the toolbox endpoint. So, feel free to
+1:20:321 час 20 минут 32 секундыdelete it. I don't want your agent engine to be um although I think it's an endpoint that's only triggered when it's invoked. So, yeah, no problem. Either
+1:20:411 час 20 минут 41 секундаway, we'll start from the scratch tomorrow anyway. There will be some changes in the code, so we will have to clone the repo again. So, it doesn't matter. Delete it um or keep it. It's up
+1:20:501 час 20 минут 50 секундto you. All right. So, that's it for today's session. Thank you very much for joining. I hope this was useful for you.
+1:20:561 час 20 минут 56 секундuh come back tomorrow and because of the amazing um tech amazing innovations that's happening right this moment uh
+1:21:061 час 21 минута 6 секундnot just in Google but also in open source community open source world we have extended this season uh into next
+1:21:131 час 21 минута 13 секундweek as well we have two sessions um new sessions that are not currently u announced in the code with pastor's
+1:21:201 час 21 минута 20 секундcurrent schedule however we are going to have two more that is Monday and Tuesday Monday we'll be talking about context aware agent system with Bitquery and
+1:21:281 час 21 минута 28 секундTuesday we're going to be building um agent skills uh with ADK we're going to be looking at design patterns as well
+1:21:371 час 21 минута 37 секундboth are going to be very experiential you'll be building with the speaker and the speakers are going to be explaining uh it's not just about those are pretty
+1:21:451 час 21 минута 45 секундnew concepts right so it's okay you can just come handsree don't don't come handsree I mean I mean without any baggage of what you know and what you
+1:21:531 час 21 минута 53 секундыdon't know you can just come in and learn and build from the scratch. Use bring a laptop, please. Yeah,
+1:22:011 час 22 минуты 1 секундаcool. That's pretty much it. See you all tomorrow in tomorrow's session for uh model lava with ADK. Thank you everyone.
