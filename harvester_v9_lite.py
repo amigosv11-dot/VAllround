@@ -7,6 +7,7 @@ import time
 import os
 import requests
 import sys
+import queue
 from dotenv import load_dotenv
 
 # ─── Подключение QuotaManager ─────────────────────────────────────────────────
