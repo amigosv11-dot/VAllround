@@ -1,0 +1,40 @@
+import logging
+from telegram import Update, ReplyKeyboardMarkup
+from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
+from src.config.settings import TELEGRAM
+from src.core.vpn_mesh import get_mesh_status_text
+
+logging.basicConfig(format="%(asctime)s - %(name)s - %(levelname)s - %(message)s", level=logging.INFO)
+
+KEYBOARD = [
+    ["📊 Квоты", "📋 Статус"],
+    ["🔒 VPN Mesh", "🖥 ВМ"],
+    ["🟢 Запуск парсинга", "🔴 Стоп"],
+    ["🌐 Дашборд"]
+]
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    reply_markup = ReplyKeyboardMarkup(KEYBOARD, resize_keyboard=True)
+    await update.message.reply_text("Оркестратор v4! Выберите команду.", reply_markup=reply_markup)
+
+async def mesh_status(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("⏳ Проверяю WireGuard VPN...")
+    status_text = await get_mesh_status_text()
+    await update.message.reply_text(status_text, parse_mode="Markdown")
+
+async def web_link(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("🔗 Ваш дашборд доступен на ВМ3 (Шлюзе): http://10.66.66.3/")
+
+def main():
+    token = TELEGRAM["important_token"]
+    if not token:
+        print("Токен не задан!")
+        return
+    application = Application.builder().token(token).build()
+    application.add_handler(CommandHandler("start", start))
+    application.add_handler(CommandHandler("mesh", mesh_status))
+    application.add_handler(CommandHandler("web", web_link))
+    application.run_polling()
+
+if __name__ == "__main__":
+    main()

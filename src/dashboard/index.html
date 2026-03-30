@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAllround — Управленческий центр</title>
+    <meta name="description" content="VAllround v3 — дашборд управления AI-агентами и задачами">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#06b6d4">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <!-- Боковая панель -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">VAllround</span>
+            </div>
+            <span class="version-badge">v3.0</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="overview">
+                <span class="nav-icon">📊</span>
+                <span>Обзор</span>
+            </a>
+            <a href="#" class="nav-link" data-page="tasks">
+                <span class="nav-icon">📋</span>
+                <span>Задачи</span>
+            </a>
+            <a href="#" class="nav-link" data-page="chat">
+                <span class="nav-icon">💬</span>
+                <span>Чат с AI</span>
+            </a>
+            <a href="#" class="nav-link" data-page="history">
+                <span class="nav-icon">📜</span>
+                <span>История</span>
+            </a>
+            <a href="#" class="nav-link" data-page="database">
+                <span class="nav-icon">🗄️</span>
+                <span>База данных</span>
+            </a>
+            <a href="#" class="nav-link" data-page="models">
+                <span class="nav-icon">🤖</span>
+                <span>Модели</span>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-dot online"></span>
+                <span>Подключён</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <!-- Верхняя панель -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <h1 class="page-title" id="pageTitle">Обзор системы</h1>
+            <div class="topbar-actions">
+                <span class="auto-refresh" id="autoRefresh">🔄 30с</span>
+                <span class="clock" id="clock"></span>
+            </div>
+        </header>
+
+        <!-- === СТРАНИЦА: ОБЗОР === -->
+        <section class="page active" id="page-overview">
+            <!-- Карточки статуса ВМ -->
+            <div class="section-title">
+                <h2>🖥 Виртуальные машины</h2>
+            </div>
+            <div class="vm-grid" id="vmGrid">
+                <!-- Заполняется из JS -->
+            </div>
+
+            <!-- Быстрая статистика -->
+            <div class="section-title">
+                <h2>⚡ Статистика</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="statOnline">0</div>
+                    <div class="stat-label">Онлайн</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statTasks">0</div>
+                    <div class="stat-label">Задач</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statProcessed">0</div>
+                    <div class="stat-label">Обработано</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statUptime">—</div>
+                    <div class="stat-label">Аптайм</div>
+                </div>
+            </div>
+
+            <!-- Последние события -->
+            <div class="section-title">
+                <h2>📜 Последние события</h2>
+            </div>
+            <div class="events-list" id="recentEvents">
+                <div class="empty-state">Загрузка...</div>
+            </div>
+        </section>
+
+        <!-- === СТРАНИЦА: ЗАДАЧИ === -->
+        <section class="page" id="page-tasks">
+            <div class="section-title">
+                <h2>📋 Управление задачами</h2>
+                <button class="btn btn-primary" id="btnNewTask">+ Новая задача</button>
+            </div>
+
+            <!-- Форма создания задачи -->
+            <div class="task-form hidden" id="taskForm">
+                <div class="card">
+                    <h3>Создать задачу</h3>
+                    <div class="form-group">
+                        <label>Тип</label>
+                        <select id="taskType">
+                            <option value="ocr">📄 OCR (PDF → текст)</option>
+                            <option value="chat">💬 Чат с Gemini</option>
+                            <option value="tts">🎤 TTS (Синтез речи)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>URL документа / Текст запроса / Текст для озвучки</label>
+                        <textarea id="taskPayload" rows="3" placeholder="Введите URL PDF, текст запроса или текст для генерации аудио..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Целевая ВМ</label>
+                        <select id="taskVm">
+                            <option value="">Автовыбор</option>
+                            <option value="vm2">ВМ 2 (Воркер)</option>
+                            <option value="vm3">ВМ 3 (Воркер+Шлюз)</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" id="btnSubmitTask">Отправить</button>
+                        <button class="btn btn-secondary" id="btnCancelTask">Отмена</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Таблица задач -->
+            <div class="card">
+                <table class="data-table" id="tasksTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Тип</th>
+                            <th>Статус</th>
+                            <th>Создана</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasksBody">
+                        <tr><td colspan="5" class="empty-state">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- === СТРАНИЦА: ЧАТ === -->
+        <section class="page" id="page-chat">
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <button class="btn btn-primary btn-full" id="btnNewChat">+ Новый чат</button>
+                    <div class="chat-list" id="chatList">
+                        <div class="empty-state">Нет переписок</div>
+                    </div>
+                </div>
+                <div class="chat-main">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="empty-state">Выберите переписку или создайте новую</div>
+                    </div>
+                    <div class="chat-input-area">
+                        <select id="chatModel" class="chat-model-select">
+                            <optgroup label="🤖 Anthropic Claude">
+                                <option value="claude-opus-4" selected>🚀 Claude Opus 4</option>
+                                <option value="claude-sonnet-4-5">🧠 Claude Sonnet 4.5</option>
+                                <option value="claude-haiku-3-5">⚡ Claude Haiku 3.5</option>
+                            </optgroup>
+                            <optgroup label="☁️ Google Gemini">
+                                <option value="gemini-2.0-flash">⚡ Gemini Flash 2.0</option>
+                                <option value="gemini-2.0-flash-lite">💡 Gemini Flash Lite</option>
+                            </optgroup>
+                            <optgroup label="🖥️ LocalGPT (localhost:3000)">
+                                <option value="gpt-4">🖥️ GPT-4 Local</option>
+                                <option value="gpt-3.5-turbo">🖥️ GPT-3.5 Local</option>
+                                <option value="local-model">🖥️ Локальная модель</option>
+                            </optgroup>
+                        </select>
+                        <textarea id="chatInput" placeholder="Введите сообщение..." rows="1"></textarea>
+                        <button class="btn btn-primary" id="btnSendChat">➤</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === СТРАНИЦА: ИСТОРИЯ === -->
+        <section class="page" id="page-history">
+            <div class="section-title">
+                <h2>📜 История событий</h2>
+            </div>
+            <div class="card">
+                <div class="events-timeline" id="historyTimeline">
+                    <div class="empty-state">Загрузка...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === СТРАНИЦА: БАЗА ДАННЫХ === -->
+        <section class="page" id="page-database">
+            <div class="section-title">
+                <h2>🗄️ Firestore — Коллекции</h2>
+            </div>
+            <div class="db-layout">
+                <div class="db-collections" id="dbCollections">
+                    <div class="empty-state">Загрузка...</div>
+                </div>
+                <div class="db-documents card" id="dbDocuments">
+                    <div class="empty-state">Выберите коллекцию</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === СТРАНИЦА: МОДЕЛИ === -->
+        <section class="page" id="page-models">
+            <div class="section-title">
+                <h2>🤖 Управление моделями Ollama</h2>
+                <div class="search-box">
+                    <input type="text" id="modelSearchInput" placeholder="Поиск в библиотеке...">
+                    <button class="btn btn-secondary" id="btnSearchModels">🔍</button>
+                </div>
+            </div>
+            
+            <div class="models-container">
+                <div class="card">
+                    <h3>Установленные модели</h3>
+                    <div class="models-grid" id="installedModelsGrid">
+                        <div class="empty-state">Загрузка...</div>
+                    </div>
+                </div>
+                
+                <div class="card" id="searchResultCard" style="display:none;">
+                    <h3>Результаты поиска</h3>
+                    <div class="models-list" id="searchResultsList"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно подтверждения удаления -->
+    <div class="modal-overlay hidden" id="deleteModal">
+        <div class="modal-card">
+            <h3>⚠️ Подтверждение удаления</h3>
+            <p>Вы уверены, что хотите удалить модель <strong id="deleteModelName"></strong>?</p>
+            <p>Для подтверждения введите слово <strong>удалить</strong> ниже:</p>
+            <input type="text" id="deleteConfirmInput" placeholder="Введите 'удалить'...">
+            <div class="modal-actions">
+                <button class="btn btn-danger" id="btnConfirmDelete" disabled>Удалить</button>
+                <button class="btn btn-secondary" id="btnCancelDelete">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сплэш-экран -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <div class="splash-logo" id="splashLogo">
+                <span class="letter">V</span><span class="letter">A</span>
+            </div>
+            <div class="splash-dots" id="splashDots"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+                .then(() => console.log('[SW] Зарегистрирован'))
+                .catch(err => console.error('[SW] Ошибка:', err));
+        }
+    </script>
+</body>
+</html>

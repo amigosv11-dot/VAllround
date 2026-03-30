@@ -1,0 +1,14 @@
+[Unit]
+Description=VAllround Telegram Bot (Оркестратор)
+After=network.target wg-quick@wg0.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/vallround/VAllround
+ExecStart=/home/vallround/VAllround/.venv/bin/python -m src.orchestrator.bot
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
