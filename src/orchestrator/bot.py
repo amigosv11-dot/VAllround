@@ -3,8 +3,11 @@ from telegram import Update, ReplyKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 from src.config.settings import TELEGRAM
 from src.core.vpn_mesh import get_mesh_status_text
+from src.orchestrator.parser_daemon import ParserDaemon
 
 logging.basicConfig(format="%(asctime)s - %(name)s - %(levelname)s - %(message)s", level=logging.INFO)
+
+daemon = ParserDaemon()
 
 KEYBOARD = [
     ["📊 Квоты", "📋 Статус"],
@@ -25,15 +28,33 @@ async def mesh_status(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def web_link(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("🔗 Ваш дашборд доступен на ВМ3 (Шлюзе): http://10.66.66.3/")
 
+async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    text = update.message.text
+    if text == "🟢 Запуск парсинга":
+        await daemon.start()
+        await update.message.reply_text("▶️ Парсинг запущен!")
+    elif text == "🔴 Стоп":
+        await daemon.stop()
+        await update.message.reply_text("⏹ Парсинг остановлен!")
+    elif text in ["📊 Квоты", "📋 Статус", "🔒 VPN Mesh", "🖥 ВМ", "🌐 Дашборд"]:
+        # Ignored non-parsing UI buttons or handle them later
+        pass
+    else:
+        await update.message.reply_text("Неизвестная команда.")
+
+async def post_init(application: Application):
+    await daemon.start()
+
 def main():
     token = TELEGRAM["important_token"]
     if not token:
         print("Токен не задан!")
         return
-    application = Application.builder().token(token).build()
+    application = Application.builder().token(token).post_init(post_init).build()
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("mesh", mesh_status))
     application.add_handler(CommandHandler("web", web_link))
+    application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
     application.run_polling()
 
 if __name__ == "__main__":
