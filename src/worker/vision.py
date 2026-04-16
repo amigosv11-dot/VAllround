@@ -61,6 +61,46 @@ async def process_pdf_from_url(pdf_url: str, prompt: str = None) -> dict:
         return {"text": "", "model": VISION_MODEL, "status": "error", "error": str(e)}
 
 
+async def process_image_from_bytes(image_bytes: bytes, filename: str = "image.jpg", prompt: str = None) -> dict:
+    """
+    Обработать изображение из байтов (загруженный файл).
+    """
+    if prompt is None:
+        prompt = "Опиши это изображение в деталях."
+
+    try:
+        client = _get_next_client()
+        import base64
+        b64_data = base64.b64encode(image_bytes).decode("utf-8")
+
+        # Determine mime_type based on common extensions (simplistic approach)
+        mime_type = "image/jpeg"
+        lower_filename = filename.lower()
+        if lower_filename.endswith(".png"):
+            mime_type = "image/png"
+        elif lower_filename.endswith(".webp"):
+            mime_type = "image/webp"
+
+        response = client.models.generate_content(
+            model=VISION_MODEL,
+            contents=[
+                {
+                    "role": "user",
+                    "parts": [
+                        {"text": prompt},
+                        {"inline_data": {"mime_type": mime_type, "data": b64_data}},
+                    ],
+                }
+            ],
+        )
+        text = response.text if response.text else ""
+        logger.info(f"[VISION] Обработано изображение '{filename}' ({len(text)} символов)")
+        return {"text": text, "model": VISION_MODEL, "status": "ok"}
+    except Exception as e:
+        logger.error(f"[VISION] Ошибка обработки изображения '{filename}': {e}")
+        return {"text": "", "model": VISION_MODEL, "status": "error", "error": str(e)}
+
+
 async def process_pdf_from_bytes(pdf_bytes: bytes, filename: str = "document.pdf", prompt: str = None) -> dict:
     """
     Обработать PDF из байтов (загруженный файл).
