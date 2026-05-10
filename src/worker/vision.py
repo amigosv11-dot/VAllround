@@ -41,7 +41,7 @@ async def process_pdf_from_url(pdf_url: str, prompt: str = None) -> dict:
 
     try:
         client = _get_next_client()
-        response = client.models.generate_content(
+        response = await client.aio.models.generate_content(
             model=VISION_MODEL,
             contents=[
                 {
@@ -77,7 +77,7 @@ async def process_pdf_from_bytes(pdf_bytes: bytes, filename: str = "document.pdf
         import base64
         b64_data = base64.b64encode(pdf_bytes).decode("utf-8")
 
-        response = client.models.generate_content(
+        response = await client.aio.models.generate_content(
             model=VISION_MODEL,
             contents=[
                 {
@@ -97,6 +97,38 @@ async def process_pdf_from_bytes(pdf_bytes: bytes, filename: str = "document.pdf
         return {"text": "", "model": VISION_MODEL, "status": "error", "error": str(e)}
 
 
+async def process_image_from_bytes(image_bytes: bytes, mime_type: str, filename: str = "image.jpg", prompt: str = None) -> dict:
+    """
+    Обработать изображение из байтов.
+    """
+    if prompt is None:
+        prompt = "Опиши это изображение подробно."
+
+    try:
+        client = _get_next_client()
+        import base64
+        b64_data = base64.b64encode(image_bytes).decode("utf-8")
+
+        response = await client.aio.models.generate_content(
+            model=VISION_MODEL,
+            contents=[
+                {
+                    "role": "user",
+                    "parts": [
+                        {"text": prompt},
+                        {"inline_data": {"mime_type": mime_type, "data": b64_data}},
+                    ],
+                }
+            ],
+        )
+        text = response.text if response.text else ""
+        logger.info(f"[VISION] Обработано изображение '{filename}' ({len(text)} символов)")
+        return {"text": text, "model": VISION_MODEL, "status": "ok"}
+    except Exception as e:
+        logger.error(f"[VISION] Ошибка обработки '{filename}': {e}")
+        return {"text": "", "model": VISION_MODEL, "status": "error", "error": str(e)}
+
+
 async def ask_gemini(question: str, model: str = None) -> dict:
     """
     Простой текстовый запрос к Gemini (для чата).
@@ -104,7 +136,7 @@ async def ask_gemini(question: str, model: str = None) -> dict:
     model = model or VISION_MODEL
     try:
         client = _get_next_client()
-        response = client.models.generate_content(
+        response = await client.aio.models.generate_content(
             model=model,
             contents=question,
         )
