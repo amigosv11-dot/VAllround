@@ -97,7 +97,7 @@ async def process_pdf_from_bytes(pdf_bytes: bytes, filename: str = "document.pdf
         return {"text": "", "model": VISION_MODEL, "status": "error", "error": str(e)}
 
 
-async def ask_gemini(question: str, model: str = None) -> dict:
+async def ask_gemini(question: str | list, model: str = None) -> dict:
     """
     Простой текстовый запрос к Gemini (для чата).
     """
