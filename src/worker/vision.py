@@ -97,13 +97,14 @@ async def process_pdf_from_bytes(pdf_bytes: bytes, filename: str = "document.pdf
         return {"text": "", "model": VISION_MODEL, "status": "error", "error": str(e)}
 
 
-async def ask_gemini(question: str, model: str = None) -> dict:
+async def ask_gemini(question: str | list | dict, model: str = None) -> dict:
     """
-    Простой текстовый запрос к Gemini (для чата).
+    Текстовый или мультимодальный запрос к Gemini (для чата и агентов).
     """
     model = model or VISION_MODEL
     try:
         client = _get_next_client()
+        # For multimodality, we can pass list directly to generate_content
         response = client.models.generate_content(
             model=model,
             contents=question,
