@@ -41,7 +41,7 @@ async def process_pdf_from_url(pdf_url: str, prompt: str = None) -> dict:
 
     try:
         client = _get_next_client()
-        response = client.models.generate_content(
+        response = await client.aio.models.generate_content(
             model=VISION_MODEL,
             contents=[
                 {
@@ -77,7 +77,7 @@ async def process_pdf_from_bytes(pdf_bytes: bytes, filename: str = "document.pdf
         import base64
         b64_data = base64.b64encode(pdf_bytes).decode("utf-8")
 
-        response = client.models.generate_content(
+        response = await client.aio.models.generate_content(
             model=VISION_MODEL,
             contents=[
                 {
@@ -104,7 +104,7 @@ async def ask_gemini(question: str, model: str = None) -> dict:
     model = model or VISION_MODEL
     try:
         client = _get_next_client()
-        response = client.models.generate_content(
+        response = await client.aio.models.generate_content(
             model=model,
             contents=question,
         )
