@@ -13,6 +13,38 @@ KEYBOARD = [
     ["🌐 Дашборд"]
 ]
 
+from src.orchestrator.daemon import ParserDaemon
+
+parser_daemon = None
+
+async def start_daemon_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if parser_daemon:
+        parser_daemon.start()
+        await update.message.reply_text("Дэмон парсинга запущен.")
+
+async def stop_daemon_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if parser_daemon:
+        parser_daemon.stop()
+        await update.message.reply_text("Дэмон парсинга остановлен.")
+
+async def post_init(application: Application):
+    global parser_daemon
+    chat_id = TELEGRAM.get("chat_id")
+    if not chat_id:
+        logging.warning("TELEGRAM['chat_id'] is missing. Daemon will not send messages.")
+
+    async def send_message_cb(text, parse_mode=None):
+        if chat_id:
+            await application.bot.send_message(chat_id=chat_id, text=text, parse_mode=parse_mode)
+
+    parser_daemon = ParserDaemon(callback=send_message_cb)
+    parser_daemon.start()
+
+async def post_stop(application: Application):
+    global parser_daemon
+    if parser_daemon:
+        parser_daemon.stop()
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     reply_markup = ReplyKeyboardMarkup(KEYBOARD, resize_keyboard=True)
     await update.message.reply_text("Оркестратор v4! Выберите команду.", reply_markup=reply_markup)
@@ -30,10 +62,12 @@ def main():
     if not token:
         print("Токен не задан!")
         return
-    application = Application.builder().token(token).build()
+    application = Application.builder().token(token).post_init(post_init).post_stop(post_stop).build()
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("mesh", mesh_status))
     application.add_handler(CommandHandler("web", web_link))
+    application.add_handler(MessageHandler(filters.Regex("^🟢 Запуск парсинга$"), start_daemon_cmd))
+    application.add_handler(MessageHandler(filters.Regex("^🔴 Стоп$"), stop_daemon_cmd))
     application.run_polling()
 
 if __name__ == "__main__":
