@@ -4,7 +4,12 @@ from telegram.ext import Application, CommandHandler, MessageHandler, filters, C
 from src.config.settings import TELEGRAM
 from src.core.vpn_mesh import get_mesh_status_text
 
+import asyncio
+from src.orchestrator.daemon import ParserDaemon
+
 logging.basicConfig(format="%(asctime)s - %(name)s - %(levelname)s - %(message)s", level=logging.INFO)
+
+parser_daemon = None
 
 KEYBOARD = [
     ["📊 Квоты", "📋 Статус"],
@@ -22,6 +27,40 @@ async def mesh_status(update: Update, context: ContextTypes.DEFAULT_TYPE):
     status_text = await get_mesh_status_text()
     await update.message.reply_text(status_text, parse_mode="Markdown")
 
+
+async def manual_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if parser_daemon:
+        await parser_daemon.start()
+        await update.message.reply_text("🟢 Парсер запущен вручную.")
+
+async def manual_stop(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if parser_daemon:
+        await parser_daemon.stop()
+        await update.message.reply_text("🔴 Парсер остановлен.")
+
+async def post_init(application: Application):
+    global parser_daemon
+    chat_id = TELEGRAM.get("chat_id")
+
+    async def send_msg(text, parse_mode=None):
+        if chat_id:
+            await application.bot.send_message(chat_id=chat_id, text=text, parse_mode=parse_mode)
+
+    async def send_photo(photo, caption):
+        if chat_id:
+            await application.bot.send_photo(chat_id=chat_id, photo=photo, caption=caption)
+
+    parser_daemon = ParserDaemon(send_message_cb=send_msg, send_photo_cb=send_photo)
+
+    if chat_id:
+        await parser_daemon.start()
+    else:
+        logging.warning("[BOT] chat_id не задан, парсер не запущен автоматически.")
+
+async def post_stop(application: Application):
+    if parser_daemon:
+        await parser_daemon.stop()
+
 async def web_link(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("🔗 Ваш дашборд доступен на ВМ3 (Шлюзе): http://10.66.66.3/")
 
@@ -30,10 +69,12 @@ def main():
     if not token:
         print("Токен не задан!")
         return
-    application = Application.builder().token(token).build()
+    application = Application.builder().token(token).post_init(post_init).post_stop(post_stop).build()
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("mesh", mesh_status))
     application.add_handler(CommandHandler("web", web_link))
+    application.add_handler(MessageHandler(filters.Regex("^🟢 Запуск парсинга$"), manual_start))
+    application.add_handler(MessageHandler(filters.Regex("^🔴 Стоп$"), manual_stop))
     application.run_polling()
 
 if __name__ == "__main__":
