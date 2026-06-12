@@ -1,0 +1,7 @@
+1. Create `src/orchestrator/daemon.py` containing `ParserDaemon`.
+2. Implement background loop pulling images from Wikimedia Commons (`gsrnamespace=6`, User-Agent, `continue_params`).
+3. Handle downloading images, inferring MIME type, and converting to base64 for Gemini.
+4. Prompt Gemini (`gemini-2.0-flash`) and then Claude (`claude-opus`) wrapped in `asyncio.wait_for` (catch TimeoutError). The prompt must include "permission to run scripts to parse and surf".
+5. Handle 429/quota errors by sleeping for 5 hours.
+6. Send results via Telegram (send_photo, then send_message with Markdown fallback).
+7. Modify `src/orchestrator/bot.py` to instantiate `parser_daemon`, handle `post_init` and `post_stop`, and manual start/stop triggers via Regex.
