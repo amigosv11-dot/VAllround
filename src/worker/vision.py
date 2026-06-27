@@ -41,7 +41,7 @@ async def process_pdf_from_url(pdf_url: str, prompt: str = None) -> dict:
 
     try:
         client = _get_next_client()
-        response = client.models.generate_content(
+        response = await client.aio.models.generate_content(
             model=VISION_MODEL,
             contents=[
                 {
@@ -77,7 +77,7 @@ async def process_pdf_from_bytes(pdf_bytes: bytes, filename: str = "document.pdf
         import base64
         b64_data = base64.b64encode(pdf_bytes).decode("utf-8")
 
-        response = client.models.generate_content(
+        response = await client.aio.models.generate_content(
             model=VISION_MODEL,
             contents=[
                 {
@@ -97,14 +97,14 @@ async def process_pdf_from_bytes(pdf_bytes: bytes, filename: str = "document.pdf
         return {"text": "", "model": VISION_MODEL, "status": "error", "error": str(e)}
 
 
-async def ask_gemini(question: str, model: str = None) -> dict:
+async def ask_gemini(question: str | list | dict, model: str = None) -> dict:
     """
-    Простой текстовый запрос к Gemini (для чата).
+    Запрос к Gemini (может быть мультимодальным).
     """
     model = model or VISION_MODEL
     try:
         client = _get_next_client()
-        response = client.models.generate_content(
+        response = await client.aio.models.generate_content(
             model=model,
             contents=question,
         )
