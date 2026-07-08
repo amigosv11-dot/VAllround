@@ -97,16 +97,22 @@ async def process_pdf_from_bytes(pdf_bytes: bytes, filename: str = "document.pdf
         return {"text": "", "model": VISION_MODEL, "status": "error", "error": str(e)}
 
 
-async def ask_gemini(question: str, model: str = None) -> dict:
+async def ask_gemini(question: str, model: str = None, image_bytes: bytes = None, mime_type: str = None) -> dict:
     """
-    Простой текстовый запрос к Gemini (для чата).
+    Простой текстовый запрос к Gemini (для чата и vision).
     """
     model = model or VISION_MODEL
     try:
         client = _get_next_client()
+        contents = [question]
+        if image_bytes and mime_type:
+            import base64
+            b64_data = base64.b64encode(image_bytes).decode('utf-8')
+            contents.append({"inline_data": {"mime_type": mime_type, "data": b64_data}})
+
         response = client.models.generate_content(
             model=model,
-            contents=question,
+            contents=contents,
         )
         text = response.text if response.text else ""
         return {"text": text, "model": model, "status": "ok"}
